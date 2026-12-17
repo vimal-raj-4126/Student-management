@@ -1,0 +1,80 @@
+
+{% extends "base.html" %}
+
+{% block title %}Student Login | ADMITPRO{% endblock %}
+
+{% block content %}
+
+<section class="login-section">
+    <div class="container">
+
+        <div class="login-wrapper">
+
+            <div class="login-heading">
+                <span class="register-tag">STUDENT PORTAL</span>
+                <h1>Welcome <span>Back.</span></h1>
+                <p>Login to access your admission application and track your progress.</p>
+            </div>
+
+            <div class="login-card">
+
+                <div class="form-heading">
+                    <h2>Student Login</h2>
+                    <p>Enter your application credentials below.</p>
+                </div>
+
+                {% if error %}
+                    <div class="alert alert-danger">
+                        {{ error }}
+                    </div>
+                {% endif %}
+
+                <form method="POST" action="/login">
+
+                    <div class="mb-4">
+                        <label class="form-label">Application Number *</label>
+                        <input
+                            type="text"
+                            name="application_no"
+                            class="form-control custom-input"
+                            placeholder="Example: ADM202600001"
+                            required
+                        >
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Password *</label>
+                        <input
+                            type="password"
+                            name="password"
+                            class="form-control custom-input"
+                            placeholder="Enter your full name"
+                            required
+                        >
+                    </div>
+
+                    <div class="text-end mb-4">
+                        <a href="/forgot-password" class="forgot-password-link">
+                            Forgot Password?
+                        </a>
+                    </div>
+
+                    <button type="submit" class="register-submit-btn w-100">
+                        Login to Account <span>→</span>
+                    </button>
+
+                </form>
+
+                <div class="login-footer">
+                    <p>Don't have an application?</p>
+                    <a href="/register">Apply for Admission →</a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

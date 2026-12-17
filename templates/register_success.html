@@ -1,0 +1,50 @@
+
+{% extends "base.html" %}
+
+{% block title %}Registration Successful | ADMITPRO{% endblock %}
+
+{% block content %}
+
+<section class="register-section">
+    <div class="container">
+
+        <div class="register-card text-center">
+
+            <div style="font-size: 65px; color: #35D39A;">
+                ✓
+            </div>
+
+            <h1>Application Submitted!</h1>
+
+            <p>
+                Congratulations {{ full_name }}!
+                Your application has been submitted successfully.
+            </p>
+
+            <div class="form-divider"></div>
+
+            <p>Your Application Number</p>
+
+            <h2 style="color: #35D39A; letter-spacing: 2px;">
+                {{ application_no }}
+            </h2>
+
+            <p class="mt-3">
+                Please save this application number.
+                You will need it to log in to your student account.
+            </p>
+
+            <p>
+                <strong>Initial Password:</strong> Your registered full name
+            </p>
+
+            <a href="/" class="register-submit-btn">
+                Back to Home →
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

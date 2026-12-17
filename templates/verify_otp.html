@@ -1,0 +1,62 @@
+
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard | ADMITPRO{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+    <div class="container">
+
+        <div class="dashboard-header">
+            <div>
+                <span class="register-tag">STUDENT PORTAL</span>
+                <h1>Welcome, <span>{{ student_name }}</span></h1>
+                <p>Manage your college admission application.</p>
+            </div>
+
+            <a href="{{ url_for('logout') }}" class="logout-btn">
+                Logout →
+            </a>
+        </div>
+
+        <div class="dashboard-welcome-card">
+            <div>
+                <span class="dashboard-label">YOUR APPLICATION NUMBER</span>
+                <h2>{{ application_no }}</h2>
+                <p>Keep this number safe for future reference.</p>
+            </div>
+            <div class="dashboard-icon">🎓</div>
+        </div>
+
+        <div class="dashboard-grid">
+
+            <div class="dashboard-card">
+                <div class="dashboard-card-icon">📄</div>
+                <h3>My Application</h3>
+                <p>View your admission application details.</p>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="dashboard-card-icon">📊</div>
+                <h3>Application Status</h3>
+                <p>Track the progress of your admission application.</p>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="dashboard-card-icon">👤</div>
+                <h3>My Profile</h3>
+                <p>View your registered student information.</p>
+            </div>
+
+        </div>
+
+        <div class="dashboard-info-card">
+            <h3>Admission Updates</h3>
+            <p>Your application information and status updates will be displayed here.</p>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

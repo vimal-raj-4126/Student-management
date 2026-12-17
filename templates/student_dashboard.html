@@ -1,0 +1,68 @@
+
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard | ADMITPRO{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+    <div class="container">
+
+        <div class="dashboard-header">
+            <div>
+                <span class="register-tag">STUDENT PORTAL</span>
+                <h1>Welcome, <span>{{ student_name }}</span></h1>
+                <p>Manage and track your college admission application.</p>
+            </div>
+
+            <a href="{{ url_for('logout') }}" class="register-submit-btn">
+                Logout →
+            </a>
+        </div>
+
+        <div class="dashboard-welcome-card">
+            <div>
+                <span>YOUR APPLICATION NUMBER</span>
+                <h2>{{ application_no }}</h2>
+                <p>Your admission journey starts here.</p>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+
+            <div class="dashboard-card">
+                <div class="dashboard-card-icon">📄</div>
+                <h3>My Application</h3>
+                <p>View your submitted admission application details.</p>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="dashboard-card-icon">📊</div>
+                <h3>Application Status</h3>
+                <p>Track the progress of your admission application.</p>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="dashboard-card-icon">👤</div>
+                <h3>My Profile</h3>
+                <p>View your personal and contact information.</p>
+            </div>
+
+        </div>
+
+        <div class="dashboard-info-card">
+            <div>
+                <span class="register-tag">ADMISSION UPDATES</span>
+                <h2>Stay Updated!</h2>
+                <p>
+                    Your application has been submitted successfully.
+                    The admission team will review your details.
+                    Please visit your dashboard regularly for updates.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

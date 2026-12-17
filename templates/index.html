@@ -1,0 +1,80 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home | College Admission Portal{% endblock %}
+
+{% block content %}
+
+<section class="hero-section">
+    <div class="container">
+        <div class="hero-content">
+            <span class="hero-tag">
+                YOUR FUTURE STARTS HERE
+            </span>
+
+            <h1>
+                Build Your Future.<br>
+                <span>Begin Your Journey.</span>
+            </h1>
+
+            <p>
+                Take the first step towards your dream career.
+                Apply for admission, track your application,
+                and make your future happen.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="/register" class="btn btn-primary-custom">
+                    Apply Now <span>→</span>
+                </a>
+
+                <a href="/login" class="btn btn-outline-custom">
+                    Student Login
+                </a>
+            </div>
+
+            <div class="hero-note">
+                <span class="status-dot"></span>
+                Your admission journey starts with one application.
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="features-section">
+    <div class="container">
+        <div class="section-heading">
+            <span>OUR PORTAL</span>
+            <h2>Everything in one place.</h2>
+            <p>A simple and transparent admission experience.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">✦</div>
+                    <h3>Easy Application</h3>
+                    <p>Submit your admission application through a simple online process.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">◎</div>
+                    <h3>Track Your Status</h3>
+                    <p>Check your application progress whenever you need.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">↗</div>
+                    <h3>Stay Updated</h3>
+                    <p>Get admission decisions and important application updates.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
