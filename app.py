@@ -1,7 +1,7 @@
 
 from flask import (
     Flask, render_template, request, jsonify,
-    redirect, url_for, session
+    redirect, url_for, session, flash
 )
 import mysql.connector
 from mysql.connector import Error
@@ -58,6 +58,8 @@ def db_check():
         })
 
     except Error:
+        app.logger.exception("Database check failed")
+
         return jsonify({
             "status": "error",
             "message": "MySQL connection failed."
@@ -251,6 +253,8 @@ def register():
         if connection:
             connection.rollback()
 
+        app.logger.exception("Registration database error")
+
         return render_template(
             "register.html",
             courses=courses,
@@ -327,6 +331,8 @@ def login():
             )
 
         except Error:
+
+            app.logger.exception("Student login error")
 
             return render_template(
                 "login.html",
@@ -410,6 +416,8 @@ def change_password():
             if connection:
                 connection.rollback()
 
+            app.logger.exception("Password change error")
+
             return render_template(
                 "change_password.html",
                 error="Could not update password. Please try again."
@@ -478,6 +486,8 @@ def forgot_password():
             )
 
         except Error:
+
+            app.logger.exception("Forgot password error")
 
             return render_template(
                 "forgot_password.html",
@@ -563,6 +573,8 @@ def reset_password():
             if connection and connection.is_connected():
                 connection.rollback()
 
+            app.logger.exception("Reset password error")
+
             return render_template(
                 "reset_password.html",
                 error="Password reset failed. Please try again."
@@ -580,7 +592,7 @@ def reset_password():
 
 
 # ==========================================
-# STUDENT DASHBOARD - DYNAMIC DATABASE DATA
+# STUDENT DASHBOARD
 # ==========================================
 
 @app.route("/student-dashboard")
@@ -600,8 +612,6 @@ def student_dashboard():
         cursor = connection.cursor(dictionary=True)
 
         student_id = session["student_id"]
-
-        # Application and course details
 
         cursor.execute("""
             SELECT
@@ -642,11 +652,7 @@ def student_dashboard():
 
             session.clear()
 
-            return redirect(
-                url_for("login")
-            )
-
-        # Student profile
+            return redirect(url_for("login"))
 
         student_profile = {
             "student_id": application_details["student_id"],
@@ -658,47 +664,32 @@ def student_dashboard():
             "created_at": application_details["created_at"]
         }
 
-        # Status history
-
         cursor.execute("""
             SELECT
                 history_id,
                 status,
                 remarks,
                 updated_at
-
             FROM application_status_history
-
             WHERE student_id = %s
-
             ORDER BY updated_at DESC
         """, (student_id,))
 
         status_history = cursor.fetchall()
 
-        # Render dashboard
-
         return render_template(
             "student_dashboard.html",
-
             student_name=application_details["full_name"],
-
             application_no=application_details["application_no"],
-
             application_details=application_details,
-
             student_profile=student_profile,
-
             status_history=status_history,
-
             application_status=application_details["status"]
         )
 
     except Error:
 
-        app.logger.exception(
-            "Student dashboard database error"
-        )
+        app.logger.exception("Student dashboard database error")
 
         return (
             "Unable to load dashboard. Please try again.",
@@ -715,6 +706,420 @@ def student_dashboard():
 
 
 # ==========================================
+# ADMIN LOGIN
+# ==========================================
+
+
+# ==========================================
+# ADMIN LOGIN
+# ==========================================
+
+@app.route("/admin-login", methods=["GET", "POST"])
+def admin_login():
+
+    if "admin_id" in session:
+        return redirect(url_for("admin_dashboard"))
+
+    if request.method == "POST":
+
+        username = (
+            request.form.get("username")
+            or request.form.get("admin_username")
+            or ""
+        ).strip()
+
+        password = (
+            request.form.get("password")
+            or request.form.get("admin_password")
+            or ""
+        )
+
+        connection = None
+        cursor = None
+
+        try:
+            connection = get_db_connection()
+            cursor = connection.cursor(dictionary=True)
+
+            cursor.execute("""
+                SELECT admin_id, username, password_hash
+                FROM admins
+                WHERE username = %s
+            """, (username,))
+
+            admin = cursor.fetchone()
+
+            if not admin:
+                app.logger.warning(
+                    "Admin login failed: username not found."
+                )
+
+                flash(
+                    "Invalid username or password!",
+                    "danger"
+                )
+
+            elif not check_password_hash(
+                admin["password_hash"], password
+            ):
+                app.logger.warning(
+                    "Admin login failed: password verification failed."
+                )
+
+                flash(
+                    "Invalid username or password!",
+                    "danger"
+                )
+
+            else:
+                session.clear()
+
+                session["admin_id"] = admin["admin_id"]
+                session["admin_username"] = admin["username"]
+
+                flash(
+                    "Admin login successful!",
+                    "success"
+                )
+
+                return redirect(
+                    url_for("admin_dashboard")
+                )
+
+        except Error:
+            app.logger.exception(
+                "Admin login database error"
+            )
+
+            flash(
+                "Database error. Please try again.",
+                "danger"
+            )
+
+        finally:
+            if cursor:
+                cursor.close()
+
+            if connection and connection.is_connected():
+                connection.close()
+
+    return render_template("admin_login.html")
+
+
+# ==========================================
+# ADMIN APPLICATION MANAGEMENT
+# ==========================================
+
+@app.route("/admin-applications")
+def admin_applications():
+
+    if "admin_id" not in session:
+        flash("Please login as admin!", "warning")
+        return redirect(url_for("admin_login"))
+
+    connection = None
+    cursor = None
+
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor(dictionary=True)
+
+        search = request.args.get("search", "").strip()
+        status = request.args.get("status", "").strip()
+
+        query = """
+            SELECT
+                a.application_id,
+                a.student_id,
+                s.application_no,
+                s.full_name,
+                s.email,
+                s.phone,
+                c.course_name,
+                c.course_code,
+                a.qualification,
+                a.percentage,
+                a.address,
+                a.status,
+                a.remarks,
+                a.submitted_at
+
+            FROM applications AS a
+
+            INNER JOIN students AS s
+                ON a.student_id = s.student_id
+
+            INNER JOIN courses AS c
+                ON a.course_id = c.course_id
+
+            WHERE 1=1
+        """
+
+        params = []
+
+        if search:
+            query += """
+                AND (
+                    s.application_no LIKE %s
+                    OR s.full_name LIKE %s
+                    OR s.email LIKE %s
+                )
+            """
+
+            search_value = f"%{search}%"
+
+            params.extend([
+                search_value,
+                search_value,
+                search_value
+            ])
+
+        if status in [
+            "Pending",
+            "Under Review",
+            "Approved",
+            "Rejected"
+        ]:
+            query += " AND a.status = %s"
+            params.append(status)
+
+        query += " ORDER BY a.submitted_at DESC"
+
+        cursor.execute(query, tuple(params))
+
+        applications = cursor.fetchall()
+
+        return render_template(
+            "admin_applications.html",
+            applications=applications,
+            search=search,
+            selected_status=status
+        )
+
+    except Error:
+
+        app.logger.exception(
+            "Admin application management error"
+        )
+
+        flash(
+            "Unable to load applications!",
+            "danger"
+        )
+
+        return redirect(url_for("admin_dashboard"))
+
+    finally:
+
+        if cursor:
+            cursor.close()
+
+        if connection and connection.is_connected():
+            connection.close()
+
+
+
+# ==========================================
+# ADMIN DASHBOARD
+# ==========================================
+
+@app.route("/admin-dashboard")
+def admin_dashboard():
+
+    if "admin_id" not in session:
+        flash("Please login as admin!", "warning")
+        return redirect(url_for("admin_login"))
+
+    connection = None
+    cursor = None
+
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor(dictionary=True)
+
+        cursor.execute("""
+            SELECT COUNT(*) AS total_students
+            FROM students
+        """)
+        total_students = cursor.fetchone()["total_students"]
+
+        cursor.execute("""
+            SELECT COUNT(*) AS total_applications
+            FROM applications
+        """)
+        total_applications = cursor.fetchone()["total_applications"]
+
+        cursor.execute("""
+            SELECT COUNT(*) AS pending_applications
+            FROM applications
+            WHERE status = 'Pending'
+        """)
+        pending_applications = cursor.fetchone()["pending_applications"]
+
+        cursor.execute("""
+            SELECT COUNT(*) AS approved_applications
+            FROM applications
+            WHERE status = 'Approved'
+        """)
+        approved_applications = cursor.fetchone()["approved_applications"]
+
+        cursor.execute("""
+            SELECT COUNT(*) AS rejected_applications
+            FROM applications
+            WHERE status = 'Rejected'
+        """)
+        rejected_applications = cursor.fetchone()["rejected_applications"]
+
+        return render_template(
+            "admin_dashboard.html",
+            total_students=total_students,
+            total_applications=total_applications,
+            pending_applications=pending_applications,
+            approved_applications=approved_applications,
+            rejected_applications=rejected_applications
+        )
+
+    except Error:
+
+        app.logger.exception("Admin dashboard error")
+
+        flash(
+            "Unable to load dashboard!",
+            "danger"
+        )
+
+        return redirect(url_for("admin_login"))
+
+    finally:
+
+        if cursor:
+            cursor.close()
+
+        if connection and connection.is_connected():
+            connection.close()
+
+
+# ==========================================
+# ADMIN APPLICATION STATUS UPDATE
+# ==========================================
+
+@app.route(
+    "/admin-update-status/<int:application_id>",
+    methods=["POST"]
+)
+def admin_update_status(application_id):
+
+    if "admin_id" not in session:
+        flash("Please login as admin!", "warning")
+        return redirect(url_for("admin_login"))
+
+    new_status = request.form.get("status", "").strip()
+    remarks = request.form.get("remarks", "").strip()
+
+    allowed_statuses = [
+        "Pending",
+        "Under Review",
+        "Approved",
+        "Rejected"
+    ]
+
+    if new_status not in allowed_statuses:
+        flash("Invalid application status!", "danger")
+        return redirect(url_for("admin_applications"))
+
+    connection = None
+    cursor = None
+
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor(dictionary=True)
+
+        cursor.execute("""
+            SELECT student_id
+            FROM applications
+            WHERE application_id = %s
+        """, (application_id,))
+
+        application = cursor.fetchone()
+
+        if not application:
+            flash("Application not found!", "danger")
+            return redirect(url_for("admin_applications"))
+
+        student_id = application["student_id"]
+
+        cursor.execute("""
+            UPDATE applications
+            SET status = %s,
+                remarks = %s
+            WHERE application_id = %s
+        """, (
+            new_status,
+            remarks,
+            application_id
+        ))
+
+        cursor.execute("""
+            INSERT INTO application_status_history
+            (student_id, status, remarks)
+            VALUES (%s, %s, %s)
+        """, (
+            student_id,
+            new_status,
+            remarks
+        ))
+
+        connection.commit()
+
+        flash(
+            "Application status updated successfully!",
+            "success"
+        )
+
+    except Error:
+
+        if connection:
+            connection.rollback()
+
+        app.logger.exception(
+            "Application status update error"
+        )
+
+        flash(
+            "Unable to update application status!",
+            "danger"
+        )
+
+    finally:
+
+        if cursor:
+            cursor.close()
+
+        if connection and connection.is_connected():
+            connection.close()
+
+    return redirect(url_for("admin_applications"))
+
+
+
+# ==========================================
+# ADMIN LOGOUT
+# ==========================================
+
+@app.route("/admin-logout")
+def admin_logout():
+
+    if "admin_id" not in session:
+        return redirect(url_for("admin_login"))
+
+    session.clear()
+
+    flash("Admin logged out successfully!", "success")
+
+    return redirect(url_for("admin_login"))
+
+
+# ==========================================
 # STUDENT LOGOUT
 # ==========================================
 
@@ -723,9 +1128,7 @@ def logout():
 
     session.clear()
 
-    return redirect(
-        url_for("login")
-    )
+    return redirect(url_for("login"))
 
 
 # ==========================================

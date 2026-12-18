@@ -8,11 +8,12 @@
 <section class="dashboard-section">
     <div class="container">
 
+        <!-- Dashboard Header -->
         <div class="dashboard-header">
             <div>
                 <span class="register-tag">STUDENT PORTAL</span>
                 <h1>Welcome, <span>{{ student_name }}</span></h1>
-                <p>Manage and track your college admission application.</p>
+                <p>Track your college admission application here.</p>
             </div>
 
             <a href="{{ url_for('logout') }}" class="register-submit-btn">
@@ -20,46 +21,211 @@
             </a>
         </div>
 
-        <div class="dashboard-welcome-card">
-            <div>
-                <span>YOUR APPLICATION NUMBER</span>
-                <h2>{{ application_no }}</h2>
-                <p>Your admission journey starts here.</p>
+
+        <!-- Welcome Card -->
+        <div class="dashboard-card">
+
+            <div class="dashboard-card-heading">
+                <div>
+                    <h2>My Application</h2>
+                    <p>Your admission application overview.</p>
+                </div>
+
+                <span class="status-badge">
+                    {{ application_status or 'Not Available' }}
+                </span>
+            </div>
+
+            <div class="form-divider"></div>
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+                    <div class="dashboard-info">
+                        <span>Application Number</span>
+                        <h3>{{ application_no }}</h3>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="dashboard-info">
+                        <span>Applied Course</span>
+                        <h3>
+                            {{ application_details.course_name or 'Not Available' }}
+                        </h3>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="dashboard-info">
+                        <span>Application Status</span>
+                        <h3>{{ application_status or 'Not Available' }}</h3>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="dashboard-info">
+                        <span>Course Code</span>
+                        <h3>
+                            {{ application_details.course_code or 'N/A' }}
+                        </h3>
+                    </div>
+                </div>
+
             </div>
         </div>
 
-        <div class="dashboard-grid">
 
-            <div class="dashboard-card">
-                <div class="dashboard-card-icon">📄</div>
-                <h3>My Application</h3>
-                <p>View your submitted admission application details.</p>
+        <!-- Academic Details -->
+        <div class="dashboard-card mt-4">
+
+            <div class="dashboard-card-heading">
+                <div>
+                    <h2>Academic Details</h2>
+                    <p>Your submitted educational information.</p>
+                </div>
             </div>
 
-            <div class="dashboard-card">
-                <div class="dashboard-card-icon">📊</div>
-                <h3>Application Status</h3>
-                <p>Track the progress of your admission application.</p>
+            <div class="form-divider"></div>
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+                    <div class="dashboard-info">
+                        <span>Qualification</span>
+                        <h3>
+                            {{ application_details.qualification or 'N/A' }}
+                        </h3>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="dashboard-info">
+                        <span>Percentage</span>
+                        <h3>
+                            {% if application_details.percentage is not none %}
+                                {{ application_details.percentage }}%
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </h3>
+                    </div>
+                </div>
+
+                <div class="col-md-12">
+                    <div class="dashboard-info">
+                        <span>Address</span>
+                        <h3>
+                            {{ application_details.address or 'N/A' }}
+                        </h3>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- Student Profile -->
+        <div class="dashboard-card mt-4">
+
+            <div class="dashboard-card-heading">
+                <div>
+                    <h2>My Profile</h2>
+                    <p>Your registered personal information.</p>
+                </div>
             </div>
 
-            <div class="dashboard-card">
-                <div class="dashboard-card-icon">👤</div>
-                <h3>My Profile</h3>
-                <p>View your personal and contact information.</p>
+            <div class="form-divider"></div>
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+                    <div class="dashboard-info">
+                        <span>Full Name</span>
+                        <h3>{{ student_profile.full_name }}</h3>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="dashboard-info">
+                        <span>Email Address</span>
+                        <h3>{{ student_profile.email }}</h3>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="dashboard-info">
+                        <span>Phone Number</span>
+                        <h3>{{ student_profile.phone }}</h3>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="dashboard-info">
+                        <span>Date of Birth</span>
+                        <h3>{{ student_profile.dob }}</h3>
+                    </div>
+                </div>
+
             </div>
+        </div>
+
+
+        <!-- Application Status History -->
+        <div class="dashboard-card mt-4">
+
+            <div class="dashboard-card-heading">
+                <div>
+                    <h2>Application Updates</h2>
+                    <p>Track the latest updates from the admission team.</p>
+                </div>
+            </div>
+
+            <div class="form-divider"></div>
+
+            {% if status_history %}
+
+                {% for item in status_history %}
+
+                    <div class="dashboard-message mb-3">
+
+                        <h3>{{ item.status }}</h3>
+
+                        <p>
+                            {{ item.remarks or 'No additional remarks.' }}
+                        </p>
+
+                        <small>
+                            Updated:
+                            {{ item.updated_at or 'Date unavailable' }}
+                        </small>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="dashboard-message">
+                    <h3>No Updates Yet</h3>
+                    <p>
+                        Your application updates will appear here
+                        when the admission team reviews your application.
+                    </p>
+                </div>
+
+            {% endif %}
 
         </div>
 
-        <div class="dashboard-info-card">
-            <div>
-                <span class="register-tag">ADMISSION UPDATES</span>
-                <h2>Stay Updated!</h2>
-                <p>
-                    Your application has been submitted successfully.
-                    The admission team will review your details.
-                    Please visit your dashboard regularly for updates.
-                </p>
-            </div>
+
+        <!-- Final Message -->
+        <div class="dashboard-message mt-4">
+            <h3>Thank You for Choosing ADMITPRO!</h3>
+            <p>
+                Your application details are available in your student
+                dashboard. Please check regularly for admission updates.
+            </p>
         </div>
 
     </div>
