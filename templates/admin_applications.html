@@ -98,7 +98,7 @@
         .table {
             color: var(--text);
             vertical-align: middle;
-            min-width: 1250px;
+            min-width: 1400px;
             margin-bottom: 0;
         }
 
@@ -147,6 +147,22 @@
         .btn-green:hover {
             background: var(--mint);
             color: #081713;
+        }
+
+        .btn-details {
+            background: #245C88;
+            color: white;
+            border: none;
+            padding: 8px 13px;
+            border-radius: 7px;
+            text-decoration: none;
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+        .btn-details:hover {
+            background: #347CAF;
+            color: white;
         }
 
         .muted {
@@ -315,6 +331,7 @@
                                 <th>Status</th>
                                 <th>Submitted Date</th>
                                 <th>Update Status</th>
+                                <th>Details</th>
                             </tr>
                         </thead>
 
@@ -386,6 +403,7 @@
                                     {{ app.submitted_at.strftime('%d-%m-%Y') if app.submitted_at else '-' }}
                                 </td>
 
+                                <!-- UPDATE STATUS -->
                                 <td style="min-width: 220px;">
 
                                     <form
@@ -439,12 +457,24 @@
 
                                 </td>
 
+                                <!-- VIEW DETAILS BUTTON -->
+                                <td>
+
+                                    <a
+                                        href="{{ url_for('admin_application_details', application_id=app.application_id) }}"
+                                        class="btn-details"
+                                    >
+                                        View Details →
+                                    </a>
+
+                                </td>
+
                             </tr>
 
                             {% else %}
 
                             <tr>
-                                <td colspan="10" class="text-center py-4 muted">
+                                <td colspan="11" class="text-center py-4 muted">
                                     No applications found.
                                 </td>
                             </tr>

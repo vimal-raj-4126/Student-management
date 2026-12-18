@@ -1,0 +1,363 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Details | ADMITPRO</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #081713;
+            --surface: #10251E;
+            --surface-light: #17352A;
+            --green: #16A875;
+            --mint: #35D39A;
+            --text: #F2FFF8;
+            --muted: #A5BDB1;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: Arial, sans-serif;
+        }
+
+        .sidebar {
+            background: var(--surface);
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: 800;
+            margin-bottom: 45px;
+        }
+
+        .brand span {
+            color: var(--mint);
+        }
+
+        .sidebar a {
+            display: block;
+            color: var(--muted);
+            text-decoration: none;
+            padding: 13px 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: var(--surface-light);
+            color: var(--mint);
+        }
+
+        .main-content {
+            padding: 35px;
+        }
+
+        .page-title {
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin-bottom: 30px;
+        }
+
+        .details-card {
+            background: var(--surface);
+            border: 1px solid #244438;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .details-card h5 {
+            color: var(--mint);
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .detail-item {
+            margin-bottom: 22px;
+        }
+
+        .detail-label {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .detail-value {
+            color: var(--text);
+            font-size: 15px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 15px;
+            border-radius: 20px;
+            background: var(--surface-light);
+            color: var(--mint);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .history-item {
+            border-left: 2px solid var(--green);
+            padding: 5px 0 20px 20px;
+            margin-left: 5px;
+        }
+
+        .history-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .history-date {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .back-btn {
+            background: var(--green);
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 9px;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 25px;
+        }
+
+        .back-btn:hover {
+            background: var(--mint);
+            color: #081713;
+        }
+
+        @media(max-width: 768px) {
+            .sidebar {
+                min-height: auto;
+            }
+
+            .main-content {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- Sidebar -->
+        <aside class="col-md-3 col-lg-2 sidebar">
+
+            <div class="brand">
+                ADMIT<span>PRO</span>
+            </div>
+
+            <a href="{{ url_for('admin_dashboard') }}">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('admin_applications') }}" class="active">
+                Applications
+            </a>
+
+            <a href="{{ url_for('admin_logout') }}">
+                Logout
+            </a>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="col-md-9 col-lg-10 main-content">
+
+            <a href="{{ url_for('admin_applications') }}" class="back-btn">
+                ← Back to Applications
+            </a>
+
+            <h2 class="page-title">Application Details</h2>
+
+            <p class="subtitle">
+                Complete student admission application information.
+            </p>
+
+            <!-- Application Information -->
+            <div class="details-card">
+
+                <h5>Application Information</h5>
+
+                <div class="row">
+
+                    <div class="col-md-4 detail-item">
+                        <div class="detail-label">Application Number</div>
+                        <div class="detail-value">
+                            {{ application.application_no }}
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 detail-item">
+                        <div class="detail-label">Application ID</div>
+                        <div class="detail-value">
+                            {{ application.application_id }}
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 detail-item">
+                        <div class="detail-label">Submitted Date</div>
+                        <div class="detail-value">
+                            {{ application.submitted_at.strftime('%d %B %Y') if application.submitted_at else 'N/A' }}
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 detail-item">
+                        <div class="detail-label">Course Name</div>
+                        <div class="detail-value">
+                            {{ application.course_name }}
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 detail-item">
+                        <div class="detail-label">Course Code</div>
+                        <div class="detail-value">
+                            {{ application.course_code }}
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 detail-item">
+                        <div class="detail-label">Application Status</div>
+                        <div>
+                            <span class="status">
+                                {{ application.status }}
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Student Information -->
+            <div class="details-card">
+
+                <h5>Student Information</h5>
+
+                <div class="row">
+
+                    <div class="col-md-4 detail-item">
+                        <div class="detail-label">Full Name</div>
+                        <div class="detail-value">
+                            {{ application.full_name }}
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 detail-item">
+                        <div class="detail-label">Date of Birth</div>
+                        <div class="detail-value">
+                            {{ application.dob.strftime('%d %B %Y') if application.dob else 'N/A' }}
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 detail-item">
+                        <div class="detail-label">Email Address</div>
+                        <div class="detail-value">
+                            {{ application.email }}
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 detail-item">
+                        <div class="detail-label">Phone Number</div>
+                        <div class="detail-value">
+                            {{ application.phone }}
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 detail-item">
+                        <div class="detail-label">Qualification</div>
+                        <div class="detail-value">
+                            {{ application.qualification }}
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 detail-item">
+                        <div class="detail-label">Percentage</div>
+                        <div class="detail-value">
+                            {{ application.percentage }}%
+                        </div>
+                    </div>
+
+                    <div class="col-12 detail-item">
+                        <div class="detail-label">Address</div>
+                        <div class="detail-value">
+                            {{ application.address }}
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Remarks -->
+            <div class="details-card">
+
+                <h5>Admin Remarks</h5>
+
+                <p class="detail-value">
+                    {{ application.remarks or 'No remarks available.' }}
+                </p>
+
+            </div>
+
+            <!-- Status History -->
+            <div class="details-card">
+
+                <h5>Application Status History</h5>
+
+                {% if status_history %}
+
+                    {% for item in status_history %}
+
+                        <div class="history-item">
+
+                            <div class="status">
+                                {{ item.status }}
+                            </div>
+
+                            <p class="detail-value mt-2 mb-1">
+                                {{ item.remarks or 'No remarks' }}
+                            </p>
+
+                            <div class="history-date">
+                                {{ item.updated_at.strftime('%d %B %Y - %I:%M %p') if item.updated_at else '' }}
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <p class="subtitle mb-0">
+                        No status history available.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        </main>
+
+    </div>
+</div>
+
+</body>
+</html>
