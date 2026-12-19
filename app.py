@@ -75,9 +75,11 @@ def get_db_connection():
         host=Config.MYSQL_HOST,
         user=Config.MYSQL_USER,
         password=Config.MYSQL_PASSWORD,
-        database=Config.MYSQL_DATABASE
+        database=Config.MYSQL_DATABASE,
+        port=Config.MYSQL_PORT,
+        ssl_ca=Config.MYSQL_SSL_CA,
+        ssl_verify_cert=True
     )
-
 
 # ==========================================
 # HOME
