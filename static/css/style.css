@@ -1,5 +1,12 @@
 
+/* =========================================
+   ADMITPRO - SIX THEME SYSTEM
+   Green | Gold | Dark Blue | Purple | Black | Pink
+========================================= */
+
+/* DEFAULT GREEN THEME */
 :root {
+    color-scheme: dark;
     --bg: #081713;
     --surface: #10251E;
     --surface-light: #17352A;
@@ -7,7 +14,17 @@
     --mint: #35D39A;
     --text: #F2FFF8;
     --muted: #A5BDB1;
+    --navbar: rgba(8,23,19,.95);
+    --section-bg: #0C1E18;
+    --card-bg: linear-gradient(145deg,#17352A,#10251E);
+    --footer-bg: #081713;
+    --input-bg: #0C1E18;
+    --button-text: #062319;
 }
+
+/* =========================================
+   GLOBAL
+========================================= */
 
 * {
     margin: 0;
@@ -20,14 +37,17 @@ body {
     background: var(--bg);
     color: var(--text);
     overflow-x: hidden;
+    transition: background .3s ease, color .3s ease;
 }
 
-/* NAVBAR */
+/* =========================================
+   NAVBAR
+========================================= */
 
 .custom-navbar {
-    background: rgba(8, 23, 19, 0.95);
+    background: var(--navbar);
     backdrop-filter: blur(18px);
-    border-bottom: 1px solid rgba(53,211,154,0.15);
+    border-bottom: 1px solid color-mix(in srgb,var(--mint) 20%,transparent);
     padding: 18px 0;
 }
 
@@ -35,7 +55,7 @@ body {
     font-size: 23px;
     font-weight: 800;
     letter-spacing: -1px;
-    color: white !important;
+    color: var(--text) !important;
 }
 
 .brand-icon,
@@ -48,10 +68,10 @@ body {
 }
 
 .nav-link {
-    color: #C1D7CB !important;
+    color: var(--muted) !important;
     font-size: 14px;
     font-weight: 500;
-    transition: 0.3s;
+    transition: .3s;
 }
 
 .nav-link:hover {
@@ -61,22 +81,24 @@ body {
 .nav-apply-btn {
     display: inline-block;
     text-decoration: none;
-    background: linear-gradient(100deg, #13865F, #35D39A);
-    color: #062319;
+    background: linear-gradient(100deg,var(--green),var(--mint));
+    color: var(--button-text);
     padding: 11px 22px;
     border-radius: 9px;
     font-size: 14px;
     font-weight: 800;
-    transition: 0.3s;
+    transition: .3s;
 }
 
 .nav-apply-btn:hover {
     transform: translateY(-3px);
-    box-shadow: 0 8px 25px rgba(53,211,154,0.25);
-    color: #062319;
+    box-shadow: 0 8px 25px color-mix(in srgb,var(--mint) 25%,transparent);
+    color: var(--button-text);
 }
 
-/* HERO SECTION */
+/* =========================================
+   HERO SECTION
+========================================= */
 
 .hero-section {
     min-height: 640px;
@@ -85,8 +107,8 @@ body {
     position: relative;
     overflow: hidden;
     background:
-        radial-gradient(ellipse at 80% 40%, rgba(22,168,117,0.22), transparent 42%),
-        radial-gradient(ellipse at 15% 85%, rgba(53,211,154,0.09), transparent 35%),
+        radial-gradient(ellipse at 80% 40%,color-mix(in srgb,var(--green) 22%,transparent),transparent 42%),
+        radial-gradient(ellipse at 15% 85%,color-mix(in srgb,var(--mint) 9%,transparent),transparent 35%),
         var(--bg);
 }
 
@@ -95,13 +117,13 @@ body {
     position: absolute;
     width: 380px;
     height: 380px;
-    border: 1px solid rgba(53,211,154,0.17);
+    border: 1px solid color-mix(in srgb,var(--mint) 17%,transparent);
     border-radius: 50%;
     right: -100px;
     top: 100px;
     box-shadow:
-        0 0 0 45px rgba(53,211,154,0.025),
-        0 0 0 90px rgba(53,211,154,0.02);
+        0 0 0 45px color-mix(in srgb,var(--mint) 3%,transparent),
+        0 0 0 90px color-mix(in srgb,var(--mint) 2%,transparent);
     pointer-events: none;
 }
 
@@ -115,8 +137,8 @@ body {
 .hero-tag {
     display: inline-block;
     color: var(--mint);
-    background: rgba(53,211,154,0.08);
-    border: 1px solid rgba(53,211,154,0.2);
+    background: color-mix(in srgb,var(--mint) 8%,transparent);
+    border: 1px solid color-mix(in srgb,var(--mint) 20%,transparent);
     padding: 9px 16px;
     border-radius: 30px;
     font-size: 11px;
@@ -126,7 +148,7 @@ body {
 }
 
 .hero-content h1 {
-    font-size: clamp(42px, 6vw, 76px);
+    font-size: clamp(42px,6vw,76px);
     line-height: 1.12;
     letter-spacing: -4px;
     font-weight: 800;
@@ -134,7 +156,7 @@ body {
 }
 
 .hero-content h1 span {
-    background: linear-gradient(100deg, #35D39A, #B7FFE1);
+    background: linear-gradient(100deg,var(--mint),var(--text));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -148,7 +170,9 @@ body {
     margin-bottom: 32px;
 }
 
-/* BUTTONS */
+/* =========================================
+   BUTTONS
+========================================= */
 
 .hero-buttons {
     display: flex;
@@ -167,23 +191,23 @@ body {
     text-decoration: none;
     font-size: 14px;
     font-weight: 700;
-    transition: 0.3s;
+    transition: .3s;
 }
 
 .btn-primary-custom {
-    background: linear-gradient(100deg, #13865F, #35D39A);
-    color: #062319;
+    background: linear-gradient(100deg,var(--green),var(--mint));
+    color: var(--button-text);
 }
 
 .btn-primary-custom:hover {
-    color: #062319;
+    color: var(--button-text);
     transform: translateY(-4px);
-    box-shadow: 0 12px 30px rgba(53,211,154,0.25);
+    box-shadow: 0 12px 30px color-mix(in srgb,var(--mint) 25%,transparent);
 }
 
 .btn-outline-custom {
-    border: 1px solid rgba(53,211,154,0.25);
-    color: white;
+    border: 1px solid color-mix(in srgb,var(--mint) 25%,transparent);
+    color: var(--text);
 }
 
 .btn-outline-custom:hover {
@@ -210,11 +234,13 @@ body {
     box-shadow: 0 0 12px var(--mint);
 }
 
-/* FEATURES */
+/* =========================================
+   FEATURES
+========================================= */
 
 .features-section {
     padding: 90px 0 110px;
-    background: #0C1E18;
+    background: var(--section-bg);
 }
 
 .section-heading {
@@ -230,7 +256,7 @@ body {
 }
 
 .section-heading h2 {
-    font-size: clamp(28px, 4vw, 42px);
+    font-size: clamp(28px,4vw,42px);
     font-weight: 800;
     letter-spacing: -1.5px;
     margin: 14px 0;
@@ -244,16 +270,16 @@ body {
 .feature-card {
     height: 100%;
     padding: 32px;
-    background: linear-gradient(145deg, #17352A, #10251E);
-    border: 1px solid rgba(53,211,154,0.1);
+    background: var(--card-bg);
+    border: 1px solid color-mix(in srgb,var(--mint) 10%,transparent);
     border-radius: 17px;
-    transition: 0.35s;
+    transition: .35s;
 }
 
 .feature-card:hover {
     transform: translateY(-9px);
-    border-color: rgba(53,211,154,0.4);
-    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    border-color: color-mix(in srgb,var(--mint) 40%,transparent);
+    box-shadow: 0 15px 35px rgba(0,0,0,.2);
 }
 
 .feature-icon {
@@ -261,7 +287,7 @@ body {
     height: 50px;
     display: grid;
     place-items: center;
-    background: rgba(53,211,154,0.12);
+    background: color-mix(in srgb,var(--mint) 12%,transparent);
     color: var(--mint);
     border-radius: 13px;
     font-size: 25px;
@@ -281,57 +307,31 @@ body {
     margin: 0;
 }
 
-/* FOOTER */
+/* =========================================
+   FOOTER
+========================================= */
 
 .site-footer {
     padding: 25px 0;
     text-align: center;
-    border-top: 1px solid rgba(53,211,154,0.1);
-    background: #081713;
+    border-top: 1px solid color-mix(in srgb,var(--mint) 10%,transparent);
+    background: var(--footer-bg);
 }
 
 .site-footer p {
-    color: #81998D;
+    color: var(--muted);
     font-size: 12px;
     margin: 0;
 }
 
-/* RESPONSIVE */
-
-@media (max-width: 768px) {
-    .hero-section {
-        min-height: auto;
-    }
-
-    .hero-content {
-        padding: 75px 0;
-    }
-
-    .hero-content h1 {
-        letter-spacing: -2px;
-    }
-
-    .hero-section::after {
-        width: 220px;
-        height: 220px;
-        right: -130px;
-    }
-
-    .features-section {
-        padding: 70px 0;
-    }
-
-    .feature-card {
-        padding: 25px;
-    }
-}
-
-/* REGISTRATION PAGE */
+/* =========================================
+   REGISTRATION PAGE
+========================================= */
 
 .register-section {
     padding: 75px 0 100px;
     background:
-        radial-gradient(ellipse at 85% 10%, rgba(53,211,154,0.09), transparent 35%),
+        radial-gradient(ellipse at 85% 10%,color-mix(in srgb,var(--mint) 9%,transparent),transparent 35%),
         var(--bg);
     min-height: 100vh;
 }
@@ -351,7 +351,7 @@ body {
 }
 
 .register-heading h1 {
-    font-size: clamp(35px, 5vw, 55px);
+    font-size: clamp(35px,5vw,55px);
     font-weight: 800;
     letter-spacing: -2px;
 }
@@ -369,10 +369,10 @@ body {
     max-width: 900px;
     margin: auto;
     padding: 45px;
-    background: linear-gradient(145deg, #142B22, #102019);
-    border: 1px solid rgba(53,211,154,0.15);
+    background: var(--card-bg);
+    border: 1px solid color-mix(in srgb,var(--mint) 15%,transparent);
     border-radius: 20px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+    box-shadow: 0 20px 60px rgba(0,0,0,.18);
 }
 
 .form-heading {
@@ -397,38 +397,38 @@ body {
 }
 
 .form-label {
-    color: #E2F5EA;
+    color: var(--text);
     font-size: 13px;
     font-weight: 600;
     margin-bottom: 10px;
 }
 
 .custom-input {
-    background-color: #0C1E18 !important;
-    border: 1px solid rgba(53,211,154,0.16) !important;
-    color: white !important;
+    background-color: var(--input-bg) !important;
+    border: 1px solid color-mix(in srgb,var(--mint) 16%,transparent) !important;
+    color: var(--text) !important;
     padding: 13px 15px;
     border-radius: 9px;
     font-size: 13px;
 }
 
 .custom-input::placeholder {
-    color: #82968A;
+    color: var(--muted);
 }
 
 .custom-input:focus {
     border-color: var(--mint) !important;
-    box-shadow: 0 0 0 3px rgba(53,211,154,0.10) !important;
+    box-shadow: 0 0 0 3px color-mix(in srgb,var(--mint) 10%,transparent) !important;
 }
 
 .custom-input option {
-    background: #10251E;
-    color: white;
+    background: var(--surface);
+    color: var(--text);
 }
 
 .form-divider {
     height: 1px;
-    background: rgba(53,211,154,0.13);
+    background: color-mix(in srgb,var(--mint) 13%,transparent);
     margin: 35px 0;
 }
 
@@ -451,34 +451,21 @@ body {
     border: none;
     border-radius: 9px;
     padding: 14px 24px;
-    background: linear-gradient(100deg, #13865F, #35D39A);
-    color: #062319;
+    background: linear-gradient(100deg,var(--green),var(--mint));
+    color: var(--button-text);
     font-size: 13px;
     font-weight: 800;
-    transition: 0.3s;
+    transition: .3s;
 }
 
 .register-submit-btn:hover {
     transform: translateY(-3px);
-    box-shadow: 0 10px 25px rgba(53,211,154,0.2);
+    box-shadow: 0 10px 25px color-mix(in srgb,var(--mint) 20%,transparent);
 }
 
-@media (max-width: 768px) {
-    .register-card {
-        padding: 25px 18px;
-    }
-
-    .form-footer {
-        align-items: stretch;
-        flex-direction: column;
-    }
-
-    .register-submit-btn {
-        width: 100%;
-    }
-}
-
-/* STUDENT LOGIN PAGE */
+/* =========================================
+   STUDENT LOGIN
+========================================= */
 
 .login-section {
     min-height: 85vh;
@@ -498,7 +485,7 @@ body {
 }
 
 .login-heading h1 {
-    font-size: clamp(38px, 5vw, 52px);
+    font-size: clamp(38px,5vw,52px);
     font-weight: 800;
     margin: 18px 0 12px;
     color: var(--text);
@@ -515,17 +502,17 @@ body {
 
 .login-card {
     background: var(--surface);
-    border: 1px solid rgba(53, 211, 154, 0.18);
+    border: 1px solid color-mix(in srgb,var(--mint) 18%,transparent);
     border-radius: 22px;
     padding: 38px;
-    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 25px 70px rgba(0,0,0,.2);
 }
 
 .login-footer {
     text-align: center;
     margin-top: 28px;
     padding-top: 22px;
-    border-top: 1px solid rgba(255,255,255,0.08);
+    border-top: 1px solid rgba(255,255,255,.08);
 }
 
 .login-footer p {
@@ -543,183 +530,9 @@ body {
     color: var(--text);
 }
 
-@media (max-width: 576px) {
-    .login-card {
-        padding: 25px 20px;
-    }
-
-    .login-section {
-        padding: 45px 0;
-    }
-}
-
-/* STUDENT DASHBOARD */
-
-.dashboard-section {
-    min-height: 85vh;
-    padding: 65px 0;
-}
-
-.dashboard-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    margin-bottom: 35px;
-}
-
-.dashboard-header h1 {
-    color: var(--text);
-    font-size: clamp(30px, 5vw, 45px);
-    font-weight: 800;
-    margin: 15px 0 10px;
-}
-
-.dashboard-header h1 span {
-    color: var(--mint);
-}
-
-.dashboard-header p {
-    color: var(--muted);
-}
-
-.dashboard-card {
-    background: var(--surface);
-    border: 1px solid rgba(53, 211, 154, 0.18);
-    border-radius: 22px;
-    padding: 35px;
-}
-
-.dashboard-card-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-}
-
-.dashboard-card-heading h2 {
-    color: var(--text);
-    font-size: 24px;
-    font-weight: 700;
-}
-
-.dashboard-card-heading p {
-    color: var(--muted);
-}
-
-.status-badge {
-    background: rgba(255, 190, 70, 0.12);
-    color: #FFC76B;
-    padding: 9px 18px;
-    border-radius: 30px;
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.dashboard-info {
-    background: var(--surface-light);
-    border-radius: 14px;
-    padding: 22px;
-    height: 100%;
-}
-
-.dashboard-info span {
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.dashboard-info h3 {
-    color: var(--mint);
-    font-size: 21px;
-    font-weight: 700;
-    margin-top: 10px;
-}
-
-.dashboard-message h3 {
-    color: var(--mint);
-    font-size: 21px;
-}
-
-.dashboard-message p {
-    color: var(--muted);
-    line-height: 1.8;
-}
-
-@media (max-width: 576px) {
-    .dashboard-header {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .dashboard-card {
-        padding: 22px;
-    }
-}
-
-.forgot-password-link {
-    color: var(--mint);
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 14px;
-}
-
-.forgot-password-link:hover {
-    color: var(--text);
-    text-decoration: underline;
-}
-
-/* Forgot & Reset Password Alignment */
-
-.auth-section {
-    min-height: 75vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 50px 20px;
-}
-
-.auth-card {
-    width: 100%;
-    max-width: 450px;
-    margin: auto;
-    padding: 35px;
-    background: var(--surface);
-    border: 1px solid rgba(53, 211, 154, 0.2);
-    border-radius: 18px;
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
-}
-
-.auth-card h2 {
-    text-align: center;
-    color: var(--mint);
-    margin-bottom: 12px;
-}
-
-.auth-card p {
-    text-align: center;
-    color: var(--muted);
-    margin-bottom: 28px;
-}
-
-.auth-card .form-label {
-    color: var(--text);
-    font-weight: 500;
-}
-
-.auth-card .form-control {
-    padding: 12px 14px;
-    border-radius: 10px;
-}
-
-.auth-card button {
-    padding: 12px;
-    border-radius: 10px;
-    font-weight: 600;
-}
-
-/* =================================
-   ADMITPRO STUDENT DASHBOARD
-================================= */
+/* =========================================
+   STUDENT DASHBOARD
+========================================= */
 
 .dashboard-section {
     min-height: 85vh;
@@ -757,24 +570,24 @@ body {
     border-radius: 10px;
     text-decoration: none;
     font-weight: 600;
-    transition: 0.3s;
+    transition: .3s;
 }
 
 .logout-btn:hover {
     background: var(--green);
-    color: white;
+    color: var(--text);
 }
 
 .dashboard-welcome-card {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: linear-gradient(120deg, #10251E, #174633);
-    border: 1px solid rgba(53, 211, 154, 0.25);
+    background: linear-gradient(120deg,var(--surface),var(--surface-light));
+    border: 1px solid color-mix(in srgb,var(--mint) 25%,transparent);
     border-radius: 20px;
     padding: 35px;
     margin-bottom: 30px;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    box-shadow: 0 15px 35px rgba(0,0,0,.2);
 }
 
 .dashboard-label {
@@ -802,23 +615,23 @@ body {
 
 .dashboard-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3,1fr);
     gap: 22px;
     margin-bottom: 30px;
 }
 
 .dashboard-card {
     background: var(--surface);
-    border: 1px solid rgba(53, 211, 154, 0.15);
+    border: 1px solid color-mix(in srgb,var(--mint) 15%,transparent);
     border-radius: 17px;
     padding: 28px;
-    transition: 0.3s ease;
+    transition: .3s ease;
 }
 
 .dashboard-card:hover {
     transform: translateY(-6px);
     border-color: var(--mint);
-    box-shadow: 0 12px 30px rgba(22,168,117,0.12);
+    box-shadow: 0 12px 30px color-mix(in srgb,var(--green) 12%,transparent);
 }
 
 .dashboard-card-icon {
@@ -857,7 +670,343 @@ body {
     margin: 8px 0 0;
 }
 
+/* =========================================
+   FORGOT & RESET PASSWORD
+========================================= */
+
+.forgot-password-link {
+    color: var(--mint);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.forgot-password-link:hover {
+    color: var(--text);
+    text-decoration: underline;
+}
+
+.auth-section {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 20px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 450px;
+    margin: auto;
+    padding: 35px;
+    background: var(--surface);
+    border: 1px solid color-mix(in srgb,var(--mint) 20%,transparent);
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.25);
+}
+
+.auth-card h2 {
+    text-align: center;
+    color: var(--mint);
+    margin-bottom: 12px;
+}
+
+.auth-card p {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 28px;
+}
+
+.auth-card .form-label {
+    color: var(--text);
+    font-weight: 500;
+}
+
+.auth-card .form-control {
+    padding: 12px 14px;
+    border-radius: 10px;
+}
+
+.auth-card button {
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+/* =========================================
+   DARK BLUE THEME
+   Dark Navy + Sky Blue
+========================================= */
+
+html[data-theme="darkblue"] {
+    color-scheme: dark;
+    --bg: #0B1F3A;
+    --surface: #163A63;
+    --surface-light: #1C4774;
+    --green: #2878B5;
+    --mint: #62B6E8;
+    --text: #F4F8FF;
+    --muted: #B5C9E0;
+    --navbar: rgba(8,24,46,.96);
+    --section-bg: #0D2948;
+    --card-bg: linear-gradient(145deg,#1C4774,#163A63);
+    --footer-bg: #08182E;
+    --input-bg: #0D2948;
+    --button-text: #FFFFFF;
+}
+
+/* =========================================
+   PURPLE THEME
+   Dark Purple + Lavender
+========================================= */
+
+html[data-theme="purple"] {
+    color-scheme: dark;
+    --bg: #180F24;
+    --surface: #281938;
+    --surface-light: #38234D;
+    --green: #9256C9;
+    --mint: #C084FC;
+    --text: #FAF5FF;
+    --muted: #C7B5D8;
+    --navbar: rgba(24,15,36,.97);
+    --section-bg: #21142F;
+    --card-bg: linear-gradient(145deg,#38234D,#281938);
+    --footer-bg: #180F24;
+    --input-bg: #21142F;
+    --button-text: #FFFFFF;
+}
+
+/* =========================================
+   GOLD THEME
+   Dark Brown + Golden Yellow
+========================================= */
+
+html[data-theme="gold"] {
+    color-scheme: dark;
+    --bg: #1C160D;
+    --surface: #302417;
+    --surface-light: #44321F;
+    --green: #B77B28;
+    --mint: #F0B45A;
+    --text: #FFF8EB;
+    --muted: #D0BFA4;
+    --navbar: rgba(28,22,13,.97);
+    --section-bg: #261D12;
+    --card-bg: linear-gradient(145deg,#44321F,#302417);
+    --footer-bg: #1C160D;
+    --input-bg: #261D12;
+    --button-text: #241709;
+}
+
+/* =========================================
+   BLACK THEME
+   Matte Black + Silver
+========================================= */
+
+html[data-theme="black"] {
+    color-scheme: dark;
+    --bg: #080A0F;
+    --surface: #151922;
+    --surface-light: #222936;
+    --green: #AAB2C0;
+    --mint: #E5E7EB;
+    --text: #F5F6F8;
+    --muted: #AAB2C0;
+    --navbar: rgba(8,10,15,.97);
+    --section-bg: #0E1118;
+    --card-bg: linear-gradient(145deg,#222936,#151922);
+    --footer-bg: #080A0F;
+    --input-bg: #0E1118;
+    --button-text: #080A0F;
+}
+
+/* =========================================
+   PINK THEME
+   Dark Rose + Soft Pink
+========================================= */
+
+html[data-theme="pink"] {
+    color-scheme: dark;
+    --bg: #200D18;
+    --surface: #351525;
+    --surface-light: #492039;
+    --green: #C04479;
+    --mint: #F28AB8;
+    --text: #FFF4F8;
+    --muted: #D5B2C2;
+    --navbar: rgba(32,13,24,.97);
+    --section-bg: #2A1220;
+    --card-bg: linear-gradient(145deg,#492039,#351525);
+    --footer-bg: #200D18;
+    --input-bg: #2A1220;
+    --button-text: #250D19;
+}
+
+html[data-theme="pink"] .navbar-brand {
+    color: #FFF4F8 !important;
+}
+
+html[data-theme="pink"] .nav-link {
+    color: #D5B2C2 !important;
+}
+
+html[data-theme="pink"] .nav-link:hover {
+    color: #F28AB8 !important;
+}
+
+html[data-theme="pink"] .nav-apply-btn,
+html[data-theme="pink"] .btn-primary-custom,
+html[data-theme="pink"] .register-submit-btn {
+    background: linear-gradient(100deg,#C04479,#F28AB8);
+    color: #250D19;
+}
+
+html[data-theme="pink"] .btn-outline-custom {
+    color: #FFF4F8;
+    border-color: rgba(240,138,184,.35);
+}
+
+html[data-theme="pink"] .btn-outline-custom:hover {
+    color: #F28AB8;
+    border-color: #F28AB8;
+}
+
+html[data-theme="pink"] .hero-content h1 span {
+    background: linear-gradient(100deg,#F28AB8,#FFF4F8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+html[data-theme="pink"] .register-card,
+html[data-theme="pink"] .feature-card,
+html[data-theme="pink"] .login-card,
+html[data-theme="pink"] .auth-card,
+html[data-theme="pink"] .dashboard-card,
+html[data-theme="pink"] .dashboard-info-card {
+    box-shadow: 0 12px 35px rgba(192,68,121,.10);
+}
+
+html[data-theme="pink"] .form-label {
+    color: #FFF4F8;
+}
+
+html[data-theme="pink"] .custom-input {
+    color: #FFF4F8 !important;
+    background-color: #2A1220 !important;
+    border-color: #75405B !important;
+}
+
+html[data-theme="pink"] .custom-input::placeholder {
+    color: #D5B2C2;
+}
+
+html[data-theme="pink"] .custom-input option {
+    color: #FFF4F8;
+    background: #351525;
+}
+
+html[data-theme="pink"] .login-footer {
+    border-top-color: rgba(242,138,184,.15);
+}
+
+html[data-theme="pink"] .site-footer p {
+    color: #D5B2C2;
+}
+
+html[data-theme="pink"] .dashboard-welcome-card {
+    background: linear-gradient(120deg,#351525,#492039);
+    border-color: #75405B;
+}
+
+html[data-theme="pink"] .logout-btn {
+    color: #F28AB8;
+    border-color: #C04479;
+}
+
+html[data-theme="pink"] .logout-btn:hover {
+    background: #C04479;
+    color: #FFF4F8;
+}
+
+html[data-theme="pink"] .hero-tag {
+    color: #F28AB8;
+    background: rgba(242,138,184,.10);
+    border-color: rgba(242,138,184,.25);
+}
+
+/* =========================================
+   SHARED THEME TRANSITIONS
+========================================= */
+
+body,
+.custom-navbar,
+.site-footer,
+.feature-card,
+.register-card,
+.login-card,
+.auth-card,
+.dashboard-card,
+.dashboard-welcome-card,
+.dashboard-info-card,
+.dashboard-info,
+.nav-apply-btn,
+.btn-primary-custom,
+.btn-outline-custom,
+.register-submit-btn,
+.custom-input {
+    transition:
+        background .3s ease,
+        color .3s ease,
+        border-color .3s ease,
+        box-shadow .3s ease;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
 @media (max-width: 768px) {
+    .hero-section {
+        min-height: auto;
+    }
+
+    .hero-content {
+        padding: 75px 0;
+    }
+
+    .hero-content h1 {
+        letter-spacing: -2px;
+    }
+
+    .hero-section::after {
+        width: 220px;
+        height: 220px;
+        right: -130px;
+    }
+
+    .features-section {
+        padding: 70px 0;
+    }
+
+    .feature-card {
+        padding: 25px;
+    }
+
+    .register-card {
+        padding: 25px 18px;
+    }
+
+    .form-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .register-submit-btn {
+        width: 100%;
+    }
+
     .dashboard-header {
         align-items: flex-start;
         flex-direction: column;
@@ -881,5 +1030,15 @@ body {
 
     .dashboard-icon {
         font-size: 38px;
+    }
+}
+
+@media (max-width: 576px) {
+    .login-card {
+        padding: 25px 20px;
+    }
+
+    .login-section {
+        padding: 45px 0;
     }
 }

@@ -1,0 +1,243 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Accounts | ADMITPRO{% endblock %}
+
+{% block content %}
+
+<style>
+.accounts-page {
+    min-height: 100vh;
+    padding: 55px 20px 80px;
+    background: #081713;
+    color: #F2FFF8;
+    font-family: 'Inter', sans-serif;
+}
+
+.accounts-container {
+    max-width: 1050px;
+    margin: auto;
+}
+
+.accounts-heading {
+    margin-bottom: 30px;
+}
+
+.accounts-heading h1 {
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.accounts-heading p {
+    color: #A5BDB1;
+}
+
+.accounts-card {
+    background: #10251E;
+    border: 1px solid rgba(53,211,154,.15);
+    border-radius: 20px;
+    padding: 28px;
+    overflow: hidden;
+}
+
+.accounts-count {
+    color: #35D39A;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.table {
+    color: #F2FFF8;
+    vertical-align: middle;
+    margin-bottom: 0;
+}
+
+.table thead th {
+    color: #35D39A;
+    background: #17352A;
+    border-color: #285340;
+    padding: 15px;
+    white-space: nowrap;
+}
+
+.table tbody td {
+    background: #10251E;
+    color: #F2FFF8;
+    border-color: rgba(255,255,255,.08);
+    padding: 16px 15px;
+}
+
+.admin-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(53,211,154,.15);
+    color: #35D39A;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    margin-right: 10px;
+}
+
+.current-badge {
+    background: rgba(53,211,154,.15);
+    color: #35D39A;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.admin-badge {
+    background: rgba(255,255,255,.08);
+    color: #A5BDB1;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.back-btn {
+    display: inline-block;
+    margin-top: 25px;
+    text-decoration: none;
+    color: #35D39A;
+    border: 1px solid #16A875;
+    padding: 11px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.back-btn:hover {
+    background: #16A875;
+    color: white;
+}
+
+@media(max-width: 600px) {
+    .accounts-heading h1 {
+        font-size: 25px;
+    }
+
+    .accounts-card {
+        padding: 15px;
+    }
+}
+</style>
+
+<section class="accounts-page">
+    <div class="accounts-container">
+
+        <div class="accounts-heading">
+            <h1>👥 Admin Accounts</h1>
+            <p>View all administrator accounts registered in ADMITPRO.</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show">
+                        {{ message }}
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="accounts-card">
+
+            <div class="accounts-count">
+                Total Admin Accounts: {{ admins|length }}
+            </div>
+
+            <div class="table-responsive">
+                <table class="table">
+
+                    <thead>
+                        <tr>
+                            <th>Admin ID</th>
+                            <th>Username</th>
+                            <th>Account Type</th>
+                            <th>Account Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for admin in admins %}
+                        <tr>
+
+                            <td>#{{ admin.admin_id }}</td>
+
+                            <td>
+                                <span class="admin-avatar">
+                                    {{ admin.username[0]|upper }}
+                                </span>
+                                {{ admin.username }}
+                            </td>
+
+                            <td>
+                                <span class="admin-badge">
+                                    Administrator
+                                </span>
+                            </td>
+
+                            <td>
+                                {% if admin.admin_id == current_admin_id %}
+                                    <span class="current-badge">
+                                        Current Account
+                                    </span>
+                                {% else %}
+                                    <span class="current-badge">
+                                        Active
+                                    </span>
+                                {% endif %}
+                            </td>
+                            <td>
+    {% if admin.admin_id != current_admin_id %}
+
+        <form method="POST"
+              action="{{ url_for('admin_delete_account', admin_id=admin.admin_id) }}"
+              onsubmit="return confirm('Are you sure you want to delete this admin account?');">
+
+            <button type="submit"
+                    class="btn btn-danger btn-sm">
+                🗑 Delete
+            </button>
+
+        </form>
+
+    {% else %}
+
+        <span class="admin-badge">Protected</span>
+
+    {% endif %}
+</td>
+
+                        </tr>
+
+                        {% else %}
+                        <tr>
+                            <td colspan="5" class="text-center">
+                                No admin accounts found.
+                            </td>
+                        </tr>
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+
+        <a href="{{ url_for('admin_settings') }}" class="back-btn">
+            ← Back to Settings
+        </a>
+
+    </div>
+</section>
+
+{% endblock %}

@@ -338,6 +338,20 @@ def login():
                     student["must_change_password"]
                 )
 
+                # Student Login Tracking
+                cursor.execute("""
+                    INSERT INTO student_login_activity
+                    (student_id, is_active)
+                    VALUES (%s, TRUE)
+                """, (student["student_id"],))
+
+                login_id = cursor.lastrowid
+
+                connection.commit()
+
+                # Store login activity ID in session
+                session["student_login_id"] = login_id
+
                 return redirect(url_for("student_dashboard"))
 
             return render_template(
@@ -346,6 +360,9 @@ def login():
             )
 
         except Error:
+
+            if connection:
+                connection.rollback()
 
             app.logger.exception("Student login error")
 
@@ -363,8 +380,6 @@ def login():
                 connection.close()
 
     return render_template("login.html")
-
-
 # ==========================================
 # FIRST LOGIN PASSWORD CHANGE
 # ==========================================
@@ -589,6 +604,7 @@ def reset_password():
 # STUDENT DASHBOARD
 # ==========================================
 
+
 @app.route("/student-dashboard")
 def student_dashboard():
 
@@ -658,6 +674,7 @@ def student_dashboard():
             "profile_image": application_details["profile_image"]
         }
 
+        # Fetch application status history
         cursor.execute("""
             SELECT
                 history_id,
@@ -671,6 +688,31 @@ def student_dashboard():
 
         status_history = cursor.fetchall()
 
+        # Fetch student notifications
+        cursor.execute("""
+            SELECT
+                notification_id,
+                message,
+                is_read,
+                created_at
+            FROM notifications
+            WHERE student_id = %s
+            ORDER BY created_at DESC
+        """, (student_id,))
+
+        notifications = cursor.fetchall()
+
+        # Count unread notifications
+        cursor.execute("""
+            SELECT COUNT(*) AS unread_count
+            FROM notifications
+            WHERE student_id = %s
+            AND is_read = FALSE
+        """, (student_id,))
+
+        unread_result = cursor.fetchone()
+        unread_count = unread_result["unread_count"]
+
         return render_template(
             "student_dashboard.html",
             student_name=application_details["full_name"],
@@ -679,7 +721,9 @@ def student_dashboard():
             student_profile=student_profile,
             profile_image=application_details["profile_image"],
             status_history=status_history,
-            application_status=application_details["status"]
+            application_status=application_details["status"],
+            notifications=notifications,
+            unread_count=unread_count
         )
 
     except Error:
@@ -1212,6 +1256,60 @@ def student_update_profile():
     return redirect(url_for("student_dashboard"))
 
 
+
+@app.route("/student-mark-notification-read/<int:notification_id>",
+           methods=["POST"])
+def student_mark_notification_read(notification_id):
+
+    if "student_id" not in session:
+        flash("Please login first!", "warning")
+        return redirect(url_for("login"))
+
+    if session.get("must_change_password"):
+        return redirect(url_for("change_password"))
+
+    connection = None
+    cursor = None
+
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor()
+
+        cursor.execute("""
+            UPDATE notifications
+            SET is_read = TRUE
+            WHERE notification_id = %s
+            AND student_id = %s
+        """, (
+            notification_id,
+            session["student_id"]
+        ))
+
+        connection.commit()
+
+        if cursor.rowcount > 0:
+            flash("Notification marked as read!", "success")
+
+    except Error:
+
+        if connection:
+            connection.rollback()
+
+        app.logger.exception("Mark notification as read error")
+
+        flash("Unable to update notification!", "danger")
+
+    finally:
+
+        if cursor:
+            cursor.close()
+
+        if connection and connection.is_connected():
+            connection.close()
+
+    return redirect(url_for("student_dashboard") + "#notifications")
+
+
 # ==========================================
 # ADMIN LOGIN
 # ==========================================
@@ -1290,7 +1388,20 @@ def admin_login():
             if connection and connection.is_connected():
                 connection.close()
 
-    return render_template("admin_login.html")
+    print(
+        "ADMIN TEMPLATE:",
+        app.jinja_env.get_template("admin_login.html").filename
+    )
+
+    print(
+        "BASE TEMPLATE:",
+        app.jinja_env.get_template("base.html").filename
+    )
+
+    return render_template(
+        "admin_login.html",
+        debug_template_check="ADMIN LOGIN TEMPLATE CHECK"
+    )
 
 
 # ==========================================
@@ -1794,15 +1905,15 @@ def admin_dashboard():
         # Monthly Application Analytics
         cursor.execute("""
             SELECT
-                DATE_FORMAT(submitted_at, '%Y-%m') AS month_key,
-                COUNT(*) AS application_count
+                DATE_FORMAT(submitted_at, '%Y-%m') AS month,
+                COUNT(*) AS total
             FROM applications
             WHERE submitted_at >= DATE_FORMAT(
                 DATE_SUB(CURDATE(), INTERVAL 5 MONTH),
                 '%Y-%m-01'
             )
             GROUP BY DATE_FORMAT(submitted_at, '%Y-%m')
-            ORDER BY month_key ASC
+            ORDER BY month ASC
         """)
 
         monthly_applications = cursor.fetchall()
@@ -1813,7 +1924,7 @@ def admin_dashboard():
                 c.course_id,
                 c.course_name,
                 c.course_code,
-                COUNT(a.application_id) AS application_count
+                COUNT(a.application_id) AS total
             FROM courses AS c
             LEFT JOIN applications AS a
                 ON c.course_id = a.course_id
@@ -1821,7 +1932,7 @@ def admin_dashboard():
                 c.course_id,
                 c.course_name,
                 c.course_code
-            ORDER BY application_count DESC
+            ORDER BY total DESC
         """)
 
         course_applications = cursor.fetchall()
@@ -1873,6 +1984,524 @@ def admin_dashboard():
             connection.close()
 
 
+
+# ==========================================
+# ADMIN PROFILE
+# ==========================================
+
+@app.route("/admin-profile")
+def admin_profile():
+
+    if "admin_id" not in session:
+        flash("Please login as admin!", "warning")
+        return redirect(url_for("admin_login"))
+
+    connection = None
+    cursor = None
+
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor(dictionary=True)
+
+        cursor.execute("""
+            SELECT
+                admin_id,
+                username,
+                profile_image
+            FROM admins
+            WHERE admin_id = %s
+        """, (session["admin_id"],))
+
+        admin = cursor.fetchone()
+
+        if not admin:
+            session.clear()
+            flash("Admin account not found!", "danger")
+            return redirect(url_for("admin_login"))
+
+        return render_template(
+            "admin_profile.html",
+            admin=admin,
+            admin_id=admin["admin_id"],
+            admin_username=admin["username"],
+            profile_image=admin["profile_image"]
+        )
+
+    except Error:
+
+        app.logger.exception("Admin profile loading error")
+
+        flash("Unable to load admin profile!", "danger")
+
+        return redirect(url_for("admin_dashboard"))
+
+    finally:
+
+        if cursor:
+            cursor.close()
+
+        if connection and connection.is_connected():
+            connection.close()
+
+# ==========================================
+# ADMIN PROFILE PHOTO UPLOAD
+# ==========================================
+
+@app.route("/admin-upload-photo", methods=["POST"])
+def admin_upload_photo():
+
+    if "admin_id" not in session:
+        flash("Please login as admin!", "warning")
+        return redirect(url_for("admin_login"))
+
+    if "profile_image" not in request.files:
+        flash("Please select a profile photo!", "warning")
+        return redirect(url_for("admin_profile"))
+
+    file = request.files["profile_image"]
+
+    if file.filename == "":
+        flash("No image selected!", "warning")
+        return redirect(url_for("admin_profile"))
+
+    if not allowed_file(file.filename):
+        flash(
+            "Only PNG, JPG, JPEG and WEBP images are allowed!",
+            "danger"
+        )
+        return redirect(url_for("admin_profile"))
+
+    connection = None
+    cursor = None
+    new_filepath = None
+
+    try:
+        admin_id = session["admin_id"]
+
+        upload_folder = app.config["UPLOAD_FOLDER"]
+
+        os.makedirs(upload_folder, exist_ok=True)
+
+        original_filename = secure_filename(file.filename)
+        extension = original_filename.rsplit(".", 1)[1].lower()
+
+        new_filename = (
+            f"admin_{admin_id}_{secrets.token_hex(8)}.{extension}"
+        )
+
+        new_filepath = os.path.join(
+            upload_folder,
+            new_filename
+        )
+
+        connection = get_db_connection()
+        cursor = connection.cursor(dictionary=True)
+
+        # Get existing admin photo
+        cursor.execute("""
+            SELECT profile_image
+            FROM admins
+            WHERE admin_id = %s
+        """, (admin_id,))
+
+        admin = cursor.fetchone()
+
+        if not admin:
+            flash("Admin account not found!", "danger")
+            return redirect(url_for("admin_profile"))
+
+        old_image = admin["profile_image"]
+
+        # Save new image
+        file.save(new_filepath)
+
+        # Update database
+        cursor.execute("""
+            UPDATE admins
+            SET profile_image = %s
+            WHERE admin_id = %s
+        """, (new_filename, admin_id))
+
+        connection.commit()
+
+        # Delete old image after successful update
+        if old_image:
+            old_path = os.path.join(
+                upload_folder,
+                os.path.basename(old_image)
+            )
+
+            if os.path.isfile(old_path):
+                os.remove(old_path)
+
+        new_filepath = None
+
+        flash(
+            "Admin profile photo updated successfully!",
+            "success"
+        )
+
+    except Exception:
+
+        if connection:
+            connection.rollback()
+
+        if new_filepath and os.path.isfile(new_filepath):
+            os.remove(new_filepath)
+
+        app.logger.exception("Admin photo upload error")
+
+        flash("Unable to upload admin profile photo!", "danger")
+
+    finally:
+
+        if cursor:
+            cursor.close()
+
+        if connection and connection.is_connected():
+            connection.close()
+
+    return redirect(url_for("admin_profile"))
+
+# ==========================================
+# ADMIN SETTINGS
+# ==========================================
+
+@app.route("/admin-settings")
+def admin_settings():
+
+    if "admin_id" not in session:
+        flash("Please login as admin!", "warning")
+        return redirect(url_for("admin_login"))
+
+    return render_template(
+        "admin_settings.html",
+        admin_id=session["admin_id"],
+        admin_username=session.get("admin_username", "Admin")
+    )
+
+
+@app.route("/admin-change-password", methods=["POST"])
+def admin_change_password():
+
+    if "admin_id" not in session:
+        flash("Please login as admin!", "warning")
+        return redirect(url_for("admin_login"))
+
+    current_password = request.form.get("current_password", "").strip()
+    new_password = request.form.get("new_password", "").strip()
+    confirm_password = request.form.get("confirm_password", "").strip()
+
+    if not current_password or not new_password or not confirm_password:
+        flash("All password fields are required!", "danger")
+        return redirect(url_for("admin_settings"))
+
+    if len(new_password) < 8:
+        flash("New password must contain at least 8 characters!", "danger")
+        return redirect(url_for("admin_settings"))
+
+    if new_password != confirm_password:
+        flash("New password and confirm password do not match!", "danger")
+        return redirect(url_for("admin_settings"))
+
+    connection = None
+    cursor = None
+
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor(dictionary=True)
+
+        cursor.execute("""
+            SELECT password_hash
+            FROM admins
+            WHERE admin_id = %s
+        """, (session["admin_id"],))
+
+        admin = cursor.fetchone()
+
+        if not admin or not check_password_hash(
+            admin["password_hash"], current_password
+        ):
+            flash("Current password is incorrect!", "danger")
+            return redirect(url_for("admin_settings"))
+
+        cursor.execute("""
+            UPDATE admins
+            SET password_hash = %s
+            WHERE admin_id = %s
+        """, (
+            generate_password_hash(new_password),
+            session["admin_id"]
+        ))
+
+        connection.commit()
+
+        flash("Admin password changed successfully!", "success")
+
+    except Error:
+        if connection:
+            connection.rollback()
+
+        app.logger.exception("Admin password change error")
+        flash("Unable to change password. Please try again!", "danger")
+
+    finally:
+        if cursor:
+            cursor.close()
+
+        if connection and connection.is_connected():
+            connection.close()
+
+    return redirect(url_for("admin_settings"))
+@app.route("/admin-create-account", methods=["POST"])
+def admin_create_account():
+
+    if "admin_id" not in session:
+        flash("Please login as admin!", "warning")
+        return redirect(url_for("admin_login"))
+
+    username = request.form.get("username", "").strip()
+    password = request.form.get("password", "").strip()
+    confirm_password = request.form.get("confirm_password", "").strip()
+
+    if not username or not password or not confirm_password:
+        flash("All fields are required!", "danger")
+        return redirect(url_for("admin_settings"))
+
+    if len(username) < 3:
+        flash("Username must contain at least 3 characters!", "danger")
+        return redirect(url_for("admin_settings"))
+
+    if len(password) < 8:
+        flash("Password must contain at least 8 characters!", "danger")
+        return redirect(url_for("admin_settings"))
+
+    if password != confirm_password:
+        flash("Passwords do not match!", "danger")
+        return redirect(url_for("admin_settings"))
+
+    connection = None
+    cursor = None
+
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor()
+
+        cursor.execute("""
+            SELECT admin_id
+            FROM admins
+            WHERE username = %s
+        """, (username,))
+
+        if cursor.fetchone():
+            flash("Username already exists!", "danger")
+            return redirect(url_for("admin_settings"))
+
+        password_hash = generate_password_hash(password)
+
+        cursor.execute("""
+            INSERT INTO admins (username, password_hash)
+            VALUES (%s, %s)
+        """, (username, password_hash))
+
+        connection.commit()
+
+        flash("New admin account created successfully!", "success")
+
+    except Error:
+        if connection:
+            connection.rollback()
+
+        app.logger.exception("Admin account creation error")
+        flash("Unable to create admin account!", "danger")
+
+    finally:
+        if cursor:
+            cursor.close()
+
+        if connection and connection.is_connected():
+            connection.close()
+
+    return redirect(url_for("admin_settings"))
+@app.route("/admin-accounts")
+def admin_accounts():
+
+    if "admin_id" not in session:
+        flash("Please login as admin!", "warning")
+        return redirect(url_for("admin_login"))
+
+    connection = None
+    cursor = None
+
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor(dictionary=True)
+
+        cursor.execute("""
+            SELECT
+                admin_id,
+                username
+            FROM admins
+            ORDER BY admin_id ASC
+        """)
+
+        admins = cursor.fetchall()
+
+        return render_template(
+            "admin_accounts.html",
+            admins=admins,
+            current_admin_id=session["admin_id"]
+        )
+
+    except Error:
+        app.logger.exception("Admin accounts loading error")
+        flash("Unable to load admin accounts!", "danger")
+        return redirect(url_for("admin_settings"))
+
+    finally:
+        if cursor:
+            cursor.close()
+
+        if connection and connection.is_connected():
+            connection.close()
+
+
+@app.route("/admin-student-logins")
+def admin_student_logins():
+
+    if "admin_id" not in session:
+        flash("Please login as admin!", "warning")
+        return redirect(url_for("admin_login"))
+
+    connection = None
+    cursor = None
+
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor(dictionary=True)
+
+        # Total Registered Students
+        cursor.execute("""
+            SELECT COUNT(*) AS total_students
+            FROM students
+        """)
+        total_students = cursor.fetchone()["total_students"]
+
+        # Active Student Sessions
+        cursor.execute("""
+            SELECT COUNT(*) AS active_sessions
+            FROM student_login_activity
+            WHERE is_active = TRUE
+        """)
+        active_sessions = cursor.fetchone()["active_sessions"]
+
+        # Total Login Records
+        cursor.execute("""
+            SELECT COUNT(*) AS total_logins
+            FROM student_login_activity
+        """)
+        total_logins = cursor.fetchone()["total_logins"]
+
+        # Student Login History
+        cursor.execute("""
+            SELECT
+                sla.login_id,
+                sla.student_id,
+                sla.login_time,
+                sla.logout_time,
+                sla.is_active,
+                s.application_no,
+                s.full_name,
+                s.email,
+                s.phone,
+                s.profile_image,
+                c.course_name
+
+            FROM student_login_activity AS sla
+
+            JOIN students AS s
+                ON sla.student_id = s.student_id
+
+            LEFT JOIN applications AS a
+                ON s.student_id = a.student_id
+
+            LEFT JOIN courses AS c
+                ON a.course_id = c.course_id
+
+            ORDER BY sla.login_time DESC
+            LIMIT 100
+        """)
+
+        login_records = cursor.fetchall()
+
+        return render_template(
+            "admin_student_logins.html",
+            total_students=total_students,
+            active_sessions=active_sessions,
+            total_logins=total_logins,
+            login_records=login_records
+        )
+
+    except Error:
+
+        app.logger.exception("Student login monitoring error")
+        flash("Unable to load student login details!", "danger")
+        return redirect(url_for("admin_dashboard"))
+
+    finally:
+
+        if cursor:
+            cursor.close()
+
+        if connection and connection.is_connected():
+            connection.close()
+
+
+@app.route("/admin-delete-account/<int:admin_id>", methods=["POST"])
+def admin_delete_account(admin_id):
+
+    if "admin_id" not in session:
+        flash("Please login as admin!", "warning")
+        return redirect(url_for("admin_login"))
+
+    # Prevent deleting the currently logged-in admin
+    if admin_id == session["admin_id"]:
+        flash("You cannot delete your own admin account!", "danger")
+        return redirect(url_for("admin_accounts"))
+
+    connection = None
+    cursor = None
+
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor()
+
+        cursor.execute("""
+            DELETE FROM admins
+            WHERE admin_id = %s
+        """, (admin_id,))
+
+        if cursor.rowcount == 0:
+            flash("Admin account not found!", "warning")
+        else:
+            connection.commit()
+            flash("Admin account deleted successfully!", "success")
+
+    except Error:
+        if connection:
+            connection.rollback()
+
+        app.logger.exception("Admin account deletion error")
+        flash("Unable to delete admin account!", "danger")
+
+    finally:
+        if cursor:
+            cursor.close()
+
+        if connection and connection.is_connected():
+            connection.close()
+
+    return redirect(url_for("admin_accounts"))
 # ==========================================
 # COURSE-WISE APPLICATION DETAILS
 # ==========================================
@@ -2184,6 +2813,7 @@ def admin_application_details(application_id):
 # ADMIN APPLICATION STATUS UPDATE
 # ==========================================
 
+
 @app.route(
     "/admin-update-status/<int:application_id>",
     methods=["POST"]
@@ -2250,6 +2880,23 @@ def admin_update_status(application_id):
             remarks
         ))
 
+        # Create student notification
+        notification_message = (
+            f"Your application status has been updated to: {new_status}."
+        )
+
+        if remarks:
+            notification_message += f" Remarks: {remarks}"
+
+        cursor.execute("""
+            INSERT INTO notifications
+            (student_id, message)
+            VALUES (%s, %s)
+        """, (
+            student_id,
+            notification_message[:255]
+        ))
+
         connection.commit()
 
         flash(
@@ -2300,9 +2947,44 @@ def admin_logout():
 # ==========================================
 # STUDENT LOGOUT
 # ==========================================
-
 @app.route("/logout")
 def logout():
+
+    connection = None
+    cursor = None
+
+    try:
+        student_login_id = session.get("student_login_id")
+
+        if student_login_id:
+
+            connection = get_db_connection()
+            cursor = connection.cursor()
+
+            cursor.execute("""
+                UPDATE student_login_activity
+                SET
+                    logout_time = CURRENT_TIMESTAMP,
+                    is_active = FALSE
+                WHERE login_id = %s
+            """, (student_login_id,))
+
+            connection.commit()
+
+    except Error:
+
+        if connection:
+            connection.rollback()
+
+        app.logger.exception("Student logout tracking error")
+
+    finally:
+
+        if cursor:
+            cursor.close()
+
+        if connection and connection.is_connected():
+            connection.close()
 
     session.clear()
 

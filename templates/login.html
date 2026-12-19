@@ -5,76 +5,761 @@
 
 {% block content %}
 
-<section class="login-section">
-    <div class="container">
+<style>
+/* =========================================
+   ADMITPRO - STUDENT LOGIN
+   ADMIN LOGIN MATCHING DESIGN
+========================================= */
 
-        <div class="login-wrapper">
+.student-login-section {
+    min-height: calc(100vh - 100px);
+    padding: 45px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
-            <div class="login-heading">
-                <span class="register-tag">STUDENT PORTAL</span>
-                <h1>Welcome <span>Back.</span></h1>
-                <p>Login to access your admission application and track your progress.</p>
+.student-login-wrapper {
+    width: 100%;
+    max-width: 1080px;
+    min-height: 590px;
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    background: var(--surface);
+    box-shadow: 0 25px 70px rgba(0,0,0,0.25);
+}
+
+/* LEFT VISUAL PANEL */
+
+.student-visual-panel {
+    position: relative;
+    min-height: 590px;
+    padding: 45px 35px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% 42%,
+        var(--student-glow),
+        transparent 55%),
+        var(--bg);
+    border-right: 1px solid var(--border);
+}
+
+.student-brand {
+    position: absolute;
+    top: 30px;
+    left: 35px;
+    color: var(--text);
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.student-brand span {
+    color: var(--student-accent);
+}
+
+.student-visual-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+.student-visual-content .portal-label {
+    display: inline-block;
+    padding: 8px 17px;
+    margin-bottom: 12px;
+    border: 1px solid var(--student-accent);
+    border-radius: 30px;
+    color: var(--student-accent);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* THEME COLORS */
+
+.student-visual-panel {
+    --student-accent: #35D39A;
+    --student-second: #8FF0C6;
+    --student-glow: rgba(53,211,154,0.14);
+}
+
+html[data-theme="green"] .student-visual-panel {
+    --student-accent: #35D39A;
+    --student-second: #8FF0C6;
+    --student-glow: rgba(53,211,154,0.14);
+}
+
+html[data-theme="gold"] .student-visual-panel {
+    --student-accent: #F0B45A;
+    --student-second: #FFE0A3;
+    --student-glow: rgba(240,180,90,0.14);
+}
+
+html[data-theme="darkblue"] .student-visual-panel {
+    --student-accent: #62B6E8;
+    --student-second: #A7DCFF;
+    --student-glow: rgba(98,182,232,0.14);
+}
+
+html[data-theme="purple"] .student-visual-panel {
+    --student-accent: #C084FC;
+    --student-second: #E0C1FF;
+    --student-glow: rgba(192,132,252,0.14);
+}
+
+html[data-theme="black"] .student-visual-panel {
+    --student-accent: #E5E7EB;
+    --student-second: #FFFFFF;
+    --student-glow: rgba(229,231,235,0.10);
+}
+
+html[data-theme="pink"] .student-visual-panel {
+    --student-accent: #F28AB8;
+    --student-second: #FFC1DA;
+    --student-glow: rgba(242,138,184,0.14);
+}
+
+/* GRADUATION ILLUSTRATION */
+
+.graduation-stage {
+    position: relative;
+    width: 260px;
+    height: 205px;
+    margin: 5px auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    isolation: isolate;
+}
+
+.cap-orbit {
+    position: absolute;
+    width: 225px;
+    height: 95px;
+    border: 1.5px solid var(--student-accent);
+    border-radius: 50%;
+    opacity: 0.45;
+    transform: rotate(-15deg);
+    box-shadow: 0 0 15px var(--student-glow);
+    animation: studentOrbit 9s linear infinite;
+}
+
+.cap-orbit.orbit-two {
+    width: 190px;
+    height: 145px;
+    opacity: 0.25;
+    animation: studentOrbitReverse 12s linear infinite;
+}
+
+.cap-art {
+    position: relative;
+    width: 145px;
+    height: 130px;
+    z-index: 2;
+    filter: drop-shadow(0 0 15px var(--student-glow));
+    animation: studentCapFloat 3.5s ease-in-out infinite;
+}
+
+.cap-board {
+    position: absolute;
+    width: 125px;
+    height: 72px;
+    left: 10px;
+    top: 12px;
+    background: var(--student-accent);
+    clip-path: polygon(50% 0, 100% 42%, 50% 84%, 0 42%);
+}
+
+.cap-board::after {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    background: var(--bg);
+    clip-path: polygon(50% 0, 100% 42%, 50% 84%, 0 42%);
+}
+
+.cap-base {
+    position: absolute;
+    width: 85px;
+    height: 42px;
+    left: 30px;
+    top: 57px;
+    border: 3px solid var(--student-accent);
+    border-top: 0;
+    border-radius: 0 0 45% 45%;
+    transform: perspective(60px) rotateX(-8deg);
+}
+
+.cap-tassel {
+    position: absolute;
+    width: 3px;
+    height: 48px;
+    top: 38px;
+    right: 13px;
+    background: var(--student-accent);
+    border-radius: 5px;
+    transform: rotate(-13deg);
+    transform-origin: top;
+    animation: studentTassel 2.5s ease-in-out infinite;
+}
+
+.cap-tassel::after {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 14px;
+    left: -3px;
+    bottom: -8px;
+    border-radius: 3px 3px 6px 6px;
+    background: var(--student-accent);
+}
+
+.cap-particle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--student-second);
+    box-shadow: 0 0 12px var(--student-accent);
+    animation: studentParticle 2s ease-in-out infinite;
+}
+
+.cap-particle.p1 {
+    top: 30px;
+    left: 28px;
+}
+
+.cap-particle.p2 {
+    top: 55px;
+    right: 25px;
+    animation-delay: .5s;
+}
+
+.cap-particle.p3 {
+    bottom: 35px;
+    left: 45px;
+    animation-delay: 1s;
+}
+
+.cap-particle.p4 {
+    bottom: 40px;
+    right: 45px;
+    animation-delay: 1.5s;
+}
+
+@keyframes studentCapFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+    50% {
+        transform: translateY(-12px) rotate(3deg);
+    }
+}
+
+@keyframes studentTassel {
+    0%, 100% { transform: rotate(-13deg); }
+    50% { transform: rotate(12deg); }
+}
+
+@keyframes studentOrbit {
+    from { transform: rotate(-15deg); }
+    to { transform: rotate(345deg); }
+}
+
+@keyframes studentOrbitReverse {
+    from { transform: rotate(55deg); }
+    to { transform: rotate(-305deg); }
+}
+
+@keyframes studentParticle {
+    0%, 100% {
+        opacity: .35;
+        transform: scale(.7);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+
+.student-visual-content h1 {
+    margin: 12px 0;
+    color: var(--text);
+    font-size: clamp(30px, 4vw, 42px);
+    font-weight: 800;
+}
+
+.student-visual-content h1 span {
+    color: var(--student-accent);
+}
+
+.student-visual-content p {
+    max-width: 350px;
+    margin: 0 auto;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* RIGHT FORM PANEL */
+
+.student-form-panel {
+    padding: 65px 55px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--surface);
+}
+
+.student-form-icon {
+    width: 52px;
+    height: 52px;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    color: var(--student-form-accent);
+    background: var(--student-form-bg);
+    font-size: 24px;
+}
+
+.student-form-panel {
+    --student-form-accent: #35D39A;
+    --student-form-bg: rgba(53,211,154,.12);
+}
+
+html[data-theme="green"] .student-form-panel {
+    --student-form-accent: #35D39A;
+    --student-form-bg: rgba(53,211,154,.12);
+}
+
+html[data-theme="gold"] .student-form-panel {
+    --student-form-accent: #F0B45A;
+    --student-form-bg: rgba(240,180,90,.12);
+}
+
+html[data-theme="darkblue"] .student-form-panel {
+    --student-form-accent: #62B6E8;
+    --student-form-bg: rgba(98,182,232,.12);
+}
+
+html[data-theme="purple"] .student-form-panel {
+    --student-form-accent: #C084FC;
+    --student-form-bg: rgba(192,132,252,.12);
+}
+
+html[data-theme="black"] .student-form-panel {
+    --student-form-accent: #E5E7EB;
+    --student-form-bg: rgba(229,231,235,.10);
+}
+
+html[data-theme="pink"] .student-form-panel {
+    --student-form-accent: #F28AB8;
+    --student-form-bg: rgba(242,138,184,.12);
+}
+
+.student-form-heading h2 {
+    color: var(--text);
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.student-form-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 28px;
+}
+
+.student-form-panel .form-label {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.student-form-panel .custom-input {
+    width: 100%;
+    min-height: 50px;
+    padding: 12px 15px;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    box-shadow: none;
+}
+
+.student-form-panel .custom-input:focus {
+    border-color: var(--student-form-accent);
+    box-shadow: 0 0 0 3px var(--student-form-bg);
+}
+
+.student-form-panel .custom-input::placeholder {
+    color: var(--muted);
+    opacity: .75;
+}
+
+/* PASSWORD EYE */
+
+.student-password-field {
+    position: relative;
+}
+
+.student-password-field .custom-input {
+    padding-right: 52px;
+}
+
+.student-password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 13px;
+    transform: translateY(-50%);
+    padding: 5px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.student-password-toggle:hover {
+    color: var(--student-form-accent);
+}
+
+.student-password-toggle svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* FORGOT PASSWORD */
+
+.student-forgot-link {
+    color: var(--student-form-accent);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.student-forgot-link:hover {
+    text-decoration: underline;
+}
+
+/* LOGIN BUTTON */
+
+.student-submit-btn {
+    min-height: 51px;
+    border: none;
+    border-radius: 10px;
+    background: var(--student-form-accent);
+    color: #081713;
+    font-size: 14px;
+    font-weight: 800;
+    transition: .25s ease;
+}
+
+.student-submit-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow: 0 8px 22px var(--student-form-bg);
+}
+
+.student-submit-btn span {
+    margin-left: 8px;
+    font-size: 18px;
+}
+
+/* FOOTER */
+
+.student-login-footer {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+
+.student-login-footer p {
+    margin-bottom: 7px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.student-login-footer a {
+    color: var(--student-form-accent);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.student-login-footer a:hover {
+    text-decoration: underline;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    .student-login-wrapper {
+        max-width: 560px;
+        grid-template-columns: 1fr;
+    }
+
+    .student-visual-panel {
+        min-height: 390px;
+        padding: 65px 25px 30px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .student-brand {
+        top: 20px;
+        left: 25px;
+    }
+
+    .graduation-stage {
+        height: 165px;
+        transform: scale(.85);
+        margin-bottom: 0;
+    }
+
+    .student-form-panel {
+        padding: 40px 35px;
+    }
+}
+
+@media (max-width: 480px) {
+    .student-login-section {
+        padding: 20px 12px;
+    }
+
+    .student-visual-panel {
+        min-height: 350px;
+    }
+
+    .student-form-panel {
+        padding: 35px 22px;
+    }
+
+    .student-form-heading h2 {
+        font-size: 26px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cap-art,
+    .cap-orbit,
+    .cap-tassel,
+    .cap-particle {
+        animation: none !important;
+    }
+}
+</style>
+
+<section class="student-login-section">
+    <div class="student-login-wrapper">
+
+        <!-- LEFT: GRADUATION ILLUSTRATION -->
+
+        <div class="student-visual-panel">
+
+            <div class="student-brand">
+                ADMIT<span>PRO</span>
             </div>
 
-            <div class="login-card">
+            <div class="student-visual-content">
 
-                <div class="form-heading">
-                    <h2>Student Login</h2>
-                    <p>Enter your application credentials below.</p>
+                <div class="graduation-stage">
+
+                    <div class="cap-orbit"></div>
+                    <div class="cap-orbit orbit-two"></div>
+
+                    <span class="cap-particle p1"></span>
+                    <span class="cap-particle p2"></span>
+                    <span class="cap-particle p3"></span>
+                    <span class="cap-particle p4"></span>
+
+                    <div class="cap-art">
+                        <div class="cap-board"></div>
+                        <div class="cap-base"></div>
+                        <div class="cap-tassel"></div>
+                    </div>
+
                 </div>
 
-                {% if error %}
-                    <div class="alert alert-danger">
-                        {{ error }}
-                    </div>
-                {% endif %}
+                <span class="portal-label">STUDENT PORTAL</span>
 
-                <form method="POST" action="/login">
+                <h1>Welcome <span>Back.</span></h1>
 
-                    <div class="mb-4">
-                        <label class="form-label">Application Number *</label>
-                        <input
-                            type="text"
-                            name="application_no"
-                            class="form-control custom-input"
-                            placeholder="Example: ADM202600001"
-                            required
-                        >
-                    </div>
+                <p>
+                    Your academic journey continues here.
+                    Login to access your admission application
+                    and track your progress.
+                </p>
 
-                    <div class="mb-3">
-                        <label class="form-label">Password *</label>
+            </div>
+
+        </div>
+
+        <!-- RIGHT: LOGIN FORM -->
+
+        <div class="student-form-panel">
+
+            <div class="student-form-icon">
+                <i class="bi bi-person-fill"></i>
+            </div>
+
+            <div class="student-form-heading">
+                <h2>Student Login</h2>
+                <p>Enter your application credentials below.</p>
+            </div>
+
+            {% if error %}
+                <div class="alert alert-danger">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            <form method="POST" action="{{ url_for('login') }}">
+
+                <div class="mb-4">
+                    <label class="form-label">
+                        Application Number *
+                    </label>
+
+                    <input
+                        type="text"
+                        name="application_no"
+                        class="form-control custom-input"
+                        placeholder="Example: ADM202600001"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">
+                        Password *
+                    </label>
+
+                    <div class="student-password-field">
                         <input
                             type="password"
+                            id="studentPassword"
                             name="password"
                             class="form-control custom-input"
-                            placeholder="Enter your full name"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
                             required
                         >
+
+                        <button
+                            type="button"
+                            class="student-password-toggle"
+                            id="studentPasswordToggle"
+                            aria-label="Show password"
+                        >
+                            <svg id="studentEyeIcon"
+                                 xmlns="http://www.w3.org/2000/svg"
+                                 width="20"
+                                 height="20"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="2"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round">
+                                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
                     </div>
-
-                    <div class="text-end mb-4">
-                        <a href="/forgot-password" class="forgot-password-link">
-                            Forgot Password?
-                        </a>
-                    </div>
-
-                    <button type="submit" class="register-submit-btn w-100">
-                        Login to Account <span>→</span>
-                    </button>
-
-                </form>
-
-                <div class="login-footer">
-                    <p>Don't have an application?</p>
-                    <a href="/register">Apply for Admission →</a>
                 </div>
 
+                <div class="text-end mb-4">
+                    <a href="{{ url_for('forgot_password') }}"
+                       class="student-forgot-link">
+                        Forgot Password?
+                    </a>
+                </div>
+
+                <button type="submit"
+                        class="student-submit-btn w-100">
+                    Login to Account <span>→</span>
+                </button>
+
+            </form>
+
+            <div class="student-login-footer">
+                <p>Don't have an application?</p>
+
+                <a href="{{ url_for('register') }}">
+                    Apply for Admission →
+                </a>
             </div>
 
         </div>
 
     </div>
 </section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const passwordInput =
+        document.getElementById("studentPassword");
+
+    const toggleButton =
+        document.getElementById("studentPasswordToggle");
+
+    const eyeIcon =
+        document.getElementById("studentEyeIcon");
+
+    if (passwordInput && toggleButton && eyeIcon) {
+
+        toggleButton.addEventListener("click", function () {
+
+            const isPassword =
+                passwordInput.type === "password";
+
+            passwordInput.type =
+                isPassword ? "text" : "password";
+
+            toggleButton.setAttribute(
+                "aria-label",
+                isPassword ? "Hide password" : "Show password"
+            );
+
+            if (isPassword) {
+                eyeIcon.innerHTML = `
+                    <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19
+                    C5.6 19 2 12 2 12a21.77 21.77 0 0 1 5.06-5.94"/>
+                    <path d="M9.9 4.24A10.93 10.93 0 0 1 12 4
+                    c6.4 0 10 8 10 8a21.8 21.8 0 0 1-3.1 4.2"/>
+                    <path d="M14.12 14.12a3 3 0 0 1-4.24-4.24"/>
+                    <path d="m2 2 20 20"/>
+                `;
+            } else {
+                eyeIcon.innerHTML = `
+                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                `;
+            }
+
+        });
+    }
+
+});
+</script>
 
 {% endblock %}

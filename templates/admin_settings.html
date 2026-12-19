@@ -1,0 +1,289 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Settings | ADMITPRO{% endblock %}
+
+{% block content %}
+
+<style>
+.settings-page {
+    min-height: 100vh;
+    padding: 55px 20px 80px;
+    background: #081713;
+    color: #F2FFF8;
+    font-family: 'Inter', sans-serif;
+}
+
+.settings-container {
+    max-width: 850px;
+    margin: auto;
+}
+
+.settings-heading {
+    margin-bottom: 30px;
+}
+
+.settings-heading h1 {
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.settings-heading p {
+    color: #A5BDB1;
+}
+
+.settings-card {
+    background: #10251E;
+    border: 1px solid rgba(53,211,154,.15);
+    border-radius: 20px;
+    padding: 28px;
+    margin-bottom: 24px;
+}
+
+.settings-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 22px;
+    color: #35D39A;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+.info-label {
+    color: #A5BDB1;
+}
+
+.info-value {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.form-label {
+    color: #D9F5E7;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-control {
+    background: #081713;
+    color: #F2FFF8;
+    border: 1px solid #285340;
+    border-radius: 10px;
+    padding: 12px 14px;
+}
+
+.form-control:focus {
+    background: #081713;
+    color: #F2FFF8;
+    border-color: #35D39A;
+    box-shadow: 0 0 0 3px rgba(53,211,154,.12);
+}
+
+.form-control::placeholder {
+    color: #789589;
+}
+
+.password-btn {
+    background: #16A875;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 22px;
+    font-weight: 700;
+    margin-top: 10px;
+    transition: .3s;
+}
+
+.password-btn:hover {
+    background: #35D39A;
+    color: #081713;
+    transform: translateY(-2px);
+}
+
+.back-btn {
+    display: inline-block;
+    text-decoration: none;
+    color: #35D39A;
+    border: 1px solid #16A875;
+    padding: 11px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.back-btn:hover {
+    background: #16A875;
+    color: white;
+}
+
+.security-note {
+    color: #A5BDB1;
+    font-size: 13px;
+    margin-top: 15px;
+}
+</style>
+
+<section class="settings-page">
+    <div class="settings-container">
+
+        <div class="settings-heading">
+            <h1>⚙️ Admin Settings</h1>
+            <p>Manage your ADMITPRO administrator account and security.</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="settings-card">
+            <h3>👤 Account Information</h3>
+
+            <div class="info-row">
+                <span class="info-label">Admin ID</span>
+                <span class="info-value">{{ admin_id }}</span>
+            </div>
+
+            <div class="info-row">
+                <span class="info-label">Username</span>
+                <span class="info-value">{{ admin_username }}</span>
+            </div>
+
+            <div class="info-row">
+                <span class="info-label">Account Type</span>
+                <span class="info-value">Administrator</span>
+            </div>
+
+            <div class="info-row">
+                <span class="info-label">Account Status</span>
+                <span class="info-value" style="color:#35D39A;">Active</span>
+            </div>
+        </div>
+
+        <div class="settings-card">
+            <h3>🔐 Change Admin Password</h3>
+            <!-- CREATE NEW ADMIN ACCOUNT -->
+
+<div class="settings-card">
+
+    <h3>👥 Create New Admin Account</h3>
+
+    <p style="color:#A5BDB1; margin-bottom:22px;">
+        Create another administrator account for ADMITPRO.
+    </p>
+
+    <form method="POST"
+          action="{{ url_for('admin_create_account') }}">
+
+        <div class="mb-3">
+            <label class="form-label">New Admin Username</label>
+
+            <input type="text"
+                   name="username"
+                   class="form-control"
+                   placeholder="Enter admin username"
+                   minlength="3"
+                   required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Password</label>
+
+            <input type="password"
+                   name="password"
+                   class="form-control"
+                   placeholder="Enter password (minimum 8 characters)"
+                   minlength="8"
+                   required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Confirm Password</label>
+
+            <input type="password"
+                   name="confirm_password"
+                   class="form-control"
+                   placeholder="Confirm password"
+                   minlength="8"
+                   required>
+        </div>
+
+        <button type="submit" class="password-btn">
+            ➕ Create Admin Account
+        </button>
+
+    </form>
+
+    <p class="security-note">
+        Each administrator will have a separate login account.
+    </p>
+
+</div>
+
+            <form method="POST" action="{{ url_for('admin_change_password') }}">
+
+                <div class="mb-3">
+                    <label class="form-label">Current Password</label>
+                    <input type="password"
+                           name="current_password"
+                           class="form-control"
+                           placeholder="Enter current password"
+                           autocomplete="current-password"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">New Password</label>
+                    <input type="password"
+                           name="new_password"
+                           class="form-control"
+                           placeholder="Enter new password (minimum 8 characters)"
+                           minlength="8"
+                           autocomplete="new-password"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Confirm New Password</label>
+                    <input type="password"
+                           name="confirm_password"
+                           class="form-control"
+                           placeholder="Confirm new password"
+                           minlength="8"
+                           autocomplete="new-password"
+                           required>
+                </div>
+
+                <button type="submit" class="password-btn">
+                    🔒 Update Password
+                </button>
+
+            </form>
+
+            <p class="security-note">
+                Use a strong password with at least 8 characters.
+            </p>
+        </div>
+
+        <a href="{{ url_for('admin_dashboard') }}" class="back-btn">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+</section>
+
+{% endblock %}

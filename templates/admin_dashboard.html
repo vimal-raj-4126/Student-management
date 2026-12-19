@@ -1,407 +1,848 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard | ADMITPRO</title>
+{% extends "base.html" %}
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% block title %}Admin Dashboard | ADMITPRO{% endblock %}
 
-    <style>
-        :root {
-            --bg: #081713;
-            --surface: #10251E;
-            --surface-light: #17352A;
-            --green: #16A875;
-            --mint: #35D39A;
-            --text: #F2FFF8;
-            --muted: #A5BDB1;
-        }
+{% block content %}
 
-        * { box-sizing: border-box; }
+<style>
+/* =========================================
+   ADMITPRO ADMIN DASHBOARD
+   SIX THEME SUPPORT
+========================================= */
 
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 25px;
-        }
+.admin-dashboard {
+    --dash-accent: var(--mint);
+    --dash-secondary: var(--green);
+    --dash-glow: color-mix(in srgb, var(--mint) 12%, transparent);
+    color: var(--text);
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 85% 0%,
+        var(--dash-glow), transparent 28%),
+        var(--bg);
+    font-family: 'Inter', sans-serif;
+}
 
-        body {
-            margin: 0;
-            min-height: 100vh;
-            background: var(--bg);
-            color: var(--text);
-            font-family: Arial, sans-serif;
-        }
+.admin-dashboard * {
+    box-sizing: border-box;
+}
 
-        .sidebar {
-            position: fixed;
-            width: 250px;
-            height: 100vh;
-            padding: 28px 20px;
-            background: var(--surface);
-            border-right: 1px solid var(--surface-light);
-            overflow-y: auto;
-        }
+.admin-dashboard a {
+    text-decoration: none;
+}
 
-        .brand {
-            color: var(--mint);
-            font-size: 27px;
-            font-weight: bold;
-            margin-bottom: 45px;
-        }
+/* SIDEBAR */
 
-        .nav-link {
-            color: var(--muted);
-            padding: 13px 15px;
-            margin-bottom: 10px;
-            border-radius: 9px;
-            text-decoration: none;
-            display: block;
-            transition: 0.3s;
-        }
+.admin-dashboard .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 260px;
+    height: 100vh;
+    padding: 27px 18px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    z-index: 1000;
+    overflow-y: auto;
+    transition: transform .35s ease;
+}
 
-        .nav-link.active,
-        .nav-link:hover {
-            background: var(--surface-light);
-            color: var(--mint);
-        }
+.admin-dashboard .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 10px 32px;
+    color: var(--mint);
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
 
-        .main {
-            margin-left: 250px;
-            padding: 35px;
-        }
+.admin-dashboard .brand-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg,var(--green),var(--mint));
+    color: var(--bg);
+    border-radius: 13px;
+    font-size: 23px;
+}
 
-        .topbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 35px;
-            gap: 15px;
-        }
+.admin-dashboard .sidebar-label {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    padding: 10px 13px;
+    margin-top: 8px;
+}
 
-        .welcome {
-            color: var(--muted);
-            margin-top: 8px;
-        }
+.admin-dashboard .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: var(--muted);
+    padding: 12px 14px;
+    margin: 5px 0;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all .25s ease;
+    border: 1px solid transparent;
+}
 
-        .admin-badge {
-            background: var(--surface-light);
-            color: var(--mint);
-            padding: 10px 18px;
-            border-radius: 30px;
-        }
+.admin-dashboard .nav-icon {
+    width: 23px;
+    text-align: center;
+    font-size: 17px;
+}
 
-        .notification-btn {
-            position: relative;
-            width: 44px;
-            height: 44px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--surface-light);
-            border: 1px solid #285542;
-            border-radius: 50%;
-            text-decoration: none;
-            font-size: 21px;
-            transition: 0.3s;
-        }
+.admin-dashboard .nav-link:hover,
+.admin-dashboard .nav-link.active {
+    color: var(--mint);
+    background: color-mix(in srgb,var(--mint) 13%,transparent);
+    border-color: color-mix(in srgb,var(--mint) 20%,transparent);
+    transform: translateX(4px);
+}
 
-        .notification-btn:hover {
-            background: var(--green);
-            transform: translateY(-3px);
-        }
+.admin-dashboard .sidebar-bottom {
+    margin-top: 30px;
+    padding: 16px;
+    border-radius: 13px;
+    background: var(--surface-light);
+    border: 1px solid var(--border);
+}
 
-        .notification-count {
-            position: absolute;
-            top: -6px;
-            right: -6px;
-            min-width: 20px;
-            height: 20px;
-            padding: 0 5px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #ef4444;
-            color: white;
-            border-radius: 20px;
-            font-size: 11px;
-            font-weight: bold;
-            border: 2px solid var(--bg);
-        }
+.admin-dashboard .sidebar-bottom small {
+    color: var(--muted);
+    font-size: 11px;
+}
 
-        .stat-card {
-            background: var(--surface);
-            border: 1px solid var(--surface-light);
-            padding: 25px;
-            border-radius: 15px;
-            height: 100%;
-            transition: 0.3s;
-            display: block;
-            color: var(--text);
-            text-decoration: none;
-            cursor: pointer;
-        }
+.admin-dashboard .sidebar-bottom strong {
+    display: block;
+    color: var(--mint);
+    margin-top: 5px;
+    font-size: 13px;
+}
 
-        .stat-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--mint);
-            background: var(--surface-light);
-            color: var(--text);
-            box-shadow: 0 8px 25px rgba(22, 168, 117, 0.12);
-        }
+/* MAIN */
 
-        .stat-label {
-            color: var(--muted);
-            font-size: 14px;
-        }
+.admin-dashboard .main {
+    margin-left: 260px;
+    padding: 30px 35px 25px;
+    min-height: 100vh;
+    transition: .3s;
+}
 
-        .stat-number {
-            font-size: 34px;
-            font-weight: bold;
-            margin-top: 12px;
-        }
+/* TOPBAR */
 
-        .stat-icon {
-            font-size: 27px;
-            margin-bottom: 15px;
-        }
+.admin-dashboard .topbar {
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 17px 22px;
+    margin-bottom: 32px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    box-shadow: var(--shadow);
+}
 
-        .click-hint {
-            font-size: 12px;
-            color: var(--mint);
-            margin-top: 12px;
-        }
+.admin-dashboard .topbar h2 {
+    font-size: 22px;
+    font-weight: 800;
+    margin: 0;
+    color: var(--text);
+}
 
-        .section-card {
-            background: var(--surface);
-            border: 1px solid var(--surface-light);
-            border-radius: 15px;
-            padding: 25px;
-            margin-top: 30px;
-        }
+.admin-dashboard .welcome {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 7px 0 0;
+}
 
-        .chart-container {
-            position: relative;
-            height: 320px;
-            width: 100%;
-            margin-top: 25px;
-        }
+.admin-dashboard .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    flex-wrap: wrap;
+}
 
-        #courseChart { cursor: pointer; }
+.admin-dashboard .notification-btn {
+    position: relative;
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface-light);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    font-size: 19px;
+    transition: .25s;
+}
 
-        .chart-hint {
-            color: var(--mint);
-            font-size: 13px;
-            margin-top: 10px;
-        }
+.admin-dashboard .notification-btn:hover {
+    background: var(--green);
+    transform: translateY(-3px);
+}
 
-        .activity-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 15px;
-            padding: 18px 0;
-            border-bottom: 1px solid var(--surface-light);
-        }
+.admin-dashboard .notification-count {
+    position: absolute;
+    top: -7px;
+    right: -7px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ef4444;
+    color: white;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+    border: 2px solid var(--bg);
+}
 
-        .activity-item:last-child { border-bottom: none; }
+.admin-dashboard .admin-badge {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface-light);
+    color: var(--mint);
+    font-size: 12px;
+    font-weight: 700;
+}
 
-        .activity-icon {
-            min-width: 42px;
-            height: 42px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--surface-light);
-            border-radius: 50%;
-            font-size: 19px;
-        }
+.admin-dashboard .admin-avatar {
+    width: 27px;
+    height: 27px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg,var(--green),var(--mint));
+    color: var(--bg);
+}
 
-        .activity-details {
-            flex: 1;
-            min-width: 0;
-        }
+.admin-dashboard .logout-btn {
+    color: #ff9999;
+    border: 1px solid rgba(255,100,100,.3);
+    background: rgba(255,80,80,.07);
+    padding: 10px 15px;
+    border-radius: 11px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .25s;
+}
 
-        .activity-title {
-            color: var(--text);
-            font-weight: bold;
-            margin-bottom: 5px;
-        }
+.admin-dashboard .logout-btn:hover {
+    background: #a93232;
+    color: white;
+    transform: translateY(-2px);
+}
 
-        .activity-meta {
-            color: var(--muted);
-            font-size: 13px;
-            overflow-wrap: anywhere;
-        }
+.admin-dashboard .menu-toggle {
+    display: none;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border);
+    background: var(--surface-light);
+    color: var(--mint);
+    border-radius: 10px;
+    font-size: 20px;
+}
 
-        .activity-status {
-            display: inline-block;
-            padding: 5px 11px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: bold;
-        }
+/* PAGE INTRO */
 
-        .activity-status.pending {
-            background: #59451c;
-            color: #ffd875;
-        }
+.admin-dashboard .page-intro {
+    margin-bottom: 28px;
+    animation: adminFadeUp .65s ease both;
+}
 
-        .activity-status.approved {
-            background: #164d37;
-            color: #55e6a7;
-        }
+.admin-dashboard .eyebrow {
+    color: var(--mint);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 9px;
+}
 
-        .activity-status.rejected {
-            background: #582b2b;
-            color: #ff9999;
-        }
+.admin-dashboard .page-intro h3 {
+    color: var(--text);
+    font-size: 25px;
+    font-weight: 800;
+    margin: 0;
+}
 
-        .activity-status.under-review {
-            background: #24445d;
-            color: #8ed0ff;
-        }
+.admin-dashboard .page-intro p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 8px;
+}
 
-        .activity-empty {
-            color: var(--muted);
-            text-align: center;
-            padding: 30px 10px;
-        }
+/* SECTION TITLES */
 
-        .quick-link {
-            display: block;
-            text-decoration: none;
-            color: var(--text);
-            background: var(--surface-light);
-            border-radius: 10px;
-            padding: 18px;
-            margin-top: 15px;
-            transition: 0.3s;
-        }
+.admin-dashboard .section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
 
-        .quick-link:hover {
-            color: var(--mint);
-            background: #204536;
-        }
+.admin-dashboard .section-heading h4 {
+    color: var(--text);
+    font-size: 17px;
+    font-weight: 800;
+    margin: 0;
+}
 
-        /* PDF REPORT BUTTONS */
+.admin-dashboard .section-heading small {
+    color: var(--muted);
+    font-size: 11px;
+}
 
-        .report-card {
-            background: var(--surface-light);
-            border: 1px solid #285542;
-            border-radius: 12px;
-            padding: 22px;
-            height: 100%;
-            transition: 0.3s;
-        }
+/* STATISTICS */
 
-        .report-card:hover {
-            border-color: var(--mint);
-            transform: translateY(-4px);
-        }
+.admin-dashboard .stat-card {
+    position: relative;
+    display: block;
+    height: 100%;
+    padding: 23px;
+    overflow: hidden;
+    border-radius: 17px;
+    background: linear-gradient(
+        145deg,
+        var(--surface-light),
+        var(--surface)
+    );
+    border: 1px solid var(--border);
+    color: var(--text);
+    transition: all .3s ease;
+    animation: adminFadeUp .6s ease both;
+}
 
-        .report-icon {
-            font-size: 30px;
-            margin-bottom: 12px;
-        }
+.admin-dashboard .stat-card::after {
+    content: "";
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    right: -40px;
+    bottom: -50px;
+    background: var(--dash-glow);
+    border-radius: 50%;
+    transition: .3s;
+}
 
-        .report-card h5 {
-            color: var(--text);
-            font-size: 17px;
-        }
+.admin-dashboard .stat-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--mint);
+    box-shadow: 0 14px 35px var(--dash-glow);
+    color: var(--text);
+}
 
-        .report-card p {
-            color: var(--muted);
-            font-size: 13px;
-            min-height: 38px;
-        }
+.admin-dashboard .stat-card:hover::after {
+    transform: scale(1.5);
+}
 
-        .report-btn {
-            display: block;
-            width: 100%;
-            padding: 11px;
-            text-align: center;
-            text-decoration: none;
-            background: var(--green);
-            color: white;
-            font-weight: bold;
-            border-radius: 8px;
-            transition: 0.3s;
-        }
+.admin-dashboard .stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
 
-        .report-btn:hover {
-            background: var(--mint);
-            color: #081713;
-        }
+.admin-dashboard .stat-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: var(--dash-glow);
+    font-size: 22px;
+}
 
-        .logout-btn {
-            color: #ff8585;
-            border: 1px solid #743c3c;
-            padding: 9px 17px;
-            border-radius: 8px;
-            text-decoration: none;
-        }
+.admin-dashboard .stat-arrow {
+    color: var(--mint);
+    font-size: 19px;
+}
 
-        .logout-btn:hover {
-            background: #743c3c;
-            color: white;
-        }
+.admin-dashboard .stat-label {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 20px;
+}
 
-        @media (max-width: 768px) {
-            .sidebar {
-                position: relative;
-                width: 100%;
-                height: auto;
-            }
+.admin-dashboard .stat-number {
+    color: var(--text);
+    font-size: 34px;
+    font-weight: 800;
+    margin-top: 5px;
+    letter-spacing: -1px;
+}
 
-            .brand { margin-bottom: 20px; }
+.admin-dashboard .click-hint {
+    color: var(--mint);
+    font-size: 10px;
+    margin-top: 9px;
+    font-weight: 600;
+}
 
-            .main {
-                margin-left: 0;
-                padding: 22px;
-            }
+/* GENERAL SECTIONS */
 
-            .topbar {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-        }
-    </style>
-</head>
+.admin-dashboard .section-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 25px;
+    margin-top: 27px;
+    box-shadow: var(--shadow);
+    animation: adminFadeUp .65s ease both;
+}
 
-<body>
+.admin-dashboard .chart-container {
+    position: relative;
+    height: 310px;
+    width: 100%;
+    margin-top: 22px;
+}
+
+.admin-dashboard #courseChart {
+    cursor: pointer;
+}
+
+.admin-dashboard .chart-hint {
+    color: var(--mint);
+    font-size: 11px;
+    margin-top: 14px;
+}
+
+/* ACTIVITIES */
+
+.admin-dashboard .activity-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 19px 5px;
+    border-bottom: 1px solid var(--border);
+    transition: .25s;
+}
+
+.admin-dashboard .activity-item:hover {
+    padding-left: 12px;
+    background: var(--dash-glow);
+}
+
+.admin-dashboard .activity-item:last-child {
+    border-bottom: none;
+}
+
+.admin-dashboard .activity-icon {
+    min-width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface-light);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    font-size: 18px;
+}
+
+.admin-dashboard .activity-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.admin-dashboard .activity-title {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.admin-dashboard .activity-meta {
+    color: var(--muted);
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.admin-dashboard .activity-status {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+    margin-top: 8px;
+}
+
+.admin-dashboard .activity-status.pending {
+    background: rgba(217,165,54,.15);
+    color: #ffd875;
+}
+
+.admin-dashboard .activity-status.approved {
+    background: rgba(22,168,117,.18);
+    color: #55e6a7;
+}
+
+.admin-dashboard .activity-status.rejected {
+    background: rgba(239,68,68,.15);
+    color: #ff9999;
+}
+
+.admin-dashboard .activity-status.under-review {
+    background: rgba(57,137,199,.16);
+    color: #8ed0ff;
+}
+
+.admin-dashboard .activity-empty {
+    color: var(--muted);
+    text-align: center;
+    padding: 35px 10px;
+    font-size: 13px;
+}
+
+/* QUICK MANAGEMENT */
+
+.admin-dashboard .quick-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--text);
+    background: var(--surface-light);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 17px;
+    margin-top: 13px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .25s;
+}
+
+.admin-dashboard .quick-link:hover {
+    color: var(--mint);
+    background: var(--dash-glow);
+    border-color: var(--mint);
+    transform: translateX(5px);
+}
+
+.admin-dashboard .quick-arrow {
+    color: var(--mint);
+}
+
+/* REPORTS */
+
+.admin-dashboard .report-card {
+    background: linear-gradient(
+        145deg,
+        var(--surface-light),
+        var(--surface)
+    );
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 22px;
+    height: 100%;
+    transition: .3s;
+}
+
+.admin-dashboard .report-card:hover {
+    border-color: var(--mint);
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px var(--dash-glow);
+}
+
+.admin-dashboard .report-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--dash-glow);
+    border-radius: 13px;
+    font-size: 23px;
+    margin-bottom: 17px;
+}
+
+.admin-dashboard .report-card h5 {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.admin-dashboard .report-card p {
+    color: var(--muted);
+    font-size: 11px;
+    min-height: 35px;
+    line-height: 1.6;
+}
+
+.admin-dashboard .report-btn {
+    display: block;
+    width: 100%;
+    padding: 11px;
+    text-align: center;
+    background: linear-gradient(135deg,var(--green),var(--mint));
+    color: var(--bg);
+    font-size: 11px;
+    font-weight: 800;
+    border-radius: 9px;
+    transition: .25s;
+}
+
+.admin-dashboard .report-btn:hover {
+    box-shadow: 0 7px 20px var(--dash-glow);
+    transform: translateY(-2px);
+    color: var(--bg);
+}
+
+/* FOOTER */
+
+.admin-dashboard .footer {
+    color: var(--muted);
+    text-align: center;
+    font-size: 11px;
+    padding: 35px 10px 10px;
+}
+
+/* MOBILE OVERLAY */
+
+.admin-dashboard .sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.65);
+    z-index: 999;
+}
+
+.admin-dashboard .sidebar-overlay.show {
+    display: block;
+}
+
+/* ANIMATIONS */
+
+@keyframes adminFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.admin-dashboard .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .6s ease, transform .6s ease;
+}
+
+.admin-dashboard .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 992px) {
+    .admin-dashboard .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .admin-dashboard .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .admin-dashboard .main {
+        margin-left: 0;
+        padding: 22px;
+    }
+
+    .admin-dashboard .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 576px) {
+    .admin-dashboard .main {
+        padding: 14px;
+    }
+
+    .admin-dashboard .topbar {
+        padding: 14px;
+        align-items: flex-start;
+    }
+
+    .admin-dashboard .topbar h2 {
+        font-size: 18px;
+    }
+
+    .admin-dashboard .top-actions {
+        gap: 8px;
+    }
+
+    .admin-dashboard .admin-badge {
+        font-size: 10px;
+        padding: 7px;
+    }
+
+    .admin-dashboard .logout-btn {
+        padding: 8px 10px;
+        font-size: 10px;
+    }
+
+    .admin-dashboard .section-card {
+        padding: 17px;
+    }
+
+    .admin-dashboard .stat-card {
+        padding: 18px;
+    }
+
+    .admin-dashboard .stat-number {
+        font-size: 29px;
+    }
+
+    .admin-dashboard .chart-container {
+        height: 260px;
+    }
+
+    .admin-dashboard .page-intro h3 {
+        font-size: 21px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .admin-dashboard *,
+    .admin-dashboard *::before,
+    .admin-dashboard *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+
+<div class="admin-dashboard">
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
     <!-- SIDEBAR -->
-    <aside class="sidebar">
 
-        <div class="brand">ADMITPRO</div>
+    <aside class="sidebar" id="sidebar">
 
-        <a href="#dashboard" class="nav-link active">🏠 Dashboard</a>
-        <a href="#statistics" class="nav-link">📊 Statistics</a>
-        <a href="#analytics" class="nav-link">📈 Monthly Analytics</a>
-        <a href="#course-analytics" class="nav-link">📚 Course Analytics</a>
-        <a href="#recent-activities" class="nav-link">🕒 Recent Activities</a>
-        <a href="{{ url_for('admin_applications') }}" class="nav-link">📋 Management</a>
-        <a href="{{ url_for('admin_courses') }}" class="nav-link">📚 Course Management</a>
-        <a href="#reports" class="nav-link">📄 Reports & Downloads</a>
+        <div class="brand">
+            <div class="brand-icon">A</div>
+            ADMITPRO
+        </div>
+
+        <div class="sidebar-label">MAIN MENU</div>
+
+        <a href="#dashboard" class="nav-link active">
+            <span class="nav-icon">⌂</span>
+            Dashboard
+        </a>
+
+        <a href="#statistics" class="nav-link">
+            <span class="nav-icon">▦</span>
+            Statistics
+        </a>
+
+        <a href="#analytics" class="nav-link">
+            <span class="nav-icon">▥</span>
+            Monthly Analytics
+        </a>
+
+        <a href="#course-analytics" class="nav-link">
+            <span class="nav-icon">▤</span>
+            Course Analytics
+        </a>
+
+        <a href="#recent-activities" class="nav-link">
+            <span class="nav-icon">◷</span>
+            Recent Activities
+        </a>
+
+        <div class="sidebar-label">MANAGEMENT</div>
+
+        <a href="{{ url_for('admin_applications') }}" class="nav-link">
+            <span class="nav-icon">▣</span>
+            Applications
+        </a>
+
+        <a href="{{ url_for('admin_students') }}" class="nav-link">
+            <span class="nav-icon">♙</span>
+            Students
+        </a>
+
+        <a href="{{ url_for('admin_courses') }}" class="nav-link">
+            <span class="nav-icon">▧</span>
+            Course Management
+        </a>
+
+        <a href="{{ url_for('admin_settings') }}" class="nav-link">
+            <span class="nav-icon">⚙️</span>
+            Admin Settings
+        </a>
+
+        <a href="{{ url_for('admin_accounts') }}" class="nav-link">
+            <span class="nav-icon">👥</span>
+            Admin Accounts
+        </a>
+
+        <a href="{{ url_for('admin_student_logins') }}" class="nav-link">
+            <span class="nav-icon">📊</span>
+            Student Login Monitoring
+        </a>
+
+        <a href="#reports" class="nav-link">
+            <span class="nav-icon">▤</span>
+            Reports & Downloads
+        </a>
+
+        <div class="sidebar-bottom">
+            <small>COLLEGE ADMISSION SYSTEM</small>
+            <strong>ADMITPRO Admin Panel</strong>
+        </div>
 
     </aside>
 
+    <!-- MAIN CONTENT -->
 
     <main class="main">
 
-        <!-- DASHBOARD TOP -->
         <section id="dashboard">
 
             <div class="topbar">
 
-                <div>
-                    <h2>Admin Dashboard</h2>
-                    <p class="welcome">Welcome back, Administrator!</p>
+                <div class="d-flex align-items-center gap-3">
+
+                    <button class="menu-toggle" id="menuToggle"
+                            type="button" aria-label="Toggle sidebar">
+                        ☰
+                    </button>
+
+                    <div>
+                        <h2>Admin Dashboard</h2>
+                        <p class="welcome">Welcome back, Administrator!</p>
+                    </div>
+
                 </div>
 
-                <div class="d-flex align-items-center gap-3 flex-wrap">
+                <div class="top-actions">
 
                     <a href="{{ url_for('admin_applications', status='Pending') }}"
                        class="notification-btn"
@@ -417,12 +858,18 @@
 
                     </a>
 
-                    <span class="admin-badge">
-                        👤 {{ session.get('admin_username', 'Admin') }}
-                    </span>
+                    <a href="{{ url_for('admin_profile') }}"
+                       class="admin-badge"
+                       title="View Admin Profile"
+                       aria-label="Open Admin Profile">
+
+                        <span class="admin-avatar">👤</span>
+                        {{ session.get('admin_username', 'Admin') }}
+
+                    </a>
 
                     <a href="{{ url_for('admin_logout') }}" class="logout-btn">
-                        Logout
+                        ↪ Logout
                     </a>
 
                 </div>
@@ -431,30 +878,52 @@
 
         </section>
 
-
         <!-- FLASH MESSAGES -->
+
         {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
                 {% for category, message in messages %}
-                    <div class="alert alert-{{ category }}">
+                    <div class="alert alert-{{ category }} alert-dismissible fade show">
                         {{ message }}
+                        <button type="button" class="btn-close"
+                                data-bs-dismiss="alert"></button>
                     </div>
                 {% endfor %}
             {% endif %}
         {% endwith %}
 
+        <!-- INTRO -->
+
+        <div class="page-intro">
+
+            <div class="eyebrow">OVERVIEW / ADMIN PANEL</div>
+
+            <h3>Welcome to ADMITPRO 👋</h3>
+
+            <p>
+                Monitor applications, manage students and track admission performance.
+            </p>
+
+        </div>
 
         <!-- STATISTICS -->
-        <section id="statistics">
 
-            <h4 class="mb-4">Overview</h4>
+        <section id="statistics" class="reveal">
+
+            <div class="section-heading">
+                <h4>Dashboard Overview</h4>
+                <small>Admission statistics</small>
+            </div>
 
             <div class="row g-4">
 
                 <div class="col-md-6 col-xl-4">
                     <a href="{{ url_for('admin_students') }}" class="stat-card">
-                        <div class="stat-icon">👨‍🎓</div>
-                        <div class="stat-label">Total Students</div>
+                        <div class="stat-top">
+                            <div class="stat-icon">👨‍🎓</div>
+                            <span class="stat-arrow">↗</span>
+                        </div>
+                        <div class="stat-label">TOTAL STUDENTS</div>
                         <div class="stat-number">{{ total_students }}</div>
                         <div class="click-hint">View All Students →</div>
                     </a>
@@ -462,8 +931,11 @@
 
                 <div class="col-md-6 col-xl-4">
                     <a href="{{ url_for('admin_applications') }}" class="stat-card">
-                        <div class="stat-icon">📄</div>
-                        <div class="stat-label">Total Applications</div>
+                        <div class="stat-top">
+                            <div class="stat-icon">📄</div>
+                            <span class="stat-arrow">↗</span>
+                        </div>
+                        <div class="stat-label">TOTAL APPLICATIONS</div>
                         <div class="stat-number">{{ total_applications }}</div>
                         <div class="click-hint">View All Applications →</div>
                     </a>
@@ -471,8 +943,11 @@
 
                 <div class="col-md-6 col-xl-4">
                     <a href="{{ url_for('admin_applications', status='Pending') }}" class="stat-card">
-                        <div class="stat-icon">⏳</div>
-                        <div class="stat-label">Pending Applications</div>
+                        <div class="stat-top">
+                            <div class="stat-icon">⏳</div>
+                            <span class="stat-arrow">↗</span>
+                        </div>
+                        <div class="stat-label">PENDING APPLICATIONS</div>
                         <div class="stat-number">{{ pending_applications }}</div>
                         <div class="click-hint">View Pending Applications →</div>
                     </a>
@@ -480,8 +955,11 @@
 
                 <div class="col-md-6 col-xl-4">
                     <a href="{{ url_for('admin_applications', status='Approved') }}" class="stat-card">
-                        <div class="stat-icon">✅</div>
-                        <div class="stat-label">Approved Applications</div>
+                        <div class="stat-top">
+                            <div class="stat-icon">✅</div>
+                            <span class="stat-arrow">↗</span>
+                        </div>
+                        <div class="stat-label">APPROVED APPLICATIONS</div>
                         <div class="stat-number">{{ approved_applications }}</div>
                         <div class="click-hint">View Approved Applications →</div>
                     </a>
@@ -489,25 +967,33 @@
 
                 <div class="col-md-6 col-xl-4">
                     <a href="{{ url_for('admin_applications', status='Rejected') }}" class="stat-card">
-                        <div class="stat-icon">❌</div>
-                        <div class="stat-label">Rejected Applications</div>
+                        <div class="stat-top">
+                            <div class="stat-icon">❌</div>
+                            <span class="stat-arrow">↗</span>
+                        </div>
+                        <div class="stat-label">REJECTED APPLICATIONS</div>
                         <div class="stat-number">{{ rejected_applications }}</div>
                         <div class="click-hint">View Rejected Applications →</div>
                     </a>
                 </div>
 
             </div>
+
         </section>
 
-
         <!-- MONTHLY ANALYTICS -->
-        <section class="section-card" id="analytics">
 
-            <h4>📊 Monthly Application Analytics</h4>
+        <section class="section-card reveal" id="analytics">
 
-            <p class="welcome">
-                Application submissions during the last 6 months.
-            </p>
+            <div class="section-heading">
+                <div>
+                    <h4>📊 Monthly Application Analytics</h4>
+                    <p class="welcome">
+                        Application submissions during the last 6 months.
+                    </p>
+                </div>
+                <span class="admin-badge">Last 6 Months</span>
+            </div>
 
             <div class="chart-container">
                 <canvas id="applicationChart"></canvas>
@@ -515,15 +1001,18 @@
 
         </section>
 
-
         <!-- COURSE ANALYTICS -->
-        <section class="section-card" id="course-analytics">
 
-            <h4>📚 Course-wise Application Analytics</h4>
+        <section class="section-card reveal" id="course-analytics">
 
-            <p class="welcome">
-                Applications received for each available course.
-            </p>
+            <div class="section-heading">
+                <div>
+                    <h4>📚 Course-wise Application Analytics</h4>
+                    <p class="welcome">
+                        Applications received for each available course.
+                    </p>
+                </div>
+            </div>
 
             {% if course_applications %}
 
@@ -545,19 +1034,28 @@
 
         </section>
 
-
         <!-- RECENT ACTIVITIES -->
-        <section class="section-card" id="recent-activities">
 
-            <h4>🕒 Recent Activities</h4>
+        <section class="section-card reveal" id="recent-activities">
 
-            <p class="welcome">
-                Latest 10 application status updates.
-            </p>
+            <div class="section-heading">
+                <div>
+                    <h4>🕒 Recent Activities</h4>
+                    <p class="welcome">
+                        Latest application status updates.
+                    </p>
+                </div>
+
+                <a href="{{ url_for('admin_applications') }}"
+                   class="report-btn"
+                   style="width:auto;padding:10px 16px;">
+                    View Applications →
+                </a>
+            </div>
 
             {% if recent_activities %}
 
-                <div class="mt-3">
+                <div class="activity-list">
 
                     {% for activity in recent_activities %}
 
@@ -571,7 +1069,7 @@
                                 {% elif activity.status == 'Under Review' %}
                                     🔍
                                 {% else %}
-                                    ⏳
+                                    📄
                                 {% endif %}
                             </div>
 
@@ -582,14 +1080,24 @@
                                 </div>
 
                                 <div class="activity-meta">
-                                    Application No: {{ activity.application_no }}
+                                    Application No:
+                                    {{ activity.application_no }}
                                 </div>
 
-                                <div class="mt-2">
-                                    <span class="activity-status {{ activity.status|lower|replace(' ', '-') }}">
-                                        {{ activity.status }}
-                                    </span>
-                                </div>
+                                <span class="activity-status
+                                    {% if activity.status == 'Pending' %}
+                                        pending
+                                    {% elif activity.status == 'Approved' %}
+                                        approved
+                                    {% elif activity.status == 'Rejected' %}
+                                        rejected
+                                    {% elif activity.status == 'Under Review' %}
+                                        under-review
+                                    {% endif %}">
+
+                                    {{ activity.status }}
+
+                                </span>
 
                                 {% if activity.remarks %}
                                     <div class="activity-meta mt-2">
@@ -598,7 +1106,8 @@
                                 {% endif %}
 
                                 <div class="activity-meta mt-2">
-                                    {{ activity.updated_at.strftime('%d-%m-%Y %I:%M %p') if activity.updated_at else '' }}
+                                    Updated:
+                                    {{ activity.updated_at.strftime('%d-%m-%Y %I:%M %p') }}
                                 </div>
 
                             </div>
@@ -612,6 +1121,7 @@
             {% else %}
 
                 <div class="activity-empty">
+                    <div style="font-size:35px;margin-bottom:10px;">📭</div>
                     No recent activities available.
                 </div>
 
@@ -619,51 +1129,75 @@
 
         </section>
 
-
         <!-- QUICK MANAGEMENT -->
-        <section class="section-card" id="management">
 
-            <h4>Quick Management</h4>
+        <section class="section-card reveal" id="management">
 
-            <p class="welcome">
-                Manage college admission applications from here.
-            </p>
+            <div class="section-heading">
+                <div>
+                    <h4>⚡ Quick Management</h4>
+                    <p class="welcome">
+                        Quickly access your management modules.
+                    </p>
+                </div>
+            </div>
 
-            <a href="{{ url_for('admin_applications') }}" class="quick-link">
-                📋 &nbsp; View All Applications →
-            </a>
+            <div class="row g-3">
 
-            <a href="{{ url_for('admin_students') }}" class="quick-link">
-                👨‍🎓 &nbsp; Manage Students →
-            </a>
+                <div class="col-md-6">
+                    <a href="{{ url_for('admin_applications') }}" class="quick-link">
+                        <span>📄 &nbsp; Manage Applications</span>
+                        <span class="quick-arrow">→</span>
+                    </a>
+                </div>
 
-            <a href="{{ url_for('admin_courses') }}" class="quick-link">
-                📚 &nbsp; Manage Courses →
-            </a>
+                <div class="col-md-6">
+                    <a href="{{ url_for('admin_students') }}" class="quick-link">
+                        <span>👨‍🎓 &nbsp; Manage Students</span>
+                        <span class="quick-arrow">→</span>
+                    </a>
+                </div>
+
+                <div class="col-md-6">
+                    <a href="{{ url_for('admin_courses') }}" class="quick-link">
+                        <span>📚 &nbsp; Manage Courses</span>
+                        <span class="quick-arrow">→</span>
+                    </a>
+                </div>
+
+                <div class="col-md-6">
+                    <a href="{{ url_for('admin_applications', status='Pending') }}" class="quick-link">
+                        <span>⏳ &nbsp; Review Pending Applications</span>
+                        <span class="quick-arrow">→</span>
+                    </a>
+                </div>
+
+            </div>
 
         </section>
 
+        <!-- PDF REPORTS -->
 
-        <!-- REPORTS & DOWNLOADS -->
-        <section class="section-card" id="reports">
+        <section class="section-card reveal" id="reports">
 
-            <h4>📄 Reports & Downloads</h4>
+            <div class="section-heading">
+                <div>
+                    <h4>📥 Reports & Downloads</h4>
+                    <p class="welcome">
+                        Download application reports in PDF format.
+                    </p>
+                </div>
+            </div>
 
-            <p class="welcome">
-                Download application reports in PDF format.
-            </p>
-
-            <div class="row g-4 mt-2">
+            <div class="row g-4">
 
                 <div class="col-md-6 col-xl-3">
                     <div class="report-card">
-                        <div class="report-icon">📑</div>
+                        <div class="report-icon">📄</div>
                         <h5>All Applications</h5>
-                        <p>Download the complete application report.</p>
+                        <p>Download complete application records.</p>
                         <a href="{{ url_for('admin_export_pdf', status='all') }}"
-                           class="report-btn">
-                            ⬇ Download PDF
-                        </a>
+                           class="report-btn">Download PDF</a>
                     </div>
                 </div>
 
@@ -673,9 +1207,7 @@
                         <h5>Pending Applications</h5>
                         <p>Download applications awaiting review.</p>
                         <a href="{{ url_for('admin_export_pdf', status='pending') }}"
-                           class="report-btn">
-                            ⬇ Download PDF
-                        </a>
+                           class="report-btn">Download PDF</a>
                     </div>
                 </div>
 
@@ -683,11 +1215,9 @@
                     <div class="report-card">
                         <div class="report-icon">✅</div>
                         <h5>Approved Applications</h5>
-                        <p>Download the approved application report.</p>
+                        <p>Download approved admission records.</p>
                         <a href="{{ url_for('admin_export_pdf', status='approved') }}"
-                           class="report-btn">
-                            ⬇ Download PDF
-                        </a>
+                           class="report-btn">Download PDF</a>
                     </div>
                 </div>
 
@@ -695,11 +1225,9 @@
                     <div class="report-card">
                         <div class="report-icon">❌</div>
                         <h5>Rejected Applications</h5>
-                        <p>Download the rejected application report.</p>
+                        <p>Download rejected application records.</p>
                         <a href="{{ url_for('admin_export_pdf', status='rejected') }}"
-                           class="report-btn">
-                            ⬇ Download PDF
-                        </a>
+                           class="report-btn">Download PDF</a>
                     </div>
                 </div>
 
@@ -707,172 +1235,415 @@
 
         </section>
 
-
         <!-- FOOTER -->
-        <p class="text-center mt-5" style="color: var(--muted);">
-            © 2026 ADMITPRO — College Admission Management System
-        </p>
+
+        <footer class="footer">
+            © 2026 ADMITPRO | College Admission Application and Status Tracking System
+            <br>
+            Designed for efficient admission management.
+        </footer>
 
     </main>
 
+</div>
 
-    <!-- CHART JAVASCRIPT -->
-    <script>
+<!-- CHART LIBRARY -->
 
-        // MONTHLY APPLICATION CHART
-        const monthlyData = {{ monthly_applications | tojson }};
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-        const monthlyLabels = monthlyData.map(
-            item => item.month_key
-        );
+<script>
+/* =====================================
+   MOBILE SIDEBAR
+===================================== */
 
-        const monthlyValues = monthlyData.map(
-            item => item.application_count
-        );
+const dashboardRoot = document.querySelector(".admin-dashboard");
 
-        new Chart(document.getElementById('applicationChart'), {
+const sidebar = dashboardRoot.querySelector("#sidebar");
+const menuToggle = dashboardRoot.querySelector("#menuToggle");
+const sidebarOverlay = dashboardRoot.querySelector("#sidebarOverlay");
 
-            type: 'bar',
+function openSidebar() {
+    sidebar.classList.add("open");
+    sidebarOverlay.classList.add("show");
+}
 
-            data: {
-                labels: monthlyLabels,
+function closeSidebar() {
+    sidebar.classList.remove("open");
+    sidebarOverlay.classList.remove("show");
+}
 
-                datasets: [{
-                    label: 'Applications',
-                    data: monthlyValues,
-                    backgroundColor: '#16A875',
-                    borderColor: '#35D39A',
-                    borderWidth: 2,
-                    borderRadius: 8,
-                    barThickness: 35
-                }]
-            },
+if (menuToggle) {
+    menuToggle.addEventListener("click", function () {
+        if (sidebar.classList.contains("open")) {
+            closeSidebar();
+        } else {
+            openSidebar();
+        }
+    });
+}
 
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
+if (sidebarOverlay) {
+    sidebarOverlay.addEventListener("click", closeSidebar);
+}
 
-                plugins: {
-                    legend: {
-                        labels: {
-                            color: '#F2FFF8'
-                        }
-                    }
-                },
+dashboardRoot.querySelectorAll(".sidebar .nav-link").forEach(link => {
+    link.addEventListener("click", function () {
 
-                scales: {
-                    x: {
-                        ticks: { color: '#A5BDB1' },
-                        grid: { color: '#17352A' }
-                    },
-
-                    y: {
-                        beginAtZero: true,
-                        ticks: {
-                            color: '#A5BDB1',
-                            precision: 0
-                        },
-                        grid: { color: '#17352A' }
-                    }
-                }
-            }
+        dashboardRoot.querySelectorAll(".sidebar .nav-link").forEach(item => {
+            item.classList.remove("active");
         });
 
+        this.classList.add("active");
 
-        // COURSE-WISE APPLICATION CHART
-        const courseData = {{ course_applications | tojson }};
+        if (window.innerWidth <= 992) {
+            closeSidebar();
+        }
+    });
+});
 
-        const courseIds = courseData.map(
-            item => item.course_id
-        );
 
-        const courseLabels = courseData.map(
-            item => item.course_name
-        );
+/* =====================================
+   READ CURRENT THEME COLORS
+===================================== */
 
-        const courseValues = courseData.map(
-            item => item.application_count
-        );
+function getDashboardColors() {
+    const styles = getComputedStyle(document.documentElement);
 
-        const courseCanvas = document.getElementById('courseChart');
+    return {
+        text: styles.getPropertyValue("--text").trim() || "#F2FFF8",
+        muted: styles.getPropertyValue("--muted").trim() || "#A5BDB1",
+        accent: styles.getPropertyValue("--mint").trim() || "#35D39A",
+        secondary: styles.getPropertyValue("--green").trim() || "#16A875",
+        surface: styles.getPropertyValue("--surface").trim() || "#10251E",
+        grid: "rgba(150,150,150,0.15)"
+    };
+}
 
-        if (courseCanvas) {
 
-            new Chart(courseCanvas, {
+/* =====================================
+   MONTHLY APPLICATION CHART
+===================================== */
 
-                type: 'bar',
+const monthlyLabels = [
+    {% for item in monthly_applications %}
+        {{ item.month | tojson }}{% if not loop.last %},{% endif %}
+    {% endfor %}
+];
 
-                data: {
-                    labels: courseLabels,
+const monthlyCounts = [
+    {% for item in monthly_applications %}
+        {{ item.total | tojson }}{% if not loop.last %},{% endif %}
+    {% endfor %}
+];
 
-                    datasets: [{
-                        label: 'Number of Applications',
-                        data: courseValues,
-                        backgroundColor: '#16A875',
-                        hoverBackgroundColor: '#35D39A',
-                        borderColor: '#35D39A',
-                        borderWidth: 2,
-                        borderRadius: 8
-                    }]
-                },
+const applicationCanvas = dashboardRoot.querySelector("#applicationChart");
 
-                options: {
+let applicationChart = null;
+let courseChart = null;
 
-                    indexAxis: 'y',
-                    responsive: true,
-                    maintainAspectRatio: false,
+function createApplicationChart() {
 
-                    onClick: function(event, elements) {
+    if (!applicationCanvas) return;
 
-                        if (elements.length > 0) {
+    const colors = getDashboardColors();
 
-                            const index = elements[0].index;
-                            const selectedCourseId = courseIds[index];
+    if (applicationChart) {
+        applicationChart.destroy();
+    }
 
-                            if (selectedCourseId) {
+    applicationChart = new Chart(applicationCanvas, {
 
-                                window.location.href =
-                                    "{{ url_for('admin_course_applications', course_id=0) }}"
-                                    .replace('/0', '/' + selectedCourseId);
+        type: "bar",
 
-                            }
-                        }
-                    },
+        data: {
+            labels: monthlyLabels,
 
-                    plugins: {
-                        legend: {
-                            labels: { color: '#F2FFF8' }
-                        },
+            datasets: [{
+                label: "Applications",
+                data: monthlyCounts,
+                backgroundColor: colors.accent + "AA",
+                borderColor: colors.accent,
+                borderWidth: 2,
+                borderRadius: 8,
+                hoverBackgroundColor: colors.secondary,
+                maxBarThickness: 55
+            }]
+        },
 
-                        tooltip: {
-                            callbacks: {
-                                label: function(context) {
-                                    return 'Applications: ' + context.raw;
-                                }
-                            }
-                        }
-                    },
+        options: {
 
-                    scales: {
-                        x: {
-                            beginAtZero: true,
-                            ticks: {
-                                color: '#A5BDB1',
-                                precision: 0
-                            },
-                            grid: { color: '#17352A' }
-                        },
+            responsive: true,
+            maintainAspectRatio: false,
 
-                        y: {
-                            ticks: { color: '#A5BDB1' },
-                            grid: { color: '#17352A' }
+            plugins: {
+                legend: {
+                    labels: {
+                        color: colors.muted,
+                        font: {
+                            family: "Inter",
+                            size: 12
                         }
                     }
                 }
-            });
+            },
+
+            scales: {
+
+                x: {
+                    ticks: {
+                        color: colors.muted
+                    },
+                    grid: {
+                        display: false
+                    }
+                },
+
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        color: colors.muted,
+                        precision: 0
+                    },
+                    grid: {
+                        color: colors.grid
+                    }
+                }
+
+            }
+
         }
 
-    </script>
+    });
+}
 
-</body>
-</html>
+
+/* =====================================
+   COURSE-WISE APPLICATION CHART
+===================================== */
+
+const courseLabels = [
+    {% for item in course_applications %}
+        {{ item.course_name | tojson }}{% if not loop.last %},{% endif %}
+    {% endfor %}
+];
+
+const courseCounts = [
+    {% for item in course_applications %}
+        {{ item.total | tojson }}{% if not loop.last %},{% endif %}
+    {% endfor %}
+];
+
+const courseIds = [
+    {% for item in course_applications %}
+        {{ item.course_id | tojson }}{% if not loop.last %},{% endif %}
+    {% endfor %}
+];
+
+const courseCanvas = dashboardRoot.querySelector("#courseChart");
+
+function createCourseChart() {
+
+    if (!courseCanvas) return;
+
+    const colors = getDashboardColors();
+
+    if (courseChart) {
+        courseChart.destroy();
+    }
+
+    courseChart = new Chart(courseCanvas, {
+
+        type: "bar",
+
+        data: {
+            labels: courseLabels,
+
+            datasets: [{
+                label: "Applications",
+                data: courseCounts,
+
+                backgroundColor: [
+                    colors.accent + "CC",
+                    colors.secondary + "CC",
+                    colors.accent + "99",
+                    colors.secondary + "99",
+                    colors.accent + "77",
+                    colors.secondary + "77"
+                ],
+
+                borderColor: colors.accent,
+                borderWidth: 1,
+                borderRadius: 7,
+                maxBarThickness: 55
+            }]
+        },
+
+        options: {
+
+            responsive: true,
+            maintainAspectRatio: false,
+
+            onClick: function (event, elements) {
+
+                if (elements.length > 0) {
+
+                    const index = elements[0].index;
+                    const courseId = courseIds[index];
+
+                    if (courseId) {
+                        window.location.href =
+                            "/admin-course-applications/" + courseId;
+                    }
+
+                }
+
+            },
+
+            plugins: {
+                legend: {
+                    labels: {
+                        color: colors.muted
+                    }
+                }
+            },
+
+            scales: {
+
+                x: {
+                    ticks: {
+                        color: colors.muted
+                    },
+                    grid: {
+                        display: false
+                    }
+                },
+
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        color: colors.muted,
+                        precision: 0
+                    },
+                    grid: {
+                        color: colors.grid
+                    }
+                }
+
+            }
+
+        }
+
+    });
+}
+
+createApplicationChart();
+createCourseChart();
+
+
+/* =====================================
+   UPDATE CHART WHEN THEME CHANGES
+===================================== */
+
+const themeObserver = new MutationObserver(function () {
+    createApplicationChart();
+    createCourseChart();
+});
+
+themeObserver.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"]
+});
+
+
+/* =====================================
+   SCROLL REVEAL ANIMATION
+===================================== */
+
+const revealElements = dashboardRoot.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+
+    const revealObserver = new IntersectionObserver(
+        function (entries, observer) {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+
+            });
+
+        },
+        {
+            threshold: 0.10
+        }
+    );
+
+    revealElements.forEach(element => {
+        revealObserver.observe(element);
+    });
+
+} else {
+
+    revealElements.forEach(element => {
+        element.classList.add("visible");
+    });
+
+}
+
+
+/* =====================================
+   ACTIVE SIDEBAR SECTION
+===================================== */
+
+const sections = dashboardRoot.querySelectorAll(
+    "#dashboard, #statistics, #analytics, #course-analytics, #recent-activities, #reports"
+);
+
+if ("IntersectionObserver" in window) {
+
+    const sectionObserver = new IntersectionObserver(
+
+        function (entries) {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    const sectionId = entry.target.id;
+
+                    dashboardRoot.querySelectorAll(".sidebar .nav-link").forEach(link => {
+
+                        link.classList.remove("active");
+
+                        const target = link.getAttribute("href");
+
+                        if (target === "#" + sectionId) {
+                            link.classList.add("active");
+                        }
+
+                    });
+
+                }
+
+            });
+
+        },
+
+        {
+            rootMargin: "-25% 0px -65% 0px"
+        }
+
+    );
+
+    sections.forEach(section => {
+        sectionObserver.observe(section);
+    });
+
+}
+
+</script>
+
+{% endblock %}

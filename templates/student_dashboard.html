@@ -95,7 +95,7 @@ body {
     margin-top: 8px;
 }
 
-/* PROFILE ICON */
+/* TOPBAR ACTIONS */
 
 .topbar-actions {
     display: flex;
@@ -103,6 +103,8 @@ body {
     gap: 14px;
     flex-wrap: wrap;
 }
+
+/* PROFILE ICON */
 
 .profile-shortcut {
     width: 46px;
@@ -123,6 +125,46 @@ body {
     background: var(--green);
     color: white;
     transform: translateY(-3px);
+}
+
+/* NOTIFICATION BELL */
+
+.notification-shortcut {
+    position: relative;
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--surface-light);
+    border: 1px solid #285542;
+    color: var(--mint);
+    font-size: 22px;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.notification-shortcut:hover {
+    background: var(--green);
+    color: white;
+    transform: translateY(-3px);
+}
+
+.notification-count {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 20px;
+    height: 20px;
+    padding: 2px 5px;
+    border-radius: 20px;
+    background: #ef4444;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    text-align: center;
+    line-height: 16px;
 }
 
 .student-badge {
@@ -313,35 +355,8 @@ body {
     border: 1px solid #285542;
 }
 
-/* PROFILE FORM */
+/* RECEIPT BUTTON */
 
-.profile-form label {
-    color: var(--muted);
-    font-size: 13px;
-    font-weight: bold;
-    margin-bottom: 9px;
-}
-
-.profile-form .form-control {
-    background: #0B1D16;
-    border: 1px solid #285542;
-    border-radius: 9px;
-    padding: 13px;
-    color: var(--text);
-}
-
-.profile-form .form-control:focus {
-    background: #10251E;
-    color: white;
-    border-color: var(--mint);
-    box-shadow: 0 0 0 .2rem rgba(53,211,154,.12);
-}
-
-.profile-form textarea {
-    resize: vertical;
-}
-
-.profile-save-btn,
 .receipt-btn {
     display: inline-block;
     padding: 12px 22px;
@@ -355,7 +370,6 @@ body {
     margin-top: 20px;
 }
 
-.profile-save-btn:hover,
 .receipt-btn:hover {
     background: var(--mint);
     color: #081713;
@@ -384,6 +398,53 @@ body {
 
 .activity-item small {
     color: var(--muted);
+}
+
+/* NOTIFICATIONS */
+
+.notification-item {
+    padding: 18px;
+    margin-top: 14px;
+    border-radius: 10px;
+    background: var(--surface-light);
+    border: 1px solid #285542;
+}
+
+.notification-item.unread {
+    border-left: 4px solid var(--mint);
+    background: #193b2e;
+}
+
+.notification-message {
+    color: var(--text);
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.notification-date {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.notification-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    background: #285542;
+    color: var(--mint);
+}
+
+.notification-empty {
+    text-align: center;
+    padding: 30px 15px;
+    color: var(--muted);
+}
+
+.notification-empty-icon {
+    font-size: 35px;
+    margin-bottom: 10px;
 }
 
 /* DIVIDER */
@@ -469,7 +530,6 @@ body {
         top: 16px;
     }
 
-    .profile-save-btn,
     .receipt-btn {
         width: 100%;
         text-align: center;
@@ -493,20 +553,49 @@ body {
     <div class="student-brand">ADMITPRO</div>
 
     <nav>
-        <a href="#dashboard" class="student-nav-link active">🏠 Dashboard</a>
 
-        <a href="#application" class="student-nav-link">📄 My Application</a>
+        <a href="#dashboard" class="student-nav-link active">
+            🏠 Dashboard
+        </a>
 
-        <a href="#progress" class="student-nav-link">📊 Application Progress</a>
+        <a href="#application" class="student-nav-link">
+            📄 My Application
+        </a>
 
-        <a href="#academic" class="student-nav-link">🎓 Academic Details</a>
+        <a href="#progress" class="student-nav-link">
+            📊 Application Progress
+        </a>
 
-        <a href="#updates" class="student-nav-link">🕒 Application Updates</a>
+        <a href="#academic" class="student-nav-link">
+            🎓 Academic Details
+        </a>
+
+        <a href="#updates" class="student-nav-link">
+            🕒 Application Updates
+        </a>
+
+        <a href="#notifications" class="student-nav-link">
+            🔔 Notifications
+
+            {% if unread_count > 0 %}
+                <span style="
+                    display:inline-block;
+                    background:#ef4444;
+                    color:white;
+                    padding:2px 7px;
+                    border-radius:20px;
+                    font-size:11px;
+                    margin-left:4px;">
+                    {{ unread_count }}
+                </span>
+            {% endif %}
+        </a>
 
         <a href="{{ url_for('student_profile_page') }}"
            class="student-nav-link">
             👤 My Profile
         </a>
+
     </nav>
 
 </aside>
@@ -532,7 +621,23 @@ body {
 
             <div class="topbar-actions">
 
-                <!-- PROFILE ICON - OPENS SEPARATE PROFILE PAGE -->
+                <!-- NOTIFICATION BELL -->
+
+                <a href="#notifications"
+                   class="notification-shortcut"
+                   title="Notifications">
+
+                    🔔
+
+                    {% if unread_count > 0 %}
+                        <span class="notification-count">
+                            {{ unread_count }}
+                        </span>
+                    {% endif %}
+
+                </a>
+
+                <!-- PROFILE ICON -->
 
                 <a href="{{ url_for('student_profile_page') }}"
                    class="profile-shortcut"
@@ -544,7 +649,8 @@ body {
                     🎓 {{ student_name }}
                 </span>
 
-                <a href="{{ url_for('logout') }}" class="student-logout">
+                <a href="{{ url_for('logout') }}"
+                   class="student-logout">
                     Logout
                 </a>
 
@@ -862,6 +968,115 @@ body {
         {% endif %}
 
     </section>
+
+
+    <!-- NOTIFICATIONS -->
+
+    <
+<!-- NOTIFICATIONS -->
+
+<section id="notifications" class="student-card">
+
+    <h4 class="section-heading">🔔 Notifications</h4>
+
+    <p class="section-description">
+        Stay updated with your admission application.
+    </p>
+
+    <div class="section-divider"></div>
+
+    {% if notifications %}
+
+        {% for notification in notifications %}
+
+            <div class="notification-item
+                {% if not notification.is_read %}unread{% endif %}">
+
+                <div class="d-flex justify-content-between
+                            align-items-start flex-wrap gap-2">
+
+                    <div style="flex:1;">
+
+                        <p class="notification-message">
+
+                            {% if not notification.is_read %}
+                                🔵
+                            {% else %}
+                                🔔
+                            {% endif %}
+
+                            {{ notification.message }}
+
+                        </p>
+
+                        <small class="notification-date">
+                            {{ notification.created_at }}
+                        </small>
+
+                    </div>
+
+                    <div class="d-flex flex-column align-items-end gap-2">
+
+                        <span class="notification-status">
+
+                            {% if notification.is_read %}
+                                Read
+                            {% else %}
+                                Unread
+                            {% endif %}
+
+                        </span>
+
+                        {% if not notification.is_read %}
+
+                            <form method="POST"
+                                  action="{{ url_for('student_mark_notification_read', notification_id=notification.notification_id) }}">
+
+                                <button type="submit"
+                                        class="btn btn-sm"
+                                        style="
+                                            background:#16A875;
+                                            color:white;
+                                            border:none;
+                                            border-radius:7px;
+                                            padding:7px 12px;
+                                            font-size:12px;
+                                            font-weight:bold;">
+
+                                    ✓ Mark as Read
+
+                                </button>
+
+                            </form>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="notification-empty">
+
+            <div class="notification-empty-icon">🔔</div>
+
+            <h5>No Notifications Yet</h5>
+
+            <p>
+                You will receive updates here when the admission team
+                changes your application status.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</section>
 
 
     <!-- FOOTER -->

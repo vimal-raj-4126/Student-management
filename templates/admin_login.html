@@ -1,173 +1,737 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Login | ADMITPRO</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
+{% extends "base.html" %}
 
-    <style>
-        :root {
-            --bg: #081713;
-            --surface: #10251E;
-            --surface-light: #17352A;
-            --green: #16A875;
-            --mint: #35D39A;
-            --text: #F2FFF8;
-            --muted: #A5BDB1;
-        }
+{% block title %}Admin Login | ADMITPRO{% endblock %}
 
-        * {
-            box-sizing: border-box;
-        }
+{% block content %}
 
-        body {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            background: var(--bg);
-            color: var(--text);
-            font-family: Arial, sans-serif;
-        }
+<style>
+/* =========================================
+   ADMITPRO - ADMIN LOGIN
+   SECURITY SHIELD DESIGN
+========================================= */
 
-        .login-card {
-            width: 100%;
-            max-width: 430px;
-            padding: 40px;
-            background: var(--surface);
-            border: 1px solid var(--surface-light);
-            border-radius: 20px;
-            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3);
-        }
+.admin-login-section {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 20px;
+    background: var(--bg);
+}
 
-        .brand {
-            color: var(--mint);
-            font-size: 30px;
-            font-weight: bold;
-            text-align: center;
-            margin-bottom: 8px;
-        }
+.admin-login-wrapper {
+    width: 100%;
+    max-width: 1100px;
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--theme-border, rgba(255,255,255,.12));
+    border-radius: 25px;
+    box-shadow: 0 20px 65px rgba(0,0,0,.25);
+}
 
-        .subtitle {
-            color: var(--muted);
-            text-align: center;
-            margin-bottom: 30px;
-        }
+/* LEFT PANEL */
 
-        .form-label {
-            color: var(--text);
-            font-weight: 600;
-        }
+.admin-visual-panel {
+    position: relative;
+    min-height: 570px;
+    padding: 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--surface-light);
+}
 
-        .form-control {
-            padding: 13px;
-            background: var(--bg);
-            color: var(--text);
-            border: 1px solid var(--surface-light);
-            border-radius: 10px;
-        }
+.admin-brand {
+    position: absolute;
+    top: 30px;
+    left: 40px;
+    color: var(--text);
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
 
-        .form-control:focus {
-            background: var(--bg);
-            color: var(--text);
-            border-color: var(--mint);
-            box-shadow: 0 0 0 3px rgba(53, 211, 154, 0.15);
-        }
+.admin-brand span {
+    color: var(--mint);
+}
 
-        .form-control::placeholder {
-            color: var(--muted);
-        }
+.security-scene {
+    position: relative;
+    width: 100%;
+    height: 310px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
-        .login-btn {
-            width: 100%;
-            padding: 13px;
-            margin-top: 15px;
-            background: var(--green);
-            color: white;
-            border: none;
-            border-radius: 10px;
-            font-weight: bold;
-        }
+.security-orbit {
+    position: absolute;
+    width: 265px;
+    height: 265px;
+    border: 1px solid var(--theme-border, rgba(255,255,255,.15));
+    border-radius: 50%;
+    animation: securityOrbit 14s linear infinite;
+}
 
-        .login-btn:hover {
-            background: var(--mint);
-            color: var(--bg);
-        }
+.security-orbit.second {
+    width: 210px;
+    height: 210px;
+    border-style: dashed;
+    animation-direction: reverse;
+    animation-duration: 20s;
+}
 
-        .back-link {
-            display: block;
-            text-align: center;
-            margin-top: 22px;
-            color: var(--mint);
-            text-decoration: none;
-        }
+.security-shield {
+    position: relative;
+    width: 155px;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--green);
+    clip-path: polygon(50% 0%, 94% 17%, 88% 69%, 50% 100%, 12% 69%, 6% 17%);
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,.3));
+    animation: shieldFloat 3s ease-in-out infinite;
+    z-index: 2;
+}
 
-        .back-link:hover {
-            color: white;
-        }
-    </style>
-</head>
+.shield-inner {
+    width: 132px;
+    height: 157px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface);
+    clip-path: polygon(50% 0%, 94% 17%, 88% 69%, 50% 100%, 12% 69%, 6% 17%);
+}
 
-<body>
+.shield-lock {
+    position: relative;
+    width: 55px;
+    height: 48px;
+    margin-top: 15px;
+    border-radius: 9px;
+    background: var(--mint);
+}
 
-    <div class="login-card">
+.shield-lock::before {
+    content: "";
+    position: absolute;
+    width: 28px;
+    height: 29px;
+    left: 13px;
+    top: -23px;
+    border: 6px solid var(--mint);
+    border-bottom: none;
+    border-radius: 20px 20px 0 0;
+}
 
-        <div class="brand">ADMITPRO</div>
-        <p class="subtitle">Administrator Login</p>
+.shield-lock::after {
+    content: "";
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    left: 24px;
+    top: 15px;
+    border-radius: 50%;
+    background: var(--surface);
+}
 
-        {% with messages = get_flashed_messages(with_categories=true) %}
-            {% if messages %}
-                {% for category, message in messages %}
-                    <div class="alert alert-{{ category }} alert-dismissible fade show">
-                        {{ message }}
-                        <button type="button" class="btn-close"
-                                data-bs-dismiss="alert"></button>
+.security-particle {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--mint);
+    box-shadow: 0 0 15px var(--mint);
+    animation: particleFloat 3s ease-in-out infinite;
+}
+
+.particle-one {
+    top: 45px;
+    left: 20%;
+}
+
+.particle-two {
+    top: 80px;
+    right: 15%;
+    animation-delay: 1s;
+}
+
+.particle-three {
+    bottom: 35px;
+    left: 28%;
+    animation-delay: 1.5s;
+}
+
+.particle-four {
+    bottom: 65px;
+    right: 25%;
+    animation-delay: 2s;
+}
+
+.admin-person {
+    position: absolute;
+    bottom: 0;
+    right: 30px;
+    width: 90px;
+    height: 130px;
+    opacity: .9;
+    animation: personFloat 4s ease-in-out infinite;
+}
+
+.admin-head {
+    position: absolute;
+    width: 42px;
+    height: 48px;
+    top: 0;
+    left: 24px;
+    border-radius: 45% 45% 40% 40%;
+    background: var(--text);
+}
+
+.admin-hair {
+    position: absolute;
+    top: -4px;
+    left: 21px;
+    width: 48px;
+    height: 24px;
+    border-radius: 50% 50% 20% 20%;
+    background: var(--muted);
+}
+
+.admin-body {
+    position: absolute;
+    bottom: 0;
+    left: 5px;
+    width: 80px;
+    height: 80px;
+    border-radius: 35px 35px 8px 8px;
+    background: var(--green);
+}
+
+.admin-tie {
+    position: absolute;
+    top: 52px;
+    left: 39px;
+    width: 12px;
+    height: 55px;
+    background: var(--mint);
+    clip-path: polygon(50% 0, 100% 15%, 70% 100%, 30% 100%, 0 15%);
+    z-index: 2;
+}
+
+/* LEFT TEXT */
+
+.admin-visual-content {
+    position: relative;
+    z-index: 3;
+    margin-top: 10px;
+}
+
+.admin-label {
+    display: inline-block;
+    padding: 7px 15px;
+    border: 1px solid var(--theme-border, rgba(255,255,255,.15));
+    border-radius: 30px;
+    color: var(--mint);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.admin-visual-content h2 {
+    margin-top: 18px;
+    color: var(--text);
+    font-size: 35px;
+    font-weight: 800;
+}
+
+.admin-visual-content p {
+    max-width: 390px;
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+/* RIGHT PANEL */
+
+.admin-form-panel {
+    padding: 65px 55px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--surface);
+}
+
+.admin-form-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 22px;
+    border-radius: 15px;
+    background: var(--surface-light);
+    color: var(--mint);
+    font-size: 25px;
+}
+
+.admin-form-panel h2 {
+    color: var(--text);
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.admin-form-subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.admin-form-panel .form-label {
+    color: var(--text);
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+.admin-form-panel .form-control {
+    min-height: 49px;
+    padding: 12px 15px;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--theme-border, rgba(255,255,255,.15));
+    border-radius: 10px;
+}
+
+.admin-form-panel .form-control:focus {
+    background: var(--bg);
+    color: var(--text);
+    border-color: var(--mint);
+    box-shadow: 0 0 0 3px rgba(53,211,154,.12);
+}
+
+.admin-form-panel .form-control::placeholder {
+    color: var(--muted);
+    opacity: .7;
+}
+
+/* PASSWORD EYE */
+
+.password-field {
+    position: relative;
+}
+
+.password-field .form-control {
+    padding-right: 50px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: var(--mint);
+    cursor: pointer;
+    z-index: 5;
+}
+
+.password-toggle svg {
+    width: 21px;
+    height: 21px;
+}
+
+/* LOGIN BUTTON */
+
+.admin-login-btn {
+    width: 100%;
+    min-height: 50px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 10px;
+    background: var(--green);
+    color: #fff;
+    font-weight: 700;
+    transition: .3s ease;
+}
+
+.admin-login-btn:hover {
+    background: var(--mint);
+    color: var(--bg);
+    transform: translateY(-2px);
+}
+
+.admin-secure-note {
+    margin-top: 22px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.admin-secure-note span {
+    color: var(--mint);
+}
+
+.admin-back-link {
+    display: block;
+    margin-top: 22px;
+    text-align: center;
+    color: var(--mint);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.admin-back-link:hover {
+    color: var(--text);
+}
+
+/* ANIMATIONS */
+
+@keyframes shieldFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes personFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+@keyframes securityOrbit {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes particleFloat {
+    0%, 100% {
+        transform: translateY(0);
+        opacity: .5;
+    }
+    50% {
+        transform: translateY(-12px);
+        opacity: 1;
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    .admin-login-wrapper {
+        grid-template-columns: 1fr;
+        max-width: 550px;
+    }
+
+    .admin-visual-panel {
+        min-height: 420px;
+        padding: 35px;
+    }
+
+    .security-scene {
+        height: 230px;
+    }
+
+    .security-orbit {
+        width: 200px;
+        height: 200px;
+    }
+
+    .security-orbit.second {
+        width: 160px;
+        height: 160px;
+    }
+
+    .security-shield {
+        transform: scale(.8);
+    }
+
+    .admin-form-panel {
+        padding: 45px 35px;
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-login-section {
+        padding: 25px 12px;
+    }
+
+    .admin-visual-panel {
+        min-height: 370px;
+        padding: 25px;
+    }
+
+    .admin-visual-content h2 {
+        font-size: 27px;
+    }
+
+    .admin-form-panel {
+        padding: 35px 22px;
+    }
+
+    .admin-form-panel h2 {
+        font-size: 26px;
+    }
+
+    .admin-person {
+        right: 5px;
+        transform: scale(.8);
+        transform-origin: bottom right;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .security-orbit,
+    .security-shield,
+    .admin-person,
+    .security-particle {
+        animation: none !important;
+    }
+}
+</style>
+
+<section class="admin-login-section">
+
+    <div class="admin-login-wrapper">
+
+        <!-- LEFT SECURITY PANEL -->
+
+        <div class="admin-visual-panel">
+
+            <div class="admin-brand">
+                ADMIT<span>PRO</span>
+            </div>
+
+            <div class="security-scene">
+
+                <div class="security-orbit"></div>
+                <div class="security-orbit second"></div>
+
+                <div class="security-particle particle-one"></div>
+                <div class="security-particle particle-two"></div>
+                <div class="security-particle particle-three"></div>
+                <div class="security-particle particle-four"></div>
+
+                <div class="security-shield">
+                    <div class="shield-inner">
+                        <div class="shield-lock"></div>
                     </div>
-                {% endfor %}
-            {% endif %}
-        {% endwith %}
+                </div>
 
-        <form method="POST" action="{{ url_for('admin_login') }}">
+                <div class="admin-person">
+                    <div class="admin-hair"></div>
+                    <div class="admin-head"></div>
+                    <div class="admin-body"></div>
+                    <div class="admin-tie"></div>
+                </div>
 
-            <div class="mb-3">
-                <label class="form-label">Username</label>
-                <input
-                    type="text"
-                    name="username"
-                    class="form-control"
-                    placeholder="Enter admin username"
-                    required
-                    autocomplete="username">
             </div>
 
-            <div class="mb-3">
-                <label class="form-label">Password</label>
-                <input
-                    type="password"
-                    name="password"
-                    class="form-control"
-                    placeholder="Enter admin password"
-                    required
-                    autocomplete="current-password">
+            <div class="admin-visual-content">
+
+                <span class="admin-label">ADMIN PORTAL</span>
+
+                <h2>Welcome Back!</h2>
+
+                <p>
+                    Manage applications, monitor student records
+                    and control the admission process through
+                    your secure administrator dashboard.
+                </p>
+
             </div>
 
-            <button type="submit" class="login-btn">
-                Login as Admin
-            </button>
+        </div>
 
-        </form>
+        <!-- RIGHT LOGIN PANEL -->
 
-        <a href="{{ url_for('home') }}" class="back-link">
-            ← Back to Home
-        </a>
+        <div class="admin-form-panel">
+
+            <div class="admin-form-icon">
+                <span>✦</span>
+            </div>
+
+            <h2>Admin Login</h2>
+
+            <p class="admin-form-subtitle">
+                Sign in to access your administrator account.
+            </p>
+
+            <!-- FLASH MESSAGES -->
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }} alert-dismissible fade show">
+                            {{ message }}
+                            <button type="button"
+                                    class="btn-close"
+                                    data-bs-dismiss="alert">
+                            </button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <!-- LOGIN FORM -->
+
+            <form method="POST" action="{{ url_for('admin_login') }}">
+
+                <div class="mb-4">
+
+                    <label class="form-label" for="adminUsername">
+                        Admin Username
+                    </label>
+
+                    <input
+                        type="text"
+                        id="adminUsername"
+                        name="username"
+                        class="form-control"
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                        required
+                    >
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label" for="adminPassword">
+                        Password
+                    </label>
+
+                    <div class="password-field">
+
+                        <input
+                            type="password"
+                            id="adminPassword"
+                            name="password"
+                            class="form-control"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            id="passwordToggle"
+                            aria-label="Show password"
+                            title="Show password"
+                        >
+
+                            <svg
+                                id="eyeIcon"
+                                xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <button type="submit" class="admin-login-btn">
+                    Login to Dashboard →
+                </button>
+
+            </form>
+
+            <div class="admin-secure-note">
+                <span>🔒</span>
+                Secure Administrator Access
+            </div>
+
+            <a href="{{ url_for('home') }}" class="admin-back-link">
+                ← Back to Home
+            </a>
+
+        </div>
 
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</section>
 
-</body>
-</html>
+<!-- PASSWORD VISIBILITY SCRIPT -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const passwordInput = document.getElementById("adminPassword");
+    const passwordToggle = document.getElementById("passwordToggle");
+    const eyeIcon = document.getElementById("eyeIcon");
+
+    if (!passwordInput || !passwordToggle || !eyeIcon) {
+        return;
+    }
+
+    passwordToggle.addEventListener("click", function () {
+
+        const isPassword = passwordInput.type === "password";
+
+        passwordInput.type = isPassword ? "text" : "password";
+
+        if (isPassword) {
+
+            eyeIcon.innerHTML = `
+                <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.4 0-10-7-10-7a20.3 20.3 0 0 1 5.06-5.94"/>
+                <path d="M9.9 4.24A10.94 10.94 0 0 1 12 5c6.4 0 10 7 10 7a20.3 20.3 0 0 1-4.1 5.06"/>
+                <path d="M3 3l18 18"/>
+                <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+            `;
+
+            passwordToggle.setAttribute("aria-label", "Hide password");
+            passwordToggle.setAttribute("title", "Hide password");
+
+        } else {
+
+            eyeIcon.innerHTML = `
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>
+                <circle cx="12" cy="12" r="3"/>
+            `;
+
+            passwordToggle.setAttribute("aria-label", "Show password");
+            passwordToggle.setAttribute("title", "Show password");
+
+        }
+
+    });
+
+});
+</script>
+
+{% endblock %}

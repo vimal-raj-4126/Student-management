@@ -1,0 +1,430 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Profile | ADMITPRO{% endblock %}
+
+{% block content %}
+
+<style>
+.admin-profile-page {
+    min-height: 100vh;
+    padding: 55px 20px;
+    background:
+        radial-gradient(circle at 10% 10%, rgba(22,168,117,.13), transparent 30%),
+        #081713;
+    color: #F2FFF8;
+    font-family: 'Inter', sans-serif;
+}
+
+.profile-container {
+    max-width: 950px;
+    margin: auto;
+}
+
+.profile-heading {
+    margin-bottom: 30px;
+}
+
+.profile-heading h2 {
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.profile-heading p {
+    color: #A5BDB1;
+}
+
+.profile-card {
+    background: #10251E;
+    border: 1px solid rgba(53,211,154,.15);
+    border-radius: 22px;
+    padding: 35px;
+    box-shadow: 0 15px 45px rgba(0,0,0,.25);
+}
+
+.profile-top {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+}
+
+.profile-avatar {
+    width: 115px;
+    height: 115px;
+    min-width: 115px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #16A875, #35D39A);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    font-weight: 800;
+    color: #081713;
+    box-shadow: 0 8px 25px rgba(22,168,117,.25);
+    object-fit: cover;
+    border: 3px solid rgba(53,211,154,.5);
+}
+
+.profile-top h3 {
+    font-size: 24px;
+    font-weight: 750;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.admin-role {
+    display: inline-block;
+    padding: 6px 13px;
+    border-radius: 20px;
+    background: rgba(22,168,117,.15);
+    color: #35D39A;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.photo-upload-section {
+    margin-top: 28px;
+    padding: 24px;
+    background: #17352A;
+    border: 1px solid rgba(53,211,154,.12);
+    border-radius: 16px;
+}
+
+.photo-upload-section h4 {
+    font-size: 17px;
+    font-weight: 750;
+    margin-bottom: 8px;
+}
+
+.photo-upload-section p {
+    color: #A5BDB1;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.photo-upload-form {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.photo-input {
+    flex: 1;
+    min-width: 220px;
+    padding: 11px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 9px;
+    background: #10251E;
+    color: #F2FFF8;
+}
+
+.photo-input::file-selector-button {
+    background: #16A875;
+    color: #081713;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 7px;
+    margin-right: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.upload-btn {
+    border: none;
+    padding: 12px 20px;
+    border-radius: 9px;
+    background: #16A875;
+    color: #081713;
+    font-weight: 750;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.upload-btn:hover {
+    background: #35D39A;
+    transform: translateY(-2px);
+}
+
+.photo-preview {
+    display: none;
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #35D39A;
+    margin-top: 18px;
+}
+
+.profile-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.detail-box {
+    background: #17352A;
+    padding: 20px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,.05);
+}
+
+.detail-box label {
+    display: block;
+    color: #A5BDB1;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    margin-bottom: 9px;
+}
+
+.detail-box p {
+    color: #F2FFF8;
+    font-size: 16px;
+    font-weight: 650;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.profile-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.back-btn,
+.settings-btn {
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: 700;
+    transition: .25s;
+}
+
+.back-btn {
+    background: #16A875;
+    color: #081713;
+}
+
+.back-btn:hover {
+    background: #35D39A;
+    color: #081713;
+    transform: translateY(-2px);
+}
+
+.settings-btn {
+    background: #17352A;
+    color: #F2FFF8;
+    border: 1px solid rgba(255,255,255,.1);
+}
+
+.settings-btn:hover {
+    background: #214636;
+    color: #35D39A;
+}
+
+@media(max-width: 600px) {
+    .admin-profile-page {
+        padding: 35px 14px;
+    }
+
+    .profile-card {
+        padding: 22px;
+    }
+
+    .profile-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .profile-details {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-heading h2 {
+        font-size: 25px;
+    }
+
+    .photo-upload-form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .photo-input {
+        width: 100%;
+    }
+}
+</style>
+
+<section class="admin-profile-page">
+
+    <div class="profile-container">
+
+        <div class="profile-heading">
+            <h2>Admin Profile</h2>
+            <p>View and manage your ADMITPRO administrator account.</p>
+        </div>
+
+        <div class="profile-card">
+
+            <div class="profile-top">
+
+                {% if profile_image %}
+                    <img
+                        src="{{ url_for('static', filename='uploads/profiles/' ~ profile_image) }}"
+                        alt="Admin Profile Photo"
+                        class="profile-avatar"
+                    >
+                {% else %}
+                    <div class="profile-avatar">
+                        {{ admin_username[0]|upper }}
+                    </div>
+                {% endif %}
+
+                <div>
+                    <h3>{{ admin_username }}</h3>
+
+                    <span class="admin-role">
+                        <i class="bi bi-shield-check"></i>
+                        SYSTEM ADMINISTRATOR
+                    </span>
+                </div>
+
+            </div>
+
+            <!-- ADMIN PHOTO UPLOAD -->
+
+            <div class="photo-upload-section">
+
+                <h4>
+                    <i class="bi bi-camera"></i>
+                    Admin Profile Photo
+                </h4>
+
+                <p>
+                    Upload or change your administrator profile picture.
+                    Supported formats: JPG, JPEG, PNG, WEBP.
+                </p>
+
+                <form
+                    action="{{ url_for('admin_upload_photo') }}"
+                    method="POST"
+                    enctype="multipart/form-data"
+                    class="photo-upload-form"
+                >
+
+                    <input
+                        type="file"
+                        name="profile_image"
+                        id="profileImageInput"
+                        class="photo-input"
+                        accept=".jpg,.jpeg,.png,.webp"
+                        required
+                    >
+
+                    <button type="submit" class="upload-btn">
+                        <i class="bi bi-cloud-arrow-up"></i>
+                        Save Photo
+                    </button>
+
+                </form>
+
+                <img
+                    id="photoPreview"
+                    class="photo-preview"
+                    alt="Selected Photo Preview"
+                >
+
+            </div>
+
+            <!-- ADMIN DETAILS -->
+
+            <div class="profile-details" style="margin-top:28px;">
+
+                <div class="detail-box">
+                    <label>Administrator ID</label>
+                    <p>#{{ admin_id }}</p>
+                </div>
+
+                <div class="detail-box">
+                    <label>Username</label>
+                    <p>{{ admin_username }}</p>
+                </div>
+
+                <div class="detail-box">
+                    <label>Account Type</label>
+                    <p>Administrator</p>
+                </div>
+
+                <div class="detail-box">
+                    <label>Account Status</label>
+                    <p style="color:#35D39A;">
+                        <i class="bi bi-check-circle-fill"></i>
+                        Active
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="profile-actions">
+
+                <a href="{{ url_for('admin_dashboard') }}"
+                   class="back-btn">
+                    <i class="bi bi-arrow-left"></i>
+                    Back to Dashboard
+                </a>
+
+                <a href="{{ url_for('admin_settings') }}"
+                   class="settings-btn">
+                    <i class="bi bi-gear"></i>
+                    Admin Settings
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+const profileInput = document.getElementById("profileImageInput");
+const photoPreview = document.getElementById("photoPreview");
+
+profileInput.addEventListener("change", function () {
+
+    const file = this.files[0];
+
+    if (!file) {
+        photoPreview.style.display = "none";
+        return;
+    }
+
+    const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+        alert("Please select a JPG, PNG or WEBP image.");
+        this.value = "";
+        photoPreview.style.display = "none";
+        return;
+    }
+
+    photoPreview.src = URL.createObjectURL(file);
+    photoPreview.style.display = "block";
+
+});
+</script>
+
+{% endblock %}

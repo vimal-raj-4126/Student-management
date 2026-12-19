@@ -1,13 +1,931 @@
 
 {% extends "base.html" %}
 
-{% block title %}Home | College Admission Portal{% endblock %}
+{% block title %}Home | ADMITPRO{% endblock %}
 
 {% block content %}
 
+<style>
+/* =========================================
+   ADMITPRO - FINAL HOME DESIGN
+   ONE DESIGN / SIX DARK THEMES
+   BALANCED SIZE + CLEAN ANIMATIONS
+========================================= */
+
+.hero-section {
+    --hero-accent: #35D39A;
+    --hero-secondary: #8FF0C6;
+    --hero-glow: rgba(53,211,154,.25);
+    --hero-card: rgba(10,45,34,.90);
+
+    position: relative;
+    min-height: 560px;
+    display: flex;
+    align-items: center;
+    padding: 30px 0;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+        radial-gradient(ellipse at 75% 45%,var(--hero-glow),transparent 45%);
+}
+
+/* =========================================
+   SIX THEMES
+========================================= */
+
+html[data-theme="green"] .hero-section {
+    --hero-accent: #35D39A;
+    --hero-secondary: #8FF0C6;
+    --hero-glow: rgba(53,211,154,.25);
+    --hero-card: rgba(10,45,34,.90);
+}
+
+html[data-theme="gold"] .hero-section {
+    --hero-accent: #F0B45A;
+    --hero-secondary: #FFD994;
+    --hero-glow: rgba(240,180,90,.25);
+    --hero-card: rgba(55,36,12,.92);
+}
+
+html[data-theme="darkblue"] .hero-section {
+    --hero-accent: #62B6E8;
+    --hero-secondary: #A8E2FF;
+    --hero-glow: rgba(98,182,232,.27);
+    --hero-card: rgba(10,35,65,.92);
+}
+
+html[data-theme="purple"] .hero-section {
+    --hero-accent: #C084FC;
+    --hero-secondary: #E4C4FF;
+    --hero-glow: rgba(192,132,252,.27);
+    --hero-card: rgba(42,22,62,.92);
+}
+
+html[data-theme="black"] .hero-section {
+    --hero-accent: #E5E7EB;
+    --hero-secondary: #AAB2C0;
+    --hero-glow: rgba(200,210,225,.18);
+    --hero-card: rgba(25,28,35,.96);
+}
+
+html[data-theme="pink"] .hero-section {
+    --hero-accent: #F28AB8;
+    --hero-secondary: #FFC4DD;
+    --hero-glow: rgba(242,138,184,.25);
+    --hero-card: rgba(65,20,43,.92);
+}
+
+/* =========================================
+   BACKGROUND DECORATION
+========================================= */
+
+.hero-section::before,
+.hero-section::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.hero-section::before {
+    width: 400px;
+    height: 400px;
+    right: -200px;
+    top: -220px;
+    border: 1px solid var(--hero-accent);
+    opacity: .35;
+    box-shadow: 0 0 70px var(--hero-glow);
+}
+
+.hero-section::after {
+    width: 320px;
+    height: 320px;
+    left: -180px;
+    bottom: -220px;
+    background: var(--hero-glow);
+    filter: blur(100px);
+}
+
+/* =========================================
+   HERO LAYOUT
+========================================= */
+
+.hero-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 15px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 5;
+    padding: 10px 0;
+    animation: contentEnter .8s ease both;
+}
+
+@keyframes contentEnter {
+    from {
+        opacity: 0;
+        transform: translateX(-35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* HERO TEXT */
+
+.hero-tag {
+    display: inline-block;
+    padding: 9px 17px;
+    border: 1px solid var(--hero-accent);
+    border-radius: 30px;
+    color: var(--hero-accent);
+    background: var(--hero-glow);
+    letter-spacing: 2px;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.hero-content h1 {
+    color: #F2FFF8;
+    font-size: clamp(38px,4.5vw,66px);
+    line-height: 1.12;
+    font-weight: 800;
+    letter-spacing: -2.5px;
+    margin-bottom: 18px;
+}
+
+.hero-content h1 span {
+    color: var(--hero-accent);
+    text-shadow: 0 0 20px var(--hero-glow);
+}
+
+.hero-content > p {
+    max-width: 520px;
+    color: #B7C9C3;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 23px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+.hero-buttons .btn {
+    padding: 13px 23px;
+    border-radius: 30px;
+    font-weight: 800;
+    transition: .3s ease;
+}
+
+.btn-primary-custom {
+    background: var(--hero-accent);
+    color: #071510;
+    border: 1px solid var(--hero-accent);
+    box-shadow: 0 0 20px var(--hero-glow);
+}
+
+.btn-primary-custom:hover {
+    color: #071510;
+    transform: translateY(-3px);
+    box-shadow: 0 0 28px var(--hero-accent);
+}
+
+.btn-outline-custom {
+    color: #F2FFF8;
+    border: 1px solid var(--hero-accent);
+    background: transparent;
+}
+
+.btn-outline-custom:hover {
+    color: var(--hero-accent);
+    transform: translateY(-3px);
+    border-color: var(--hero-accent);
+}
+
+.hero-note {
+    margin-top: 22px;
+    color: #A8BEB5;
+    font-size: 12px;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--hero-accent);
+    margin-right: 9px;
+    box-shadow: 0 0 12px var(--hero-accent);
+}
+
+/* =========================================
+   3D STUDENT SCENE
+========================================= */
+
+.hero-3d-scene {
+    position: relative;
+    height: 440px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1200px;
+    transform-style: preserve-3d;
+    animation: sceneEnter .9s ease both;
+}
+
+@keyframes sceneEnter {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.student-world {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform-style: preserve-3d;
+}
+
+/* BACKGROUND GLOW */
+
+.student-glow {
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: var(--hero-glow);
+    filter: blur(65px);
+    animation: glowPulse 5s ease-in-out infinite;
+    z-index: 0;
+}
+
+@keyframes glowPulse {
+    0%,100% {
+        transform: scale(.90);
+        opacity: .45;
+    }
+    50% {
+        transform: scale(1.08);
+        opacity: .75;
+    }
+}
+
+/* =========================================
+   STUDENT CHARACTER
+   76% SIZE
+========================================= */
+
+.student-character {
+    --student-scale: .76;
+
+    position: relative;
+    width: 230px;
+    height: 340px;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-style: preserve-3d;
+    animation: studentFloat 5s ease-in-out infinite;
+    transform-origin: center center;
+}
+
+@keyframes studentFloat {
+    0%,100% {
+        transform: translateY(0) rotateY(-3deg) scale(var(--student-scale));
+    }
+    50% {
+        transform: translateY(-8px) rotateY(3deg) scale(var(--student-scale));
+    }
+}
+
+/* STUDENT HEAD */
+
+.student-head {
+    position: relative;
+    width: 95px;
+    height: 105px;
+    margin-top: 20px;
+    border-radius: 48% 48% 45% 45%;
+    background: linear-gradient(135deg,#FFD9B5,#D9946E);
+    box-shadow: 0 0 20px rgba(255,210,170,.16);
+    z-index: 3;
+}
+
+.student-hair {
+    position: absolute;
+    top: -10px;
+    left: -2px;
+    width: 100px;
+    height: 48px;
+    border-radius: 55% 55% 25% 25%;
+    background: linear-gradient(135deg,#34222B,#101019);
+}
+
+.student-hair::after {
+    content: "";
+    position: absolute;
+    width: 35px;
+    height: 30px;
+    right: 5px;
+    top: 20px;
+    border-radius: 50%;
+    background: #211821;
+}
+
+.student-eyes {
+    position: absolute;
+    top: 49px;
+    left: 24px;
+    width: 9px;
+    height: 11px;
+    border-radius: 50%;
+    background: #17121A;
+    box-shadow: 30px 0 #17121A;
+}
+
+.student-smile {
+    position: absolute;
+    width: 25px;
+    height: 12px;
+    left: 35px;
+    bottom: 17px;
+    border-bottom: 3px solid #873C3C;
+    border-radius: 50%;
+}
+
+/* STUDENT BODY */
+
+.student-body {
+    position: relative;
+    width: 155px;
+    height: 145px;
+    margin-top: -4px;
+    border-radius: 55px 55px 18px 18px;
+    background: linear-gradient(
+        135deg,
+        var(--hero-secondary),
+        var(--hero-accent) 55%,
+        #173B38
+    );
+    box-shadow: 0 0 25px var(--hero-glow);
+    z-index: 2;
+}
+
+.student-body::before {
+    content: "";
+    position: absolute;
+    width: 25px;
+    height: 65px;
+    left: -13px;
+    top: 45px;
+    border-radius: 20px;
+    background: #D99C7A;
+    transform: rotate(25deg);
+}
+
+.student-body::after {
+    content: "";
+    position: absolute;
+    width: 25px;
+    height: 65px;
+    right: -13px;
+    top: 45px;
+    border-radius: 20px;
+    background: #D99C7A;
+    transform: rotate(-25deg);
+}
+
+/* =========================================
+   LAPTOP
+========================================= */
+
+.student-laptop {
+    position: absolute;
+    width: 215px;
+    height: 145px;
+    bottom: 0;
+    left: 8px;
+    z-index: 5;
+    transform: perspective(500px) rotateX(-5deg);
+}
+
+.laptop-screen {
+    position: absolute;
+    width: 195px;
+    height: 125px;
+    left: 10px;
+    top: 0;
+    border: 7px solid #60758F;
+    border-radius: 12px;
+    background: linear-gradient(145deg,#132C49,#071321);
+    box-shadow: 0 0 20px var(--hero-glow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--hero-accent);
+    font-size: 45px;
+}
+
+.laptop-screen::after {
+    content: "ADMITPRO";
+    position: absolute;
+    bottom: 12px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.laptop-base {
+    position: absolute;
+    bottom: 8px;
+    left: 0;
+    width: 215px;
+    height: 12px;
+    border-radius: 3px 3px 12px 12px;
+    background: linear-gradient(90deg,#78889B,#E0E6ED,#77899F);
+}
+
+/* =========================================
+   FLOATING GLASS CARDS
+========================================= */
+
+.student-card {
+    position: absolute;
+    width: 135px;
+    min-height: 105px;
+    padding: 13px;
+    border: 1px solid var(--hero-accent);
+    border-radius: 15px;
+    background: var(--hero-card);
+    backdrop-filter: blur(12px);
+    color: #F4F7FF;
+    box-shadow:
+        0 0 15px var(--hero-glow),
+        inset 0 0 12px rgba(255,255,255,.035);
+    z-index: 6;
+    animation: cardFloat 5s ease-in-out infinite;
+}
+
+.student-card i {
+    display: block;
+    color: var(--hero-accent);
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.student-card strong {
+    display: block;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.student-card small {
+    display: block;
+    color: #B8C9D9;
+    font-size: 9px;
+    margin-top: 5px;
+}
+
+@keyframes cardFloat {
+    0%,100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+/* =========================================
+   SIX CARD POSITIONS
+   THREE LEFT + THREE RIGHT
+========================================= */
+
+/* LEFT SIDE */
+
+.card-one {
+    left: 0;
+    top: 12px;
+    animation-delay: 0s;
+}
+
+.card-six {
+    left: 0;
+    top: 165px;
+    animation-delay: .8s;
+}
+
+.card-three {
+    left: 0;
+    bottom: 12px;
+    animation-delay: 1.6s;
+}
+
+/* RIGHT SIDE */
+
+.card-two {
+    right: 0;
+    top: 12px;
+    animation-delay: .4s;
+}
+
+.card-five {
+    right: 0;
+    top: 165px;
+    animation-delay: 1.2s;
+}
+
+.card-four {
+    right: 0;
+    bottom: 12px;
+    animation-delay: 2s;
+}
+
+/* =========================================
+   SOFT ORBIT RINGS
+========================================= */
+
+.orbit-ring {
+    position: absolute;
+    width: 355px;
+    height: 125px;
+    border: 1px solid var(--hero-accent);
+    border-radius: 50%;
+    opacity: .20;
+    transform: rotate(-18deg);
+    box-shadow: 0 0 12px var(--hero-glow);
+    z-index: 1;
+    pointer-events: none;
+    animation: orbitPulse 8s ease-in-out infinite;
+}
+
+.orbit-ring-two {
+    width: 310px;
+    height: 155px;
+    opacity: .14;
+    transform: rotate(55deg);
+    animation-delay: 2s;
+}
+
+@keyframes orbitPulse {
+    0%,100% {
+        opacity: .12;
+    }
+    50% {
+        opacity: .25;
+    }
+}
+
+/* =========================================
+   FLOATING PARTICLES
+========================================= */
+
+.scene-particle {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--hero-accent);
+    box-shadow: 0 0 10px var(--hero-accent);
+    z-index: 2;
+    animation: particleFloat 5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.scene-particle:nth-of-type(1) {
+    top: 12%;
+    left: 25%;
+}
+
+.scene-particle:nth-of-type(2) {
+    top: 18%;
+    right: 23%;
+    animation-delay: 1s;
+}
+
+.scene-particle:nth-of-type(3) {
+    bottom: 15%;
+    left: 25%;
+    animation-delay: 2s;
+}
+
+.scene-particle:nth-of-type(4) {
+    bottom: 18%;
+    right: 22%;
+    animation-delay: 3s;
+}
+
+@keyframes particleFloat {
+    0%,100% {
+        transform: translateY(0);
+        opacity: .45;
+    }
+    50% {
+        transform: translateY(-12px);
+        opacity: .8;
+    }
+}
+
+/* =========================================
+   FEATURES SECTION
+========================================= */
+
+.features-section {
+    padding: 65px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-heading > span {
+    color: var(--hero-accent,#35D39A);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.section-heading h2 {
+    color: #F2FFF8;
+    font-size: clamp(28px,4vw,42px);
+    font-weight: 800;
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: #A8BEB5;
+}
+
+.feature-card {
+    height: 100%;
+    padding: 30px;
+    border-radius: 18px;
+    background: rgba(255,255,255,.025);
+    border: 1px solid rgba(255,255,255,.1);
+    transition: .35s ease;
+    animation: featureEnter .8s ease both;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--hero-accent,#35D39A);
+    box-shadow: 0 12px 30px var(--hero-glow);
+}
+
+.feature-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    background: var(--hero-glow,rgba(53,211,154,.15));
+    color: var(--hero-accent,#35D39A);
+    font-size: 27px;
+    margin-bottom: 22px;
+}
+
+.feature-card h3 {
+    color: #F2FFF8;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    color: #A8BEB5;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.feature-card:nth-child(1) {
+    animation-delay: .15s;
+}
+
+.feature-card:nth-child(2) {
+    animation-delay: .35s;
+}
+
+.feature-card:nth-child(3) {
+    animation-delay: .55s;
+}
+
+@keyframes featureEnter {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+
+@media(max-width:1100px) and (min-width:992px) {
+
+    .student-card {
+        width: 120px;
+        min-height: 100px;
+        padding: 11px;
+    }
+
+    .card-one,
+    .card-six,
+    .card-three {
+        left: -5px;
+    }
+
+    .card-two,
+    .card-five,
+    .card-four {
+        right: -5px;
+    }
+
+    .student-character {
+        --student-scale: .72;
+    }
+
+    .orbit-ring {
+        width: 320px;
+    }
+
+    .orbit-ring-two {
+        width: 285px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE MOBILE / TABLET
+========================================= */
+
+@media(max-width:991px) {
+
+    .hero-section {
+        min-height: auto;
+        padding: 45px 0 25px;
+    }
+
+    .hero-layout {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .hero-content {
+        text-align: center;
+    }
+
+    .hero-content > p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-note {
+        margin-top: 18px;
+    }
+
+    .hero-3d-scene {
+        height: 440px;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media(max-width:600px) {
+
+    .hero-section {
+        padding: 35px 0 15px;
+    }
+
+    .hero-content h1 {
+        letter-spacing: -1.5px;
+    }
+
+    .hero-3d-scene {
+        height: 370px;
+        margin: 0 -12px;
+    }
+
+    .student-character {
+        --student-scale: .68;
+    }
+
+    .student-card {
+        width: 100px;
+        min-height: 88px;
+        padding: 9px;
+    }
+
+    .student-card i {
+        font-size: 19px;
+        margin-bottom: 5px;
+    }
+
+    .student-card strong {
+        font-size: 9px;
+    }
+
+    .student-card small {
+        font-size: 8px;
+    }
+
+    .card-one {
+        top: 8px;
+        left: 0;
+    }
+
+    .card-six {
+        top: 140px;
+        left: 0;
+    }
+
+    .card-three {
+        bottom: 8px;
+        left: 0;
+    }
+
+    .card-two {
+        top: 8px;
+        right: 0;
+    }
+
+    .card-five {
+        top: 140px;
+        right: 0;
+    }
+
+    .card-four {
+        bottom: 8px;
+        right: 0;
+    }
+
+    .orbit-ring {
+        width: 260px;
+        height: 110px;
+    }
+
+    .orbit-ring-two {
+        width: 235px;
+        height: 125px;
+    }
+
+    .features-section {
+        padding: 50px 0;
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media(prefers-reduced-motion:reduce) {
+
+    .hero-content,
+    .hero-3d-scene,
+    .student-world *,
+    .feature-card {
+        animation: none !important;
+    }
+}
+</style>
+
+<!-- =========================================
+     HERO SECTION
+========================================= -->
+
 <section class="hero-section">
-    <div class="container">
+
+    <div class="container hero-layout">
+
+        <!-- LEFT CONTENT -->
+
         <div class="hero-content">
+
             <span class="hero-tag">
                 YOUR FUTURE STARTS HERE
             </span>
@@ -24,57 +942,217 @@
             </p>
 
             <div class="hero-buttons">
+
                 <a href="/register" class="btn btn-primary-custom">
-                    Apply Now <span>→</span>
+                    Apply Now →
                 </a>
 
                 <a href="/login" class="btn btn-outline-custom">
                     Student Login
                 </a>
+
             </div>
 
             <div class="hero-note">
                 <span class="status-dot"></span>
                 Your admission journey starts with one application.
             </div>
+
         </div>
+
+        <!-- RIGHT 3D SCENE -->
+
+        <div class="hero-3d-scene">
+
+            <div class="student-world">
+
+                <!-- PARTICLES -->
+
+                <span class="scene-particle"></span>
+                <span class="scene-particle"></span>
+                <span class="scene-particle"></span>
+                <span class="scene-particle"></span>
+
+                <!-- BACKGROUND GLOW -->
+
+                <div class="student-glow"></div>
+
+                <!-- SOFT ORBIT RINGS -->
+
+                <div class="orbit-ring"></div>
+                <div class="orbit-ring orbit-ring-two"></div>
+
+                <!-- CENTRAL STUDENT -->
+
+                <div class="student-character">
+
+                    <div class="student-head">
+                        <div class="student-hair"></div>
+                        <div class="student-eyes"></div>
+                        <div class="student-smile"></div>
+                    </div>
+
+                    <div class="student-body"></div>
+
+                    <!-- LAPTOP -->
+
+                    <div class="student-laptop">
+
+                        <div class="laptop-screen">
+                            <i class="bi bi-mortarboard-fill"></i>
+                        </div>
+
+                        <div class="laptop-base"></div>
+
+                    </div>
+
+                </div>
+
+                <!-- LEFT TOP CARD -->
+
+                <div class="student-card card-one">
+                    <i class="bi bi-person-badge-fill"></i>
+                    <strong>Student Profile</strong>
+                    <small>Personal Details</small>
+                </div>
+
+                <!-- RIGHT TOP CARD -->
+
+                <div class="student-card card-two">
+                    <i class="bi bi-bar-chart-fill"></i>
+                    <strong>Dashboard</strong>
+                    <small>View Progress</small>
+                </div>
+
+                <!-- LEFT BOTTOM CARD -->
+
+                <div class="student-card card-three">
+                    <i class="bi bi-clipboard-check-fill"></i>
+                    <strong>Application</strong>
+                    <small>Track Status</small>
+                </div>
+
+                <!-- RIGHT BOTTOM CARD -->
+
+                <div class="student-card card-four">
+                    <i class="bi bi-mortarboard-fill"></i>
+                    <strong>Admission</strong>
+                    <small>Start Your Journey</small>
+                </div>
+
+                <!-- RIGHT MIDDLE CARD -->
+
+                <div class="student-card card-five">
+                    <i class="bi bi-award-fill"></i>
+                    <strong>Achievement</strong>
+                    <small>Your Success</small>
+                </div>
+
+                <!-- LEFT MIDDLE CARD -->
+
+                <div class="student-card card-six">
+                    <i class="bi bi-book-half"></i>
+                    <strong>Education</strong>
+                    <small>Learn & Grow</small>
+                </div>
+
+            </div>
+
+        </div>
+
     </div>
+
 </section>
 
+<!-- =========================================
+     FEATURES SECTION
+========================================= -->
+
 <section class="features-section">
+
     <div class="container">
+
         <div class="section-heading">
+
             <span>OUR PORTAL</span>
+
             <h2>Everything in one place.</h2>
-            <p>A simple and transparent admission experience.</p>
+
+            <p>
+                A simple and transparent admission experience.
+            </p>
+
         </div>
 
         <div class="row g-4">
+
+            <!-- FEATURE 1 -->
+
             <div class="col-md-4">
+
                 <div class="feature-card">
-                    <div class="feature-icon">✦</div>
+
+                    <div class="feature-icon">
+                        <i class="bi bi-file-earmark-check-fill"></i>
+                    </div>
+
                     <h3>Easy Application</h3>
-                    <p>Submit your admission application through a simple online process.</p>
+
+                    <p>
+                        Submit your admission application through
+                        a simple online process.
+                    </p>
+
                 </div>
+
             </div>
 
+            <!-- FEATURE 2 -->
+
             <div class="col-md-4">
+
                 <div class="feature-card">
-                    <div class="feature-icon">◎</div>
+
+                    <div class="feature-icon">
+                        <i class="bi bi-bullseye"></i>
+                    </div>
+
                     <h3>Track Your Status</h3>
-                    <p>Check your application progress whenever you need.</p>
+
+                    <p>
+                        Check your application progress whenever
+                        you need.
+                    </p>
+
                 </div>
+
             </div>
 
+            <!-- FEATURE 3 -->
+
             <div class="col-md-4">
+
                 <div class="feature-card">
-                    <div class="feature-icon">↗</div>
+
+                    <div class="feature-icon">
+                        <i class="bi bi-bell-fill"></i>
+                    </div>
+
                     <h3>Stay Updated</h3>
-                    <p>Get admission decisions and important application updates.</p>
+
+                    <p>
+                        Get admission decisions and important
+                        application updates.
+                    </p>
+
                 </div>
+
             </div>
+
         </div>
+
     </div>
+
 </section>
 
 {% endblock %}
