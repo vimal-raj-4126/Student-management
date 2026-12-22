@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 
 {% block title %}Admin Login | ADMITPRO{% endblock %}
@@ -7,11 +6,16 @@
 
 <style>
 /* =========================================
-   ADMITPRO - ADMIN LOGIN
-   SECURITY SHIELD DESIGN
+   ADMITPRO ADMIN LOGIN
+   SIX THEMES + SECURITY ANIMATION
 ========================================= */
 
 .admin-login-section {
+    --admin-accent: #35D39A;
+    --admin-secondary: #8FF0C6;
+    --admin-glow: rgba(53,211,154,.15);
+    --admin-button-text: #04140e;
+
     min-height: 85vh;
     display: flex;
     align-items: center;
@@ -20,16 +24,62 @@
     background: var(--bg);
 }
 
+/* SIX THEME SUPPORT */
+
+body[data-theme="green"] .admin-login-section {
+    --admin-accent: #35D39A;
+    --admin-secondary: #8FF0C6;
+    --admin-glow: rgba(53,211,154,.15);
+    --admin-button-text: #04140e;
+}
+
+body[data-theme="gold"] .admin-login-section {
+    --admin-accent: #F0B45A;
+    --admin-secondary: #FFE0A3;
+    --admin-glow: rgba(240,180,90,.15);
+    --admin-button-text: #211504;
+}
+
+body[data-theme="darkblue"] .admin-login-section {
+    --admin-accent: #62B6E8;
+    --admin-secondary: #A7DCFF;
+    --admin-glow: rgba(98,182,232,.15);
+    --admin-button-text: #061629;
+}
+
+body[data-theme="purple"] .admin-login-section {
+    --admin-accent: #C084FC;
+    --admin-secondary: #E0C1FF;
+    --admin-glow: rgba(192,132,252,.15);
+    --admin-button-text: #1c082e;
+}
+
+body[data-theme="black"] .admin-login-section {
+    --admin-accent: #E5E7EB;
+    --admin-secondary: #FFFFFF;
+    --admin-glow: rgba(229,231,235,.12);
+    --admin-button-text: #080808;
+}
+
+body[data-theme="pink"] .admin-login-section {
+    --admin-accent: #F28AB8;
+    --admin-secondary: #FFC1DA;
+    --admin-glow: rgba(242,138,184,.15);
+    --admin-button-text: #2a0a19;
+}
+
+/* MAIN WRAPPER */
+
 .admin-login-wrapper {
     width: 100%;
     max-width: 1100px;
     display: grid;
-    grid-template-columns: 1fr 0.9fr;
+    grid-template-columns: 1fr .9fr;
     overflow: hidden;
     background: var(--surface);
-    border: 1px solid var(--theme-border, rgba(255,255,255,.12));
+    border: 1px solid var(--border);
     border-radius: 25px;
-    box-shadow: 0 20px 65px rgba(0,0,0,.25);
+    box-shadow: 0 20px 65px var(--shadow);
 }
 
 /* LEFT PANEL */
@@ -42,7 +92,14 @@
     flex-direction: column;
     justify-content: center;
     overflow: hidden;
-    background: var(--surface-light);
+
+    background:
+        radial-gradient(
+            circle at 50% 40%,
+            var(--admin-glow),
+            transparent 60%
+        ),
+        var(--surface-light);
 }
 
 .admin-brand {
@@ -56,8 +113,10 @@
 }
 
 .admin-brand span {
-    color: var(--mint);
+    color: var(--admin-accent);
 }
+
+/* SECURITY SCENE */
 
 .security-scene {
     position: relative;
@@ -72,8 +131,10 @@
     position: absolute;
     width: 265px;
     height: 265px;
-    border: 1px solid var(--theme-border, rgba(255,255,255,.15));
+    border: 1px solid var(--admin-accent);
     border-radius: 50%;
+    opacity: .45;
+    box-shadow: 0 0 20px var(--admin-glow);
     animation: securityOrbit 14s linear infinite;
 }
 
@@ -81,6 +142,7 @@
     width: 210px;
     height: 210px;
     border-style: dashed;
+    opacity: .3;
     animation-direction: reverse;
     animation-duration: 20s;
 }
@@ -92,9 +154,12 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--green);
-    clip-path: polygon(50% 0%, 94% 17%, 88% 69%, 50% 100%, 12% 69%, 6% 17%);
-    filter: drop-shadow(0 10px 20px rgba(0,0,0,.3));
+    background: var(--admin-accent);
+    clip-path: polygon(
+        50% 0%, 94% 17%, 88% 69%,
+        50% 100%, 12% 69%, 6% 17%
+    );
+    filter: drop-shadow(0 10px 20px var(--admin-glow));
     animation: shieldFloat 3s ease-in-out infinite;
     z-index: 2;
 }
@@ -106,7 +171,10 @@
     align-items: center;
     justify-content: center;
     background: var(--surface);
-    clip-path: polygon(50% 0%, 94% 17%, 88% 69%, 50% 100%, 12% 69%, 6% 17%);
+    clip-path: polygon(
+        50% 0%, 94% 17%, 88% 69%,
+        50% 100%, 12% 69%, 6% 17%
+    );
 }
 
 .shield-lock {
@@ -115,7 +183,7 @@
     height: 48px;
     margin-top: 15px;
     border-radius: 9px;
-    background: var(--mint);
+    background: var(--admin-accent);
 }
 
 .shield-lock::before {
@@ -125,7 +193,7 @@
     height: 29px;
     left: 13px;
     top: -23px;
-    border: 6px solid var(--mint);
+    border: 6px solid var(--admin-accent);
     border-bottom: none;
     border-radius: 20px 20px 0 0;
 }
@@ -141,13 +209,15 @@
     background: var(--surface);
 }
 
+/* PARTICLES */
+
 .security-particle {
     position: absolute;
     width: 9px;
     height: 9px;
     border-radius: 50%;
-    background: var(--mint);
-    box-shadow: 0 0 15px var(--mint);
+    background: var(--admin-secondary);
+    box-shadow: 0 0 15px var(--admin-accent);
     animation: particleFloat 3s ease-in-out infinite;
 }
 
@@ -174,6 +244,8 @@
     animation-delay: 2s;
 }
 
+/* ADMIN CHARACTER */
+
 .admin-person {
     position: absolute;
     bottom: 0;
@@ -191,7 +263,7 @@
     top: 0;
     left: 24px;
     border-radius: 45% 45% 40% 40%;
-    background: var(--text);
+    background: var(--admin-secondary);
 }
 
 .admin-hair {
@@ -211,7 +283,7 @@
     width: 80px;
     height: 80px;
     border-radius: 35px 35px 8px 8px;
-    background: var(--green);
+    background: var(--admin-accent);
 }
 
 .admin-tie {
@@ -220,8 +292,11 @@
     left: 39px;
     width: 12px;
     height: 55px;
-    background: var(--mint);
-    clip-path: polygon(50% 0, 100% 15%, 70% 100%, 30% 100%, 0 15%);
+    background: var(--admin-secondary);
+    clip-path: polygon(
+        50% 0, 100% 15%, 70% 100%,
+        30% 100%, 0 15%
+    );
     z-index: 2;
 }
 
@@ -236,9 +311,9 @@
 .admin-label {
     display: inline-block;
     padding: 7px 15px;
-    border: 1px solid var(--theme-border, rgba(255,255,255,.15));
+    border: 1px solid var(--admin-accent);
     border-radius: 30px;
-    color: var(--mint);
+    color: var(--admin-accent);
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 2px;
@@ -276,8 +351,8 @@
     justify-content: center;
     margin-bottom: 22px;
     border-radius: 15px;
-    background: var(--surface-light);
-    color: var(--mint);
+    background: var(--admin-glow);
+    color: var(--admin-accent);
     font-size: 25px;
 }
 
@@ -306,15 +381,16 @@
     padding: 12px 15px;
     color: var(--text);
     background: var(--bg);
-    border: 1px solid var(--theme-border, rgba(255,255,255,.15));
+    border: 1px solid var(--border);
     border-radius: 10px;
+    box-shadow: none;
 }
 
 .admin-form-panel .form-control:focus {
     background: var(--bg);
     color: var(--text);
-    border-color: var(--mint);
-    box-shadow: 0 0 0 3px rgba(53,211,154,.12);
+    border-color: var(--admin-accent);
+    box-shadow: 0 0 0 3px var(--admin-glow);
 }
 
 .admin-form-panel .form-control::placeholder {
@@ -344,9 +420,13 @@
     justify-content: center;
     border: none;
     background: transparent;
-    color: var(--mint);
+    color: var(--admin-accent);
     cursor: pointer;
     z-index: 5;
+}
+
+.password-toggle:hover {
+    color: var(--admin-secondary);
 }
 
 .password-toggle svg {
@@ -362,17 +442,20 @@
     margin-top: 15px;
     border: none;
     border-radius: 10px;
-    background: var(--green);
-    color: #fff;
-    font-weight: 700;
+    background: var(--admin-accent);
+    color: var(--admin-button-text);
+    font-weight: 800;
     transition: .3s ease;
 }
 
 .admin-login-btn:hover {
-    background: var(--mint);
-    color: var(--bg);
+    background: var(--admin-secondary);
+    color: var(--admin-button-text);
     transform: translateY(-2px);
+    box-shadow: 0 8px 22px var(--admin-glow);
 }
+
+/* SECURE NOTE */
 
 .admin-secure-note {
     margin-top: 22px;
@@ -382,21 +465,21 @@
 }
 
 .admin-secure-note span {
-    color: var(--mint);
+    color: var(--admin-accent);
 }
 
 .admin-back-link {
     display: block;
     margin-top: 22px;
     text-align: center;
-    color: var(--mint);
+    color: var(--admin-accent);
     text-decoration: none;
     font-size: 13px;
     font-weight: 600;
 }
 
 .admin-back-link:hover {
-    color: var(--text);
+    color: var(--admin-secondary);
 }
 
 /* ANIMATIONS */
@@ -420,12 +503,8 @@
 }
 
 @keyframes securityOrbit {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
 }
 
 @keyframes particleFloat {
@@ -464,10 +543,6 @@
     .security-orbit.second {
         width: 160px;
         height: 160px;
-    }
-
-    .security-shield {
-        transform: scale(.8);
     }
 
     .admin-form-panel {
@@ -581,8 +656,6 @@
                 Sign in to access your administrator account.
             </p>
 
-            <!-- FLASH MESSAGES -->
-
             {% with messages = get_flashed_messages(with_categories=true) %}
                 {% if messages %}
                     {% for category, message in messages %}
@@ -596,8 +669,6 @@
                     {% endfor %}
                 {% endif %}
             {% endwith %}
-
-            <!-- LOGIN FORM -->
 
             <form method="POST" action="{{ url_for('admin_login') }}">
 
@@ -685,8 +756,6 @@
     </div>
 
 </section>
-
-<!-- PASSWORD VISIBILITY SCRIPT -->
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {

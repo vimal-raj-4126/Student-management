@@ -5,148 +5,314 @@
 {% block content %}
 
 <style>
+
+/* =========================================
+   ADMITPRO STUDENT PROFILE
+   SIX THEME SUPPORT
+========================================= */
+
 .profile-page {
+
+    --student-accent: var(--accent);
+    --student-bg: var(--bg);
+    --student-card: var(--surface);
+    --student-box: var(--surface-light);
+    --student-text: var(--text);
+    --student-muted: var(--muted);
+    --student-border: var(--border);
+
     min-height: 100vh;
     padding: 55px 20px 80px;
+
     background:
-        radial-gradient(circle at 10% 10%, rgba(22,168,117,.13), transparent 30%),
-        #081713;
-    color: #F2FFF8;
+        radial-gradient(
+            circle at 10% 10%,
+            var(--mint),
+            transparent 32%
+        ),
+        var(--student-bg);
+
+    color: var(--student-text);
+
+    font-family: 'Inter', sans-serif;
+
+    transition: background .3s ease, color .3s ease;
 }
+
+/* MAIN CONTAINER */
 
 .profile-container {
     max-width: 1000px;
     margin: auto;
 }
 
+/* PROFILE HEADER */
+
 .profile-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+
     flex-wrap: wrap;
     gap: 20px;
+
     margin-bottom: 35px;
 }
 
 .profile-header h2 {
     font-weight: 800;
     margin-bottom: 8px;
+    color: var(--student-text);
 }
 
 .profile-header p {
-    color: #A5BDB1;
+    color: var(--student-muted);
     margin: 0;
 }
 
+/* PROFILE CARD */
+
 .profile-card {
-    background: #10251E;
-    border: 1px solid rgba(53,211,154,.15);
+    background: var(--student-card);
+
+    border: 1px solid var(--student-border);
+
     border-radius: 22px;
+
     padding: 35px;
-    box-shadow: 0 15px 45px rgba(0,0,0,.22);
+
+    box-shadow: var(--shadow);
+
+    transition: .3s ease;
 }
 
-/* PROFILE PHOTO */
+/* PROFILE AVATAR */
+
 .profile-avatar {
     width: 120px;
     height: 120px;
+
+    min-width: 120px;
+
     border-radius: 50%;
-    background: linear-gradient(135deg,#16A875,#35D39A);
+
+    background: linear-gradient(
+        135deg,
+        var(--accent),
+        var(--mint)
+    );
+
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #081713;
+
+    color: var(--button-text);
+
     font-size: 42px;
     font-weight: 800;
+
     margin-bottom: 18px;
-    border: 3px solid #35D39A;
+
+    border: 3px solid var(--accent);
+
     overflow: hidden;
+
     object-fit: cover;
 }
 
+/* PROFILE IMAGE */
+
 .profile-avatar-img {
     display: block;
+
     width: 120px;
     height: 120px;
+
     border-radius: 50%;
+
     object-fit: cover;
-    border: 3px solid #35D39A;
+
+    border: 3px solid var(--accent);
+
     margin-bottom: 18px;
 }
+
+/* PROFILE NAME */
 
 .profile-name {
     font-size: 23px;
     font-weight: 800;
+    color: var(--student-text);
+    overflow-wrap: anywhere;
 }
 
 .profile-number {
-    color: #35D39A;
+    color: var(--accent);
     font-size: 14px;
     margin-top: 5px;
+    font-weight: 650;
 }
 
+/* SECTION HEADING */
+
 .section-heading {
-    color: #35D39A;
+    color: var(--accent);
+
     font-size: 17px;
-    font-weight: 700;
+    font-weight: 750;
+
     margin: 30px 0 20px;
 }
 
+/* FORM LABEL */
+
 .profile-page .form-label {
-    color: #C8DED3;
-    font-weight: 600;
+    color: var(--student-text);
+
+    font-weight: 650;
+
     margin-bottom: 9px;
 }
 
+/* INPUT FIELDS */
+
 .profile-page .form-control {
-    background: #081713;
-    border: 1px solid #29483A;
-    color: #F2FFF8;
+    background: var(--student-bg);
+
+    border: 1px solid var(--student-border);
+
+    color: var(--student-text);
+
     border-radius: 10px;
+
     padding: 13px 15px;
+
+    transition: .25s ease;
 }
+
+/* PLACEHOLDER */
+
+.profile-page .form-control::placeholder {
+    color: var(--student-muted);
+}
+
+/* INPUT FOCUS */
 
 .profile-page .form-control:focus {
-    background: #081713;
-    color: #F2FFF8;
-    border-color: #35D39A;
-    box-shadow: 0 0 0 3px rgba(53,211,154,.12);
+    background: var(--student-bg);
+
+    color: var(--student-text);
+
+    border-color: var(--accent);
+
+    box-shadow: 0 0 0 3px var(--mint);
 }
+
+/* DISABLED INPUT */
 
 .profile-page .form-control:disabled {
-    background: #17352A;
-    color: #A5BDB1;
+    background: var(--student-box);
+
+    color: var(--student-muted);
+
+    opacity: 1;
+
+    cursor: not-allowed;
 }
 
-.profile-btn {
-    background: linear-gradient(135deg,#16A875,#35D39A);
-    color: #081713;
+/* TEXTAREA */
+
+.profile-page textarea.form-control {
+    resize: vertical;
+    min-height: 110px;
+}
+
+/* FILE INPUT */
+
+.profile-page input[type="file"] {
+    cursor: pointer;
+}
+
+.profile-page input[type="file"]::file-selector-button {
+    background: var(--accent);
+
+    color: var(--button-text);
+
     border: none;
+
+    padding: 8px 12px;
+
+    border-radius: 7px;
+
+    margin-right: 10px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+/* PROFILE BUTTON */
+
+.profile-btn {
+    background: var(--accent);
+
+    color: var(--button-text);
+
+    border: none;
+
     padding: 13px 25px;
+
     border-radius: 10px;
+
     font-weight: 800;
+
     transition: .3s;
+
+    cursor: pointer;
 }
 
 .profile-btn:hover {
+    filter: brightness(1.12);
+
     transform: translateY(-2px);
-    box-shadow: 0 8px 22px rgba(22,168,117,.25);
+
+    box-shadow: var(--shadow);
 }
 
+/* BACK BUTTON */
+
 .back-btn {
-    display: inline-block;
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
     text-decoration: none;
-    color: #35D39A;
-    border: 1px solid #35D39A;
+
+    color: var(--accent);
+
+    border: 1px solid var(--accent);
+
     padding: 11px 18px;
+
     border-radius: 10px;
+
     font-weight: 700;
+
+    transition: .25s;
 }
 
 .back-btn:hover {
-    background: #16A875;
-    color: #081713;
+    background: var(--accent);
+
+    color: var(--button-text);
+
+    transform: translateY(-2px);
 }
+
+/* PHOTO UPLOAD */
 
 .photo-upload-form {
     margin-top: 15px;
@@ -157,198 +323,461 @@
     margin-bottom: 15px;
 }
 
+/* PHOTO HELP */
+
 .photo-help {
-    color: #A5BDB1;
+    color: var(--student-muted);
+
     font-size: 13px;
+
     margin-top: 10px;
 }
 
-@media(max-width:600px) {
+/* DIVIDER */
+
+.profile-divider {
+    border: 0;
+
+    border-top: 1px solid var(--student-border);
+
+    margin: 30px 0;
+
+    opacity: 1;
+}
+
+/* FLASH MESSAGE */
+
+.profile-page .alert {
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+/* ACCESSIBILITY */
+
+.profile-page button:focus-visible,
+.profile-page a:focus-visible,
+.profile-page input:focus-visible,
+.profile-page textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width: 600px) {
+
+    .profile-page {
+        padding: 35px 14px 60px;
+    }
+
     .profile-card {
         padding: 22px;
     }
 
     .profile-header {
         align-items: flex-start;
+        flex-direction: column;
     }
+
+    .profile-header h2 {
+        font-size: 25px;
+    }
+
+    .profile-header .back-btn {
+        width: 100%;
+    }
+
+    .profile-name {
+        font-size: 21px;
+    }
+
+    .profile-page .d-flex {
+        flex-direction: column;
+    }
+
+    .profile-page .d-flex .profile-btn,
+    .profile-page .d-flex .back-btn {
+        width: 100%;
+    }
+
 }
+
 </style>
 
+
+<!-- =========================================
+     STUDENT PROFILE CONTENT
+========================================= -->
+
 <section class="profile-page">
+
     <div class="profile-container">
 
+        <!-- PROFILE HEADER -->
+
         <div class="profile-header">
+
             <div>
-                <h2>My Profile</h2>
-                <p>View and manage your personal information.</p>
+
+                <h2>
+                    <i class="bi bi-person-circle"></i>
+                    My Profile
+                </h2>
+
+                <p>
+                    View and manage your personal information.
+                </p>
+
             </div>
 
-            <a href="{{ url_for('student_dashboard') }}" class="back-btn">
-                ← Back to Dashboard
+            <a
+                href="{{ url_for('student_dashboard') }}"
+                class="back-btn"
+            >
+                <i class="bi bi-arrow-left"></i>
+                Back to Dashboard
             </a>
+
         </div>
+
+
+        <!-- PROFILE CARD -->
 
         <div class="profile-card">
 
+
             <!-- PROFILE PHOTO -->
+
             {% if profile.profile_image %}
 
                 <img
                     src="{{ url_for('static', filename='uploads/profiles/' ~ profile.profile_image) }}?v={{ profile.profile_image }}"
                     class="profile-avatar-img"
                     alt="Student Profile Photo"
-                    onerror="this.style.display='none'; document.getElementById('profileFallback').style.display='flex';">
+                    onerror="this.style.display='none'; document.getElementById('profileFallback').style.display='flex';"
+                >
 
                 <div
                     id="profileFallback"
                     class="profile-avatar"
-                    style="display:none;">
+                    style="display:none;"
+                >
                     {{ profile.full_name[0]|upper }}
                 </div>
 
             {% else %}
 
                 <div class="profile-avatar">
+
                     {{ profile.full_name[0]|upper }}
+
                 </div>
 
             {% endif %}
 
-            <div class="profile-name">{{ profile.full_name }}</div>
 
-            <div class="profile-number">
-                Application No: {{ profile.application_no }}
+            <!-- STUDENT NAME -->
+
+            <div class="profile-name">
+
+                {{ profile.full_name }}
+
             </div>
 
+            <div class="profile-number">
+
+                Application No: {{ profile.application_no }}
+
+            </div>
+
+
             <!-- PHOTO UPLOAD -->
-            <h5 class="section-heading">Profile Photo</h5>
 
-            <form method="POST"
-                  action="{{ url_for('student_upload_photo') }}"
-                  enctype="multipart/form-data"
-                  class="photo-upload-form">
+            <h5 class="section-heading">
 
-                <label class="form-label">Choose Your Photo</label>
+                <i class="bi bi-camera"></i>
 
-                <input type="file"
-                       name="profile_image"
-                       class="form-control"
-                       accept=".png,.jpg,.jpeg,.webp"
-                       required>
+                Profile Photo
 
-                <button type="submit" class="profile-btn">
+            </h5>
+
+
+            <form
+                method="POST"
+                action="{{ url_for('student_upload_photo') }}"
+                enctype="multipart/form-data"
+                class="photo-upload-form"
+            >
+
+                <label class="form-label">
+
+                    Choose Your Photo
+
+                </label>
+
+
+                <input
+                    type="file"
+                    name="profile_image"
+                    class="form-control"
+                    accept=".png,.jpg,.jpeg,.webp"
+                    required
+                >
+
+
+                <button
+                    type="submit"
+                    class="profile-btn"
+                >
+
+                    <i class="bi bi-cloud-arrow-up"></i>
+
                     Upload Photo
+
                 </button>
 
+
                 <p class="photo-help">
+
                     Accepted formats: JPG, JPEG, PNG, WEBP.
+
                 </p>
+
             </form>
 
-            <hr style="border-color:#29483A; margin:30px 0;">
+
+            <hr class="profile-divider">
+
 
             <!-- FLASH MESSAGES -->
+
             {% with messages = get_flashed_messages(with_categories=true) %}
+
                 {% if messages %}
+
                     {% for category, message in messages %}
+
                         <div class="alert alert-{{ category }}">
+
                             {{ message }}
+
                         </div>
+
                     {% endfor %}
+
                 {% endif %}
+
             {% endwith %}
 
-            <!-- PERSONAL INFORMATION -->
-            <form method="POST"
-                  action="{{ url_for('student_save_profile') }}">
 
-                <h5 class="section-heading">Personal Information</h5>
+            <!-- PERSONAL INFORMATION FORM -->
+
+            <form
+                method="POST"
+                action="{{ url_for('student_save_profile') }}"
+            >
+
+
+                <!-- PERSONAL INFORMATION -->
+
+                <h5 class="section-heading">
+
+                    <i class="bi bi-person-vcard"></i>
+
+                    Personal Information
+
+                </h5>
+
 
                 <div class="row g-4">
 
-                    <div class="col-md-6">
-                        <label class="form-label">Full Name</label>
-                        <input type="text"
-                               class="form-control"
-                               value="{{ profile.full_name }}"
-                               disabled>
-                    </div>
 
                     <div class="col-md-6">
-                        <label class="form-label">Date of Birth</label>
-                        <input type="text"
-                               class="form-control"
-                               value="{{ profile.dob }}"
-                               disabled>
+
+                        <label class="form-label">
+
+                            Full Name
+
+                        </label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            value="{{ profile.full_name }}"
+                            disabled
+                        >
+
                     </div>
 
-                    <div class="col-md-6">
-                        <label class="form-label">Application Number</label>
-                        <input type="text"
-                               class="form-control"
-                               value="{{ profile.application_no }}"
-                               disabled>
-                    </div>
 
                     <div class="col-md-6">
-                        <label class="form-label">Registered Date</label>
-                        <input type="text"
-                               class="form-control"
-                               value="{{ profile.created_at }}"
-                               disabled>
+
+                        <label class="form-label">
+
+                            Date of Birth
+
+                        </label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            value="{{ profile.dob }}"
+                            disabled
+                        >
+
                     </div>
+
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+
+                            Application Number
+
+                        </label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            value="{{ profile.application_no }}"
+                            disabled
+                        >
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+
+                            Registered Date
+
+                        </label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            value="{{ profile.created_at }}"
+                            disabled
+                        >
+
+                    </div>
+
 
                 </div>
 
-                <h5 class="section-heading">Contact Information</h5>
+
+                <!-- CONTACT INFORMATION -->
+
+                <h5 class="section-heading">
+
+                    <i class="bi bi-telephone"></i>
+
+                    Contact Information
+
+                </h5>
+
 
                 <div class="row g-4">
 
-                    <div class="col-md-6">
-                        <label class="form-label">Email Address</label>
-                        <input type="email"
-                               name="email"
-                               class="form-control"
-                               value="{{ profile.email }}"
-                               required>
-                    </div>
 
                     <div class="col-md-6">
-                        <label class="form-label">Phone Number</label>
-                        <input type="tel"
-                               name="phone"
-                               class="form-control"
-                               value="{{ profile.phone }}"
-                               required>
+
+                        <label class="form-label">
+
+                            Email Address
+
+                        </label>
+
+                        <input
+                            type="email"
+                            name="email"
+                            class="form-control"
+                            value="{{ profile.email }}"
+                            required
+                        >
+
                     </div>
+
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+
+                            Phone Number
+
+                        </label>
+
+                        <input
+                            type="tel"
+                            name="phone"
+                            class="form-control"
+                            value="{{ profile.phone }}"
+                            required
+                        >
+
+                    </div>
+
 
                     <div class="col-12">
-                        <label class="form-label">Address</label>
-                        <textarea name="address"
-                                  class="form-control"
-                                  rows="4"
-                                  required>{{ profile.address or '' }}</textarea>
+
+                        <label class="form-label">
+
+                            Address
+
+                        </label>
+
+                        <textarea
+                            name="address"
+                            class="form-control"
+                            rows="4"
+                            required
+                        >{{ profile.address or '' }}</textarea>
+
                     </div>
 
+
                 </div>
+
+
+                <!-- FORM ACTIONS -->
 
                 <div class="d-flex flex-wrap gap-3 mt-4">
 
-                    <button type="submit" class="profile-btn">
+
+                    <button
+                        type="submit"
+                        class="profile-btn"
+                    >
+
+                        <i class="bi bi-check-circle"></i>
+
                         Save Changes
+
                     </button>
 
-                    <a href="{{ url_for('student_dashboard') }}"
-                       class="back-btn">
+
+                    <a
+                        href="{{ url_for('student_dashboard') }}"
+                        class="back-btn"
+                    >
+
+                        <i class="bi bi-x-circle"></i>
+
                         Cancel
+
                     </a>
 
+
                 </div>
+
 
             </form>
 
         </div>
+
     </div>
+
 </section>
 
 {% endblock %}

@@ -1,6 +1,5 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="green">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,7 +8,13 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <style>
-        :root {
+        /* =====================================
+           ADMITPRO APPLICATION DETAILS
+           SIX PREMIUM THEMES
+        ===================================== */
+
+        :root,
+        body[data-theme="green"] {
             --bg: #081713;
             --surface: #10251E;
             --surface-light: #17352A;
@@ -17,349 +22,801 @@
             --mint: #35D39A;
             --text: #F2FFF8;
             --muted: #A5BDB1;
+            --border: #244438;
+            --accent: #35D39A;
+            --secondary: #16A875;
+            --button-text: #071C15;
+            --glow: rgba(53, 211, 154, .13);
+        }
+
+        body[data-theme="gold"] {
+            --bg: #19140B;
+            --surface: #292012;
+            --surface-light: #3B2D19;
+            --green: #C58A32;
+            --mint: #F0B45A;
+            --text: #FFF8EB;
+            --muted: #C8B99F;
+            --border: #5A4425;
+            --accent: #F0B45A;
+            --secondary: #C58A32;
+            --button-text: #241606;
+            --glow: rgba(240, 180, 90, .13);
+        }
+
+        body[data-theme="darkblue"] {
+            --bg: #081521;
+            --surface: #102638;
+            --surface-light: #18364D;
+            --green: #287FB5;
+            --mint: #62B6E8;
+            --text: #F0F8FF;
+            --muted: #A7C2D5;
+            --border: #294A63;
+            --accent: #62B6E8;
+            --secondary: #287FB5;
+            --button-text: #071A29;
+            --glow: rgba(98, 182, 232, .13);
+        }
+
+        body[data-theme="purple"] {
+            --bg: #170F20;
+            --surface: #281A35;
+            --surface-light: #392449;
+            --green: #9255D5;
+            --mint: #C084FC;
+            --text: #FBF5FF;
+            --muted: #C1AECF;
+            --border: #513765;
+            --accent: #C084FC;
+            --secondary: #9255D5;
+            --button-text: #241333;
+            --glow: rgba(192, 132, 252, .13);
+        }
+
+        body[data-theme="black"] {
+            --bg: #101114;
+            --surface: #1D1F24;
+            --surface-light: #292C32;
+            --green: #9CA3AF;
+            --mint: #E5E7EB;
+            --text: #F9FAFB;
+            --muted: #A7AAB2;
+            --border: #41444B;
+            --accent: #E5E7EB;
+            --secondary: #9CA3AF;
+            --button-text: #111827;
+            --glow: rgba(229, 231, 235, .10);
+        }
+
+        body[data-theme="pink"] {
+            --bg: #1D1018;
+            --surface: #301B28;
+            --surface-light: #462638;
+            --green: #D45D91;
+            --mint: #F28AB8;
+            --text: #FFF5FA;
+            --muted: #D0AFC0;
+            --border: #63364F;
+            --accent: #F28AB8;
+            --secondary: #D45D91;
+            --button-text: #351322;
+            --glow: rgba(242, 138, 184, .13);
+        }
+
+        * {
+            box-sizing: border-box;
         }
 
         body {
             background: var(--bg);
             color: var(--text);
-            font-family: Arial, sans-serif;
+            font-family: 'Inter', Arial, sans-serif;
+            min-height: 100vh;
+            transition: background .3s ease, color .3s ease;
         }
+
+        /* MAIN LAYOUT */
+
+        .page-wrapper {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 85% 0%, var(--glow), transparent 30%),
+                var(--bg);
+        }
+
+        /* SIDEBAR */
 
         .sidebar {
             background: var(--surface);
             min-height: 100vh;
             padding: 30px 20px;
+            border-right: 1px solid var(--border);
         }
 
         .brand {
             font-size: 25px;
             font-weight: 800;
             margin-bottom: 45px;
+            color: var(--text);
+            letter-spacing: 1px;
         }
 
         .brand span {
-            color: var(--mint);
+            color: var(--accent);
+        }
+
+        .sidebar-label {
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.6px;
+            margin: 20px 12px 12px;
         }
 
         .sidebar a {
-            display: block;
+            display: flex;
+            align-items: center;
+            gap: 12px;
             color: var(--muted);
             text-decoration: none;
             padding: 13px 15px;
             border-radius: 10px;
             margin-bottom: 10px;
+            border: 1px solid transparent;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all .25s ease;
         }
 
         .sidebar a:hover,
         .sidebar a.active {
-            background: var(--surface-light);
-            color: var(--mint);
+            background: var(--glow);
+            color: var(--accent);
+            border-color: var(--border);
+            transform: translateX(4px);
         }
+
+        .sidebar-icon {
+            font-size: 17px;
+        }
+
+        .sidebar-bottom {
+            margin-top: 35px;
+            padding: 15px;
+            background: var(--surface-light);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .sidebar-bottom small {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .sidebar-bottom strong {
+            display: block;
+            margin-top: 5px;
+            color: var(--accent);
+            font-size: 12px;
+        }
+
+        /* MAIN CONTENT */
 
         .main-content {
             padding: 35px;
+            max-width: 1500px;
+        }
+
+        /* TOP HEADER */
+
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
         }
 
         .page-title {
             font-weight: 800;
+            font-size: 27px;
             margin-bottom: 8px;
+            color: var(--text);
         }
 
         .subtitle {
             color: var(--muted);
+            font-size: 13px;
             margin-bottom: 30px;
         }
 
-        .details-card {
+        .header-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 15px;
+            border-radius: 10px;
             background: var(--surface);
-            border: 1px solid #244438;
-            border-radius: 16px;
-            padding: 25px;
-            margin-bottom: 25px;
-        }
-
-        .details-card h5 {
-            color: var(--mint);
-            font-weight: 700;
-            margin-bottom: 25px;
-        }
-
-        .detail-item {
-            margin-bottom: 22px;
-        }
-
-        .detail-label {
-            color: var(--muted);
-            font-size: 13px;
-            margin-bottom: 7px;
-        }
-
-        .detail-value {
-            color: var(--text);
-            font-size: 15px;
-            font-weight: 600;
-            overflow-wrap: anywhere;
-        }
-
-        .status {
-            display: inline-block;
-            padding: 7px 15px;
-            border-radius: 20px;
-            background: var(--surface-light);
-            color: var(--mint);
-            font-size: 13px;
-            font-weight: 700;
-        }
-
-        .history-item {
-            border-left: 2px solid var(--green);
-            padding: 5px 0 20px 20px;
-            margin-left: 5px;
-        }
-
-        .history-item:last-child {
-            padding-bottom: 0;
-        }
-
-        .history-date {
-            color: var(--muted);
+            border: 1px solid var(--border);
+            color: var(--accent);
             font-size: 12px;
+            font-weight: 700;
         }
+
+        /* BACK BUTTON */
 
         .back-btn {
-            background: var(--green);
-            color: white;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: var(--button-text);
             border: none;
             padding: 11px 20px;
             border-radius: 9px;
             text-decoration: none;
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             margin-bottom: 25px;
+            font-size: 12px;
+            font-weight: 800;
+            transition: all .25s ease;
         }
 
         .back-btn:hover {
-            background: var(--mint);
-            color: #081713;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px var(--glow);
+            color: var(--button-text);
         }
 
+        /* DETAILS CARDS */
+
+        .details-card {
+            background: linear-gradient(145deg, var(--surface-light), var(--surface));
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 27px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, .10);
+            transition: all .3s ease;
+            animation: fadeUp .65s ease both;
+        }
+
+        .details-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 12px 30px var(--glow);
+        }
+
+        .details-card h5 {
+            color: var(--accent);
+            font-weight: 800;
+            font-size: 16px;
+            margin-bottom: 28px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .details-card h5::before {
+            content: "";
+            width: 4px;
+            height: 21px;
+            background: var(--accent);
+            border-radius: 5px;
+        }
+
+        /* DETAIL ITEMS */
+
+        .detail-item {
+            margin-bottom: 23px;
+        }
+
+        .detail-label {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            letter-spacing: .3px;
+        }
+
+        .detail-value {
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+            line-height: 1.6;
+        }
+
+        /* STATUS */
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            padding: 7px 15px;
+            border-radius: 20px;
+            background: var(--glow);
+            border: 1px solid var(--border);
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        /* HISTORY */
+
+        .history-list {
+            position: relative;
+            padding-left: 5px;
+        }
+
+        .history-item {
+            position: relative;
+            border-left: 2px solid var(--accent);
+            padding: 5px 0 24px 22px;
+            margin-left: 5px;
+        }
+
+        .history-item::before {
+            content: "";
+            position: absolute;
+            width: 11px;
+            height: 11px;
+            background: var(--accent);
+            border: 3px solid var(--surface);
+            border-radius: 50%;
+            left: -7px;
+            top: 7px;
+            box-shadow: 0 0 12px var(--glow);
+        }
+
+        .history-item:last-child {
+            padding-bottom: 0;
+            border-left-color: transparent;
+        }
+
+        .history-date {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 10px;
+        }
+
+        .history-empty {
+            color: var(--muted);
+            padding: 20px 0;
+            font-size: 13px;
+        }
+
+        /* THEME SWITCHER */
+
+        .theme-switcher {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            flex-wrap: wrap;
+            padding: 13px 16px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            margin-bottom: 25px;
+        }
+
+        .theme-switcher span {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+            margin-right: 5px;
+        }
+
+        .theme-dot {
+            width: 23px;
+            height: 23px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,.35);
+            cursor: pointer;
+            transition: transform .2s ease, outline .2s ease;
+        }
+
+        .theme-dot:hover {
+            transform: scale(1.18);
+        }
+
+        .theme-dot.active {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+        }
+
+        .theme-green { background: #35D39A; }
+        .theme-gold { background: #F0B45A; }
+        .theme-darkblue { background: #62B6E8; }
+        .theme-purple { background: #C084FC; }
+        .theme-black { background: #E5E7EB; }
+        .theme-pink { background: #F28AB8; }
+
+        /* ANIMATION */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* RESPONSIVE */
+
         @media(max-width: 768px) {
+
             .sidebar {
                 min-height: auto;
+                padding: 22px 18px;
+            }
+
+            .brand {
+                margin-bottom: 20px;
+            }
+
+            .sidebar-bottom {
+                margin-top: 15px;
             }
 
             .main-content {
-                padding: 20px 15px;
+                padding: 22px 15px;
+            }
+
+            .page-title {
+                font-size: 23px;
+            }
+
+            .details-card {
+                padding: 20px;
+            }
+
+            .top-header {
+                align-items: flex-start;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
             }
         }
     </style>
 </head>
 
-<body>
+<body data-theme="green">
 
-<div class="container-fluid">
-    <div class="row">
+<div class="page-wrapper">
 
-        <!-- Sidebar -->
-        <aside class="col-md-3 col-lg-2 sidebar">
+    <div class="container-fluid">
+        <div class="row">
 
-            <div class="brand">
-                ADMIT<span>PRO</span>
-            </div>
+            <!-- SIDEBAR -->
+            <aside class="col-md-3 col-lg-2 sidebar">
 
-            <a href="{{ url_for('admin_dashboard') }}">
-                Dashboard
-            </a>
+                <div class="brand">
+                    ADMIT<span>PRO</span>
+                </div>
 
-            <a href="{{ url_for('admin_applications') }}" class="active">
-                Applications
-            </a>
+                <div class="sidebar-label">MAIN MENU</div>
 
-            <a href="{{ url_for('admin_logout') }}">
-                Logout
-            </a>
+                <a href="{{ url_for('admin_dashboard') }}">
+                    <span class="sidebar-icon">⌂</span>
+                    Dashboard
+                </a>
 
-        </aside>
+                <a href="{{ url_for('admin_applications') }}" class="active">
+                    <span class="sidebar-icon">▣</span>
+                    Applications
+                </a>
 
-        <!-- Main Content -->
-        <main class="col-md-9 col-lg-10 main-content">
+                <div class="sidebar-label">ACCOUNT</div>
 
-            <a href="{{ url_for('admin_applications') }}" class="back-btn">
-                ← Back to Applications
-            </a>
+                <a href="{{ url_for('admin_logout') }}">
+                    <span class="sidebar-icon">↪</span>
+                    Logout
+                </a>
 
-            <h2 class="page-title">Application Details</h2>
+                <div class="sidebar-bottom">
+                    <small>COLLEGE ADMISSION SYSTEM</small>
+                    <strong>ADMITPRO Admin Panel</strong>
+                </div>
 
-            <p class="subtitle">
-                Complete student admission application information.
-            </p>
+            </aside>
 
-            <!-- Application Information -->
-            <div class="details-card">
+            <!-- MAIN CONTENT -->
+            <main class="col-md-9 col-lg-10 main-content">
 
-                <h5>Application Information</h5>
+                <div class="top-header">
 
-                <div class="row">
-
-                    <div class="col-md-4 detail-item">
-                        <div class="detail-label">Application Number</div>
-                        <div class="detail-value">
-                            {{ application.application_no }}
-                        </div>
+                    <div>
+                        <h2 class="page-title">Application Details</h2>
+                        <p class="subtitle mb-0">
+                            Complete student admission application information.
+                        </p>
                     </div>
 
-                    <div class="col-md-4 detail-item">
-                        <div class="detail-label">Application ID</div>
-                        <div class="detail-value">
-                            {{ application.application_id }}
-                        </div>
-                    </div>
-
-                    <div class="col-md-4 detail-item">
-                        <div class="detail-label">Submitted Date</div>
-                        <div class="detail-value">
-                            {{ application.submitted_at.strftime('%d %B %Y') if application.submitted_at else 'N/A' }}
-                        </div>
-                    </div>
-
-                    <div class="col-md-4 detail-item">
-                        <div class="detail-label">Course Name</div>
-                        <div class="detail-value">
-                            {{ application.course_name }}
-                        </div>
-                    </div>
-
-                    <div class="col-md-4 detail-item">
-                        <div class="detail-label">Course Code</div>
-                        <div class="detail-value">
-                            {{ application.course_code }}
-                        </div>
-                    </div>
-
-                    <div class="col-md-4 detail-item">
-                        <div class="detail-label">Application Status</div>
-                        <div>
-                            <span class="status">
-                                {{ application.status }}
-                            </span>
-                        </div>
+                    <div class="header-tag">
+                        <span>🛡️</span>
+                        Admin View
                     </div>
 
                 </div>
-            </div>
 
-            <!-- Student Information -->
-            <div class="details-card">
+                <!-- THEME SWITCHER -->
+                <div class="theme-switcher">
+                    <span>CHOOSE THEME</span>
 
-                <h5>Student Information</h5>
+                    <button type="button" class="theme-dot theme-green"
+                            data-theme-choice="green" aria-label="Green theme"
+                            title="Green"></button>
 
-                <div class="row">
+                    <button type="button" class="theme-dot theme-gold"
+                            data-theme-choice="gold" aria-label="Gold theme"
+                            title="Gold"></button>
 
-                    <div class="col-md-4 detail-item">
-                        <div class="detail-label">Full Name</div>
-                        <div class="detail-value">
-                            {{ application.full_name }}
-                        </div>
-                    </div>
+                    <button type="button" class="theme-dot theme-darkblue"
+                            data-theme-choice="darkblue" aria-label="Dark blue theme"
+                            title="Dark Blue"></button>
 
-                    <div class="col-md-4 detail-item">
-                        <div class="detail-label">Date of Birth</div>
-                        <div class="detail-value">
-                            {{ application.dob.strftime('%d %B %Y') if application.dob else 'N/A' }}
-                        </div>
-                    </div>
+                    <button type="button" class="theme-dot theme-purple"
+                            data-theme-choice="purple" aria-label="Purple theme"
+                            title="Purple"></button>
 
-                    <div class="col-md-4 detail-item">
-                        <div class="detail-label">Email Address</div>
-                        <div class="detail-value">
-                            {{ application.email }}
-                        </div>
-                    </div>
+                    <button type="button" class="theme-dot theme-black"
+                            data-theme-choice="black" aria-label="Black theme"
+                            title="Black"></button>
 
-                    <div class="col-md-4 detail-item">
-                        <div class="detail-label">Phone Number</div>
-                        <div class="detail-value">
-                            {{ application.phone }}
-                        </div>
-                    </div>
-
-                    <div class="col-md-4 detail-item">
-                        <div class="detail-label">Qualification</div>
-                        <div class="detail-value">
-                            {{ application.qualification }}
-                        </div>
-                    </div>
-
-                    <div class="col-md-4 detail-item">
-                        <div class="detail-label">Percentage</div>
-                        <div class="detail-value">
-                            {{ application.percentage }}%
-                        </div>
-                    </div>
-
-                    <div class="col-12 detail-item">
-                        <div class="detail-label">Address</div>
-                        <div class="detail-value">
-                            {{ application.address }}
-                        </div>
-                    </div>
-
+                    <button type="button" class="theme-dot theme-pink"
+                            data-theme-choice="pink" aria-label="Pink theme"
+                            title="Pink"></button>
                 </div>
-            </div>
 
-            <!-- Remarks -->
-            <div class="details-card">
+                <a href="{{ url_for('admin_applications') }}" class="back-btn">
+                    ← Back to Applications
+                </a>
 
-                <h5>Admin Remarks</h5>
+                <!-- APPLICATION INFORMATION -->
+                <div class="details-card">
 
-                <p class="detail-value">
-                    {{ application.remarks or 'No remarks available.' }}
-                </p>
+                    <h5>📋 Application Information</h5>
 
-            </div>
+                    <div class="row">
 
-            <!-- Status History -->
-            <div class="details-card">
-
-                <h5>Application Status History</h5>
-
-                {% if status_history %}
-
-                    {% for item in status_history %}
-
-                        <div class="history-item">
-
-                            <div class="status">
-                                {{ item.status }}
+                        <div class="col-md-4 detail-item">
+                            <div class="detail-label">Application Number</div>
+                            <div class="detail-value">
+                                {{ application.application_no }}
                             </div>
-
-                            <p class="detail-value mt-2 mb-1">
-                                {{ item.remarks or 'No remarks' }}
-                            </p>
-
-                            <div class="history-date">
-                                {{ item.updated_at.strftime('%d %B %Y - %I:%M %p') if item.updated_at else '' }}
-                            </div>
-
                         </div>
 
-                    {% endfor %}
+                        <div class="col-md-4 detail-item">
+                            <div class="detail-label">Application ID</div>
+                            <div class="detail-value">
+                                {{ application.application_id }}
+                            </div>
+                        </div>
 
-                {% else %}
+                        <div class="col-md-4 detail-item">
+                            <div class="detail-label">Submitted Date</div>
+                            <div class="detail-value">
+                                {{ application.submitted_at.strftime('%d %B %Y') if application.submitted_at else 'N/A' }}
+                            </div>
+                        </div>
 
-                    <p class="subtitle mb-0">
-                        No status history available.
+                        <div class="col-md-4 detail-item">
+                            <div class="detail-label">Course Name</div>
+                            <div class="detail-value">
+                                {{ application.course_name }}
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 detail-item">
+                            <div class="detail-label">Course Code</div>
+                            <div class="detail-value">
+                                {{ application.course_code }}
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 detail-item">
+                            <div class="detail-label">Application Status</div>
+                            <div>
+                                <span class="status">
+                                    {{ application.status }}
+                                </span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- STUDENT INFORMATION -->
+                <div class="details-card">
+
+                    <h5>🎓 Student Information</h5>
+
+                    <div class="row">
+
+                        <div class="col-md-4 detail-item">
+                            <div class="detail-label">Full Name</div>
+                            <div class="detail-value">
+                                {{ application.full_name }}
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 detail-item">
+                            <div class="detail-label">Date of Birth</div>
+                            <div class="detail-value">
+                                {{ application.dob.strftime('%d %B %Y') if application.dob else 'N/A' }}
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 detail-item">
+                            <div class="detail-label">Email Address</div>
+                            <div class="detail-value">
+                                {{ application.email }}
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 detail-item">
+                            <div class="detail-label">Phone Number</div>
+                            <div class="detail-value">
+                                {{ application.phone }}
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 detail-item">
+                            <div class="detail-label">Qualification</div>
+                            <div class="detail-value">
+                                {{ application.qualification }}
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 detail-item">
+                            <div class="detail-label">Percentage</div>
+                            <div class="detail-value">
+                                {{ application.percentage }}%
+                            </div>
+                        </div>
+
+                        <div class="col-12 detail-item">
+                            <div class="detail-label">Address</div>
+                            <div class="detail-value">
+                                {{ application.address }}
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- ADMIN REMARKS -->
+                <div class="details-card">
+
+                    <h5>📝 Admin Remarks</h5>
+
+                    <p class="detail-value mb-0">
+                        {{ application.remarks or 'No remarks available.' }}
                     </p>
 
-                {% endif %}
+                </div>
 
-            </div>
+                <!-- STATUS HISTORY -->
+                <div class="details-card">
 
-        </main>
+                    <h5>🕒 Application Status History</h5>
 
+                    {% if status_history %}
+
+                        <div class="history-list">
+
+                            {% for item in status_history %}
+
+                                <div class="history-item">
+
+                                    <div class="status">
+                                        {{ item.status }}
+                                    </div>
+
+                                    <p class="detail-value mt-2 mb-1">
+                                        {{ item.remarks or 'No remarks' }}
+                                    </p>
+
+                                    <div class="history-date">
+                                        {{ item.updated_at.strftime('%d %B %Y - %I:%M %p') if item.updated_at else '' }}
+                                    </div>
+
+                                </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% else %}
+
+                        <p class="history-empty mb-0">
+                            No status history available.
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+                <footer class="text-center py-4">
+                    <small style="color:var(--muted);">
+                        © 2026 ADMITPRO | College Admission Management System
+                    </small>
+                </footer>
+
+            </main>
+
+        </div>
     </div>
+
 </div>
 
+<script>
+document.addEventListener("DOMContentLoaded", function () {
 
+    const allowedThemes = [
+        "green",
+        "gold",
+        "darkblue",
+        "purple",
+        "black",
+        "pink"
+    ];
+
+    const themeButtons = document.querySelectorAll("[data-theme-choice]");
+
+    function applyTheme(theme) {
+
+        if (!allowedThemes.includes(theme)) {
+            theme = "green";
+        }
+
+        document.body.setAttribute("data-theme", theme);
+        document.documentElement.setAttribute("data-theme", theme);
+
+        try {
+            localStorage.setItem("admitpro-theme", theme);
+        } catch (error) {
+            console.warn("Theme preference could not be saved.");
+        }
+
+        themeButtons.forEach(button => {
+            button.classList.toggle(
+                "active",
+                button.dataset.themeChoice === theme
+            );
+        });
+
+    }
+
+    let savedTheme = "green";
+
+    try {
+        savedTheme = localStorage.getItem("admitpro-theme") || "green";
+    } catch (error) {
+        savedTheme = "green";
+    }
+
+    applyTheme(savedTheme);
+
+    themeButtons.forEach(button => {
+
+        button.addEventListener("click", function () {
+            applyTheme(this.dataset.themeChoice);
+        });
+
+    });
+
+});
+</script>
 
 </body>
 </html>

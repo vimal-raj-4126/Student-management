@@ -36,6 +36,7 @@ from xml.sax.saxutils import escape
 import os
 import secrets
 from werkzeug.utils import secure_filename
+from decimal import Decimal, InvalidOperation
 
 
 app = Flask(__name__)
@@ -70,16 +71,17 @@ app.config.from_object(Config)
 # DATABASE CONNECTION
 # ==========================================
 
+
 def get_db_connection():
+
     return mysql.connector.connect(
         host=Config.MYSQL_HOST,
         user=Config.MYSQL_USER,
         password=Config.MYSQL_PASSWORD,
         database=Config.MYSQL_DATABASE,
-        port=Config.MYSQL_PORT,
-        ssl_ca=Config.MYSQL_SSL_CA,
-        ssl_verify_cert=True
+        port=Config.MYSQL_PORT
     )
+
 
 # ==========================================
 # HOME
@@ -295,8 +297,15 @@ def register():
 # STUDENT LOGIN
 # ==========================================
 
-@app.route("/login", methods=["GET", "POST"])
-def login():
+# ==========================================
+# STUDENT LOGIN
+# ==========================================
+
+@app.route("/student-login", methods=["GET", "POST"])
+def student_login():
+
+    if "student_id" in session:
+        return redirect(url_for("student_dashboard"))
 
     if request.method == "POST":
 
@@ -305,6 +314,12 @@ def login():
         ).strip()
 
         password = request.form.get("password", "")
+
+        if not application_no or not password:
+            return render_template(
+                "student_login.html",
+                error="Please enter Application Number and Password."
+            )
 
         connection = None
         cursor = None
@@ -326,62 +341,57 @@ def login():
 
             student = cursor.fetchone()
 
-            if student and check_password_hash(
+            if not student or not check_password_hash(
                 student["password_hash"], password
             ):
-
-                session.clear()
-
-                session["student_id"] = student["student_id"]
-                session["application_no"] = student["application_no"]
-                session["student_name"] = student["full_name"]
-
-                session["must_change_password"] = bool(
-                    student["must_change_password"]
+                return render_template(
+                    "student_login.html",
+                    error="Invalid Application Number or Password."
                 )
 
-                # Student Login Tracking
-                cursor.execute("""
-                    INSERT INTO student_login_activity
-                    (student_id, is_active)
-                    VALUES (%s, TRUE)
-                """, (student["student_id"],))
+            session.clear()
 
-                login_id = cursor.lastrowid
-
-                connection.commit()
-
-                # Store login activity ID in session
-                session["student_login_id"] = login_id
-
-                return redirect(url_for("student_dashboard"))
-
-            return render_template(
-                "login.html",
-                error="Invalid Application Number or Password!"
+            session["student_id"] = student["student_id"]
+            session["student_name"] = student["full_name"]
+            session["must_change_password"] = bool(
+                student["must_change_password"]
             )
 
-        except Error:
+            cursor.execute("""
+                INSERT INTO student_login_activity
+                    (student_id, login_time, is_active)
+                VALUES (%s, CURRENT_TIMESTAMP, TRUE)
+            """, (student["student_id"],))
 
+            connection.commit()
+
+            session["student_login_id"] = cursor.lastrowid
+
+            if session["must_change_password"]:
+                return redirect(url_for("change_password"))
+
+            return redirect(url_for("student_dashboard"))
+
+        except Error:
             if connection:
                 connection.rollback()
 
             app.logger.exception("Student login error")
 
             return render_template(
-                "login.html",
-                error="Something went wrong. Please try again."
+                "student_login.html",
+                error="Login failed. Please try again."
             )
 
         finally:
-
             if cursor:
                 cursor.close()
 
             if connection and connection.is_connected():
                 connection.close()
 
-    return render_template("login.html")
+    return render_template("student_login.html")
+
 # ==========================================
 # FIRST LOGIN PASSWORD CHANGE
 # ==========================================
@@ -390,7 +400,7 @@ def login():
 def change_password():
 
     if "student_id" not in session:
-        return redirect(url_for("login"))
+        return redirect(url_for("student_login"))
 
     if request.method == "POST":
 
@@ -572,7 +582,7 @@ def reset_password():
 
             session.pop("reset_student_id", None)
 
-            return redirect(url_for("login"))
+            return redirect(url_for("student_login"))
 
         except Error:
 
@@ -602,9 +612,6 @@ def reset_password():
 # ==========================================
 
 
-# ==========================================
-# STUDENT DASHBOARD
-# ==========================================
 
 
 @app.route("/student-dashboard")
@@ -1513,6 +1520,174 @@ def admin_applications():
             connection.close()
 
 
+
+
+# ==========================================
+# ADMIN DASHBOARD
+# ==========================================
+
+@app.route("/admin-dashboard")
+def admin_dashboard():
+
+    if "admin_id" not in session:
+        flash("Please login as admin!", "warning")
+        return redirect(url_for("admin_login"))
+
+    connection = None
+    cursor = None
+
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor(dictionary=True)
+
+        # =====================================
+        # TOTAL STUDENTS
+        # =====================================
+        cursor.execute("""
+            SELECT COUNT(*) AS total
+            FROM students
+        """)
+        total_students = cursor.fetchone()["total"]
+
+        # =====================================
+        # TOTAL APPLICATIONS
+        # =====================================
+        cursor.execute("""
+            SELECT COUNT(*) AS total
+            FROM applications
+        """)
+        total_applications = cursor.fetchone()["total"]
+
+        # =====================================
+        # PENDING APPLICATIONS
+        # =====================================
+        cursor.execute("""
+            SELECT COUNT(*) AS total
+            FROM applications
+            WHERE status = 'Pending'
+        """)
+        pending_applications = cursor.fetchone()["total"]
+
+        # =====================================
+        # APPROVED APPLICATIONS
+        # =====================================
+        cursor.execute("""
+            SELECT COUNT(*) AS total
+            FROM applications
+            WHERE status = 'Approved'
+        """)
+        approved_applications = cursor.fetchone()["total"]
+
+        # =====================================
+        # REJECTED APPLICATIONS
+        # =====================================
+        cursor.execute("""
+            SELECT COUNT(*) AS total
+            FROM applications
+            WHERE status = 'Rejected'
+        """)
+        rejected_applications = cursor.fetchone()["total"]
+
+        # =====================================
+        # MONTHLY APPLICATION STATISTICS
+        # =====================================
+        cursor.execute("""
+            SELECT
+                DATE_FORMAT(MIN(submitted_at), '%b %Y') AS month,
+                COUNT(*) AS total
+            FROM applications
+            WHERE submitted_at >= DATE_SUB(
+                CURDATE(), INTERVAL 11 MONTH
+            )
+            GROUP BY
+                YEAR(submitted_at),
+                MONTH(submitted_at)
+            ORDER BY
+                YEAR(submitted_at),
+                MONTH(submitted_at)
+        """)
+
+        monthly_applications = cursor.fetchall()
+
+        # =====================================
+        # COURSE-WISE APPLICATIONS
+        # =====================================
+        cursor.execute("""
+            SELECT
+                c.course_id,
+                c.course_name,
+                COUNT(a.application_id) AS total
+            FROM courses c
+            LEFT JOIN applications a
+                ON c.course_id = a.course_id
+            GROUP BY
+                c.course_id,
+                c.course_name
+            ORDER BY total DESC
+        """)
+
+        course_applications = cursor.fetchall()
+
+        # =====================================
+        # RECENT APPLICATION STATUS ACTIVITIES
+        # =====================================
+        cursor.execute("""
+            SELECT
+                ash.status,
+                s.full_name,
+                s.application_no,
+                ash.remarks,
+                ash.updated_at
+            FROM application_status_history ash
+            INNER JOIN students s
+                ON ash.student_id = s.student_id
+            ORDER BY ash.updated_at DESC
+            LIMIT 10
+        """)
+
+        recent_activities = cursor.fetchall()
+
+        # =====================================
+        # RENDER ADMIN DASHBOARD
+        # =====================================
+        return render_template(
+            "admin_dashboard.html",
+            pending_applications=pending_applications,
+            total_students=total_students,
+            total_applications=total_applications,
+            approved_applications=approved_applications,
+            rejected_applications=rejected_applications,
+            monthly_applications=monthly_applications,
+            course_applications=course_applications,
+            recent_activities=recent_activities
+        )
+
+    except Exception as e:
+
+        print("\n========== ADMIN DASHBOARD ERROR ==========")
+        print("ERROR:", repr(e))
+
+        import traceback
+        traceback.print_exc()
+
+        print("============================================\n")
+
+        session.pop("admin_id", None)
+
+        flash(f"Dashboard Error: {e}", "danger")
+
+        return redirect(url_for("admin_login"))
+
+    finally:
+
+        if cursor:
+            cursor.close()
+
+        if connection and connection.is_connected():
+            connection.close()
+
+
+
 # ==========================================
 # ADMIN STUDENT MANAGEMENT
 # ==========================================
@@ -1614,38 +1789,33 @@ def admin_courses():
         connection = get_db_connection()
         cursor = connection.cursor(dictionary=True)
 
-        # Get All Courses
         cursor.execute("""
             SELECT
                 course_id,
                 course_name,
                 course_code,
-                seats
+                seats,
+                tuition_fee,
+                admission_fee,
+                other_fee,
+                (
+                    COALESCE(tuition_fee, 0) +
+                    COALESCE(admission_fee, 0) +
+                    COALESCE(other_fee, 0)
+                ) AS total_fee
             FROM courses
             ORDER BY course_id DESC
         """)
 
         courses = cursor.fetchall()
 
-        # Get Course Statistics
-        cursor.execute("""
-            SELECT
-                COUNT(*) AS total_courses,
-                COALESCE(SUM(seats), 0) AS total_seats,
-                COALESCE(ROUND(AVG(seats), 0), 0) AS average_seats
-            FROM courses
-        """)
-
-        course_stats = cursor.fetchone()
-
         return render_template(
             "admin_courses.html",
-            courses=courses,
-            course_stats=course_stats
+            courses=courses
         )
 
     except Error:
-        app.logger.exception("Course management error")
+        app.logger.exception("Admin course loading error")
         flash("Unable to load courses!", "danger")
         return redirect(url_for("admin_dashboard"))
 
@@ -1680,8 +1850,7 @@ def admin_add_course():
         seats = int(seats)
 
         if seats <= 0:
-            flash("Seats must be greater than zero!", "danger")
-            return redirect(url_for("admin_courses"))
+            raise ValueError()
 
     except ValueError:
         flash("Enter a valid seat number!", "danger")
@@ -1695,7 +1864,8 @@ def admin_add_course():
         cursor = connection.cursor()
 
         cursor.execute("""
-            INSERT INTO courses (course_name, course_code, seats)
+            INSERT INTO courses
+                (course_name, course_code, seats)
             VALUES (%s, %s, %s)
         """, (course_name, course_code, seats))
 
@@ -1704,10 +1874,11 @@ def admin_add_course():
         flash("Course added successfully!", "success")
 
     except Error as e:
+
         if connection:
             connection.rollback()
 
-        if "1062" in str(e):
+        if e.errno == 1062:
             flash("Course code already exists!", "danger")
         else:
             app.logger.exception("Add course error")
@@ -1739,7 +1910,7 @@ def admin_edit_course():
     course_code = request.form.get("course_code", "").strip().upper()
     seats = request.form.get("seats", "").strip()
 
-    if not course_id or not course_name or not course_code or not seats:
+    if not all([course_id, course_name, course_code, seats]):
         flash("All fields are required!", "danger")
         return redirect(url_for("admin_courses"))
 
@@ -1748,8 +1919,7 @@ def admin_edit_course():
         seats = int(seats)
 
         if course_id <= 0 or seats <= 0:
-            flash("Invalid course ID or seat count!", "danger")
-            return redirect(url_for("admin_courses"))
+            raise ValueError()
 
     except ValueError:
         flash("Enter valid course details!", "danger")
@@ -1764,24 +1934,26 @@ def admin_edit_course():
 
         cursor.execute("""
             UPDATE courses
-            SET course_name = %s,
+            SET
+                course_name = %s,
                 course_code = %s,
                 seats = %s
             WHERE course_id = %s
         """, (course_name, course_code, seats, course_id))
 
+        connection.commit()
+
         if cursor.rowcount == 0:
-            connection.rollback()
             flash("Course not found or no changes made!", "warning")
         else:
-            connection.commit()
             flash("Course updated successfully!", "success")
 
     except Error as e:
+
         if connection:
             connection.rollback()
 
-        if "1062" in str(e):
+        if e.errno == 1062:
             flash("Course code already exists!", "danger")
         else:
             app.logger.exception("Edit course error")
@@ -1815,10 +1987,10 @@ def admin_delete_course(course_id):
         connection = get_db_connection()
         cursor = connection.cursor()
 
-        cursor.execute(
-            "DELETE FROM courses WHERE course_id = %s",
-            (course_id,)
-        )
+        cursor.execute("""
+            DELETE FROM courses
+            WHERE course_id = %s
+        """, (course_id,))
 
         if cursor.rowcount == 0:
             connection.rollback()
@@ -1832,9 +2004,8 @@ def admin_delete_course(course_id):
             connection.rollback()
 
         app.logger.exception("Delete course error")
-
         flash(
-            "Unable to delete course! It may be linked to applications.",
+            "Unable to delete course. It may be linked to applications.",
             "danger"
         )
 
@@ -1849,142 +2020,156 @@ def admin_delete_course(course_id):
 
 
 # ==========================================
-# ADMIN DASHBOARD
+# ADMIN - COURSE FEE MANAGEMENT
 # ==========================================
 
-@app.route("/admin-dashboard")
-def admin_dashboard():
+
+# ==========================================
+# ADMIN - UPDATE COURSE FEES
+# ==========================================
+
+@app.route("/admin-update-fees", methods=["POST"])
+def admin_update_fees():
 
     if "admin_id" not in session:
         flash("Please login as admin!", "warning")
         return redirect(url_for("admin_login"))
+
+    try:
+        course_id = int(
+            request.form.get("course_id", "").strip()
+        )
+
+        tuition_fee = Decimal(
+            request.form.get("tuition_fee", "").strip()
+        )
+
+        admission_fee = Decimal(
+            request.form.get("admission_fee", "").strip()
+        )
+
+        other_fee = Decimal(
+            request.form.get("other_fee", "").strip()
+        )
+
+        fees = [tuition_fee, admission_fee, other_fee]
+
+        if course_id <= 0:
+            raise ValueError()
+
+        if any(
+            not fee.is_finite() or fee < 0
+            for fee in fees
+        ):
+            raise ValueError()
+
+    except (ValueError, InvalidOperation):
+        flash(
+            "Enter a valid course and non-negative fee amounts!",
+            "danger"
+        )
+        return redirect(url_for("admin_fees"))
 
     connection = None
     cursor = None
 
     try:
         connection = get_db_connection()
-        cursor = connection.cursor(dictionary=True)
+        cursor = connection.cursor()
 
-        # Total Students
+        # First verify that the course exists
         cursor.execute("""
-            SELECT COUNT(*) AS total_students
-            FROM students
-        """)
-        total_students = cursor.fetchone()["total_students"]
+            SELECT course_id
+            FROM courses
+            WHERE course_id = %s
+        """, (course_id,))
 
-        # Total Applications
+        if cursor.fetchone() is None:
+            flash("Course not found!", "warning")
+            return redirect(url_for("admin_fees"))
+
         cursor.execute("""
-            SELECT COUNT(*) AS total_applications
-            FROM applications
-        """)
-        total_applications = cursor.fetchone()["total_applications"]
+            UPDATE courses
+            SET
+                tuition_fee = %s,
+                admission_fee = %s,
+                other_fee = %s
+            WHERE course_id = %s
+        """, (
+            tuition_fee,
+            admission_fee,
+            other_fee,
+            course_id
+        ))
 
-        # Pending Applications
-        cursor.execute("""
-            SELECT COUNT(*) AS pending_applications
-            FROM applications
-            WHERE status = 'Pending'
-        """)
-        pending_applications = cursor.fetchone()["pending_applications"]
+        connection.commit()
 
-        # Approved Applications
-        cursor.execute("""
-            SELECT COUNT(*) AS approved_applications
-            FROM applications
-            WHERE status = 'Approved'
-        """)
-        approved_applications = cursor.fetchone()["approved_applications"]
-
-        # Rejected Applications
-        cursor.execute("""
-            SELECT COUNT(*) AS rejected_applications
-            FROM applications
-            WHERE status = 'Rejected'
-        """)
-        rejected_applications = cursor.fetchone()["rejected_applications"]
-
-        # Monthly Application Analytics
-        cursor.execute("""
-            SELECT
-                DATE_FORMAT(submitted_at, '%Y-%m') AS month,
-                COUNT(*) AS total
-            FROM applications
-            WHERE submitted_at >= DATE_FORMAT(
-                DATE_SUB(CURDATE(), INTERVAL 5 MONTH),
-                '%Y-%m-01'
-            )
-            GROUP BY DATE_FORMAT(submitted_at, '%Y-%m')
-            ORDER BY month ASC
-        """)
-
-        monthly_applications = cursor.fetchall()
-
-        # Course-wise Application Analytics
-        cursor.execute("""
-            SELECT
-                c.course_id,
-                c.course_name,
-                c.course_code,
-                COUNT(a.application_id) AS total
-            FROM courses AS c
-            LEFT JOIN applications AS a
-                ON c.course_id = a.course_id
-            GROUP BY
-                c.course_id,
-                c.course_name,
-                c.course_code
-            ORDER BY total DESC
-        """)
-
-        course_applications = cursor.fetchall()
-
-        # Recent Activities
-        cursor.execute("""
-            SELECT
-                h.history_id,
-                h.status,
-                h.remarks,
-                h.updated_at,
-                s.full_name,
-                s.application_no
-            FROM application_status_history AS h
-            JOIN students AS s
-                ON h.student_id = s.student_id
-            ORDER BY h.updated_at DESC
-            LIMIT 10
-        """)
-
-        recent_activities = cursor.fetchall()
-
-        return render_template(
-            "admin_dashboard.html",
-            total_students=total_students,
-            total_applications=total_applications,
-            pending_applications=pending_applications,
-            approved_applications=approved_applications,
-            rejected_applications=rejected_applications,
-            monthly_applications=monthly_applications,
-            course_applications=course_applications,
-            recent_activities=recent_activities
-        )
+        flash("Course fees updated successfully!", "success")
 
     except Error:
+        if connection:
+            connection.rollback()
 
-        app.logger.exception("Admin dashboard error")
-
-        flash("Unable to load dashboard!", "danger")
-
-        return redirect(url_for("admin_login"))
+        app.logger.exception("Course fee update error")
+        flash("Unable to update course fees!", "danger")
 
     finally:
-
         if cursor:
             cursor.close()
 
         if connection and connection.is_connected():
             connection.close()
 
+    return redirect(url_for("admin_fees"))
+
+
+# ==========================================
+# PUBLIC - ADMISSION FEE CALCULATOR
+# =========================================
+# ==========================================
+# PUBLIC - CAMPUS GALLERY
+# ==========================================
+
+@app.route("/campus-gallery")
+def campus_gallery():
+
+    gallery_images = [
+        {
+            "title": "Campus Building",
+            "image": "images/campus/campus-building.jpg",
+            "description": "Explore our college campus."
+        },
+        {
+            "title": "Computer Laboratory",
+            "image": "images/campus/computer-lab.jpg",
+            "description": "Modern computer learning facilities."
+        },
+        {
+            "title": "Library",
+            "image": "images/campus/library.jpg",
+            "description": "A peaceful place for learning."
+        },
+        {
+            "title": "Classroom",
+            "image": "images/campus/classroom.jpg",
+            "description": "Comfortable learning environment."
+        },
+        {
+            "title": "Auditorium",
+            "image": "images/campus/auditorium.jpg",
+            "description": "Events and student activities."
+        },
+        {
+            "title": "Campus Grounds",
+            "image": "images/campus/grounds.jpg",
+            "description": "Enjoy our campus surroundings."
+        }
+    ]
+
+    return render_template(
+        "campus_gallery.html",
+        gallery_images=gallery_images
+    )
 
 
 # ==========================================
@@ -2949,6 +3134,7 @@ def admin_logout():
 # ==========================================
 # STUDENT LOGOUT
 # ==========================================
+
 @app.route("/logout")
 def logout():
 
@@ -2988,9 +3174,210 @@ def logout():
         if connection and connection.is_connected():
             connection.close()
 
+    # Clear session
     session.clear()
 
-    return redirect(url_for("login"))
+    # Redirect to student login
+    return redirect(url_for("student_login"))
+
+
+
+# ==========================================
+# PUBLIC - EXPLORE COURSES
+# ==========================================
+
+@app.route("/explore-courses")
+def explore_courses():
+
+    connection = None
+    cursor = None
+
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor(dictionary=True)
+
+        cursor.execute("""
+            SELECT
+                course_id,
+                course_name,
+                course_code,
+                seats,
+                tuition_fee,
+                admission_fee,
+                other_fee
+            FROM courses
+            ORDER BY course_name
+        """)
+
+        courses = cursor.fetchall()
+
+        return render_template(
+            "explore_courses.html",
+            courses=courses
+        )
+
+    except Error:
+        app.logger.exception("Explore courses error")
+        flash("Unable to load courses.", "danger")
+        return redirect(url_for("home"))
+
+    finally:
+        if cursor:
+            cursor.close()
+
+        if connection and connection.is_connected():
+            connection.close()
+
+
+# ==========================================
+# PUBLIC - ADMISSION FEE CALCULATOR
+# ==========================================
+
+@app.route("/fee-calculator", methods=["GET", "POST"])
+def fee_calculator():
+
+    connection = None
+    cursor = None
+
+    courses = []
+    selected_course = None
+    total_fee = None
+
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor(dictionary=True)
+
+        cursor.execute("""
+            SELECT
+                course_id,
+                course_name,
+                course_code,
+                tuition_fee,
+                admission_fee,
+                other_fee
+            FROM courses
+            ORDER BY course_name
+        """)
+
+        courses = cursor.fetchall()
+
+        if request.method == "POST":
+
+            course_id = request.form.get("course_id", "").strip()
+
+            try:
+                course_id = int(course_id)
+            except (ValueError, TypeError):
+                flash("Please select a valid course.", "danger")
+                return render_template(
+                    "fee_calculator.html",
+                    courses=courses
+                )
+
+            cursor.execute("""
+                SELECT
+                    course_id,
+                    course_name,
+                    course_code,
+                    tuition_fee,
+                    admission_fee,
+                    other_fee
+                FROM courses
+                WHERE course_id = %s
+            """, (course_id,))
+
+            selected_course = cursor.fetchone()
+
+            if not selected_course:
+                flash("Selected course was not found.", "danger")
+
+            else:
+                tuition = Decimal(str(selected_course["tuition_fee"]))
+                admission = Decimal(str(selected_course["admission_fee"]))
+                other = Decimal(str(selected_course["other_fee"]))
+
+                total_fee = tuition + admission + other
+
+        return render_template(
+            "fee_calculator.html",
+            courses=courses,
+            selected_course=selected_course,
+            total_fee=total_fee
+        )
+
+    except Error:
+        app.logger.exception("Fee calculator error")
+        flash("Unable to calculate fees. Please try again.", "danger")
+        return redirect(url_for("home"))
+
+    finally:
+        if cursor:
+            cursor.close()
+
+        if connection and connection.is_connected():
+            connection.close()
+
+
+# ==========================================
+# ADMIN - FEE MANAGEMENT
+# ==========================================
+
+@app.route("/admin-fees", methods=["GET"])
+def admin_fees():
+
+    if "admin_id" not in session:
+        flash("Please login as admin!", "warning")
+        return redirect(url_for("admin_login"))
+
+    connection = None
+    cursor = None
+
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor(dictionary=True)
+
+        cursor.execute("""
+            SELECT
+                course_id,
+                course_name,
+                course_code,
+                tuition_fee,
+                admission_fee,
+                other_fee,
+                (
+                    COALESCE(tuition_fee, 0) +
+                    COALESCE(admission_fee, 0) +
+                    COALESCE(other_fee, 0)
+                ) AS total_fee
+            FROM courses
+            ORDER BY course_name
+        """)
+        courses = cursor.fetchall()
+
+        return render_template(
+            "admin_fees.html",
+            courses=courses
+        )
+
+    except Error:
+        app.logger.exception("Admin fee management error")
+        flash("Unable to load course fees.", "danger")
+        return redirect(url_for("admin_dashboard"))
+
+    finally:
+        if cursor:
+            cursor.close()
+
+        if connection and connection.is_connected():
+            connection.close()
+
+
+# ==========================================
+# ADMIN - UPDATE COURSE FEES
+# ==========================================
+# ==========================================
+# PUBLIC - CAMPUS GALLERY
+# ==========================================
 
 
 # ==========================================

@@ -1,500 +1,624 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% extends 'base.html' %}
 
-    <title>Application Management | ADMITPRO</title>
+{% block title %}Application Management | ADMITPRO{% endblock %}
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+{% block extra_css %}
+<style>
+    .applications-page {
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--text);
+        display: flex;
+    }
 
-    <style>
-        :root {
-            --bg: #081713;
-            --surface: #10251E;
-            --surface-light: #17352A;
-            --green: #16A875;
-            --mint: #35D39A;
-            --text: #F2FFF8;
-            --muted: #A5BDB1;
-        }
+    .app-sidebar {
+        width: 230px;
+        min-width: 230px;
+        min-height: 100vh;
+        padding: 25px 18px;
+        background: var(--surface);
+        border-right: 1px solid var(--surface-light);
+    }
 
-        * {
-            box-sizing: border-box;
-        }
+    .app-brand {
+        color: var(--mint);
+        font-size: 25px;
+        font-weight: 800;
+        margin-bottom: 40px;
+    }
 
-        body {
-            margin: 0;
-            background: var(--bg);
-            color: var(--text);
-            font-family: Arial, sans-serif;
-        }
+    .app-sidebar a {
+        display: block;
+        padding: 13px;
+        margin-bottom: 8px;
+        border-radius: 9px;
+        text-decoration: none;
+        color: var(--muted);
+        transition: .25s ease;
+    }
 
-        .sidebar {
-            background: var(--surface);
-            min-height: 100vh;
-            padding: 25px 18px;
-        }
+    .app-sidebar a:hover,
+    .app-sidebar a.active {
+        background: var(--surface-light);
+        color: var(--mint);
+        transform: translateX(3px);
+    }
 
-        .brand {
-            color: var(--mint);
-            font-size: 25px;
-            font-weight: bold;
-            margin-bottom: 35px;
-        }
+    .app-main {
+        flex: 1;
+        min-width: 0;
+        padding: 35px;
+        background: var(--bg);
+    }
 
-        .sidebar a {
+    .page-title {
+        font-size: 30px;
+        font-weight: 800;
+        color: var(--text);
+    }
+
+    .muted {
+        color: var(--muted) !important;
+    }
+
+    .app-panel {
+        background: var(--surface);
+        border: 1px solid var(--surface-light);
+        border-radius: 15px;
+        padding: 23px;
+        margin-bottom: 25px;
+    }
+
+    .app-panel h5 {
+        color: var(--text);
+        font-weight: 700;
+    }
+
+    .applications-page .form-label {
+        color: var(--text);
+        font-weight: 600;
+    }
+
+    .applications-page .form-control,
+    .applications-page .form-select {
+        background: var(--input-bg, var(--surface-light)) !important;
+        color: var(--text) !important;
+        border: 1px solid var(--surface-light) !important;
+        min-height: 42px;
+    }
+
+    .applications-page textarea.form-control {
+        min-height: auto;
+    }
+
+    .applications-page .form-control::placeholder {
+        color: var(--muted) !important;
+    }
+
+    .applications-page .form-control:focus,
+    .applications-page .form-select:focus {
+        border-color: var(--mint) !important;
+        box-shadow: 0 0 0 .2rem color-mix(in srgb, var(--mint) 15%, transparent) !important;
+    }
+
+    .applications-page .form-select option {
+        background: var(--surface);
+        color: var(--text);
+    }
+
+    .btn-theme {
+        background: var(--green);
+        color: var(--button-text, white);
+        border: none;
+        font-weight: 700;
+        transition: .25s ease;
+    }
+
+    .btn-theme:hover {
+        background: var(--mint);
+        color: var(--bg);
+        transform: translateY(-2px);
+    }
+
+    .applications-table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        border-radius: 9px;
+    }
+
+    .applications-table {
+        width: 100%;
+        min-width: 1400px;
+        margin: 0;
+        vertical-align: middle;
+        border-color: var(--surface-light);
+    }
+
+    .applications-table thead th {
+        background: var(--surface-light) !important;
+        color: var(--mint) !important;
+        border-color: var(--surface-light) !important;
+        padding: 16px 13px;
+        white-space: nowrap;
+        font-size: 13px;
+    }
+
+    .applications-table tbody td {
+        background: var(--surface) !important;
+        color: var(--text) !important;
+        border-color: var(--surface-light) !important;
+        padding: 15px 13px;
+    }
+
+    .applications-table tbody tr:hover td {
+        background: var(--surface-light) !important;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 7px 11px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .badge-pending {
+        background: #80621b;
+        color: #fff4c5;
+    }
+
+    .badge-review {
+        background: #245c88;
+        color: #d9efff;
+    }
+
+    .badge-approved {
+        background: #147a50;
+        color: #d6ffeb;
+    }
+
+    .badge-rejected {
+        background: #873b43;
+        color: #ffe0e3;
+    }
+
+    .btn-details {
+        display: inline-block;
+        background: var(--surface-light);
+        color: var(--mint);
+        border: 1px solid var(--mint);
+        padding: 9px 13px;
+        border-radius: 7px;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+        transition: .25s ease;
+    }
+
+    .btn-details:hover {
+        background: var(--green);
+        color: white;
+    }
+
+    .applications-page .alert {
+        border-radius: 10px;
+    }
+
+    .total-count {
+        color: var(--mint);
+        font-weight: 700;
+    }
+
+    @media(max-width: 900px) {
+        .applications-page {
             display: block;
-            color: var(--muted);
-            text-decoration: none;
-            padding: 13px;
-            border-radius: 8px;
-            margin-bottom: 8px;
         }
 
-        .sidebar a:hover,
-        .sidebar a.active {
-            background: var(--surface-light);
-            color: var(--mint);
-        }
-
-        .main {
-            padding: 35px;
-            min-width: 0;
-        }
-
-        .panel {
-            background: var(--surface);
-            border: 1px solid #254638;
-            border-radius: 14px;
-            padding: 22px;
-        }
-
-        .form-control,
-        .form-select {
-            background: var(--surface-light);
-            color: var(--text);
-            border: 1px solid #315847;
-        }
-
-        .form-control:focus,
-        .form-select:focus {
-            background: var(--surface-light);
-            color: var(--text);
-            border-color: var(--mint);
-            box-shadow: 0 0 0 0.15rem rgba(53, 211, 154, 0.15);
-        }
-
-        .form-control::placeholder {
-            color: var(--muted);
-        }
-
-        .form-select option {
-            background: var(--surface);
-            color: var(--text);
-        }
-
-        .table {
-            color: var(--text);
-            vertical-align: middle;
-            min-width: 1400px;
-            margin-bottom: 0;
-        }
-
-        .table thead th {
-            background: var(--surface-light);
-            color: var(--mint);
-            border-color: #315847;
+        .app-sidebar {
+            width: 100%;
+            min-width: 100%;
+            min-height: auto;
             padding: 15px;
-            white-space: nowrap;
         }
 
-        .table td {
-            background: var(--surface);
-            color: var(--text);
-            border-color: #254638;
-            padding: 14px;
+        .app-brand {
+            margin-bottom: 15px;
         }
 
-        .table tbody tr:hover td {
-            background: #17352A;
-            color: var(--text);
-        }
-
-        .badge-pending {
-            background: #80621B;
-        }
-
-        .badge-review {
-            background: #245C88;
-        }
-
-        .badge-approved {
-            background: #147A50;
-        }
-
-        .badge-rejected {
-            background: #873B43;
-        }
-
-        .btn-green {
-            background: var(--green);
-            color: white;
-            border: none;
-        }
-
-        .btn-green:hover {
-            background: var(--mint);
-            color: #081713;
-        }
-
-        .btn-details {
-            background: #245C88;
-            color: white;
-            border: none;
-            padding: 8px 13px;
-            border-radius: 7px;
-            text-decoration: none;
+        .app-sidebar a {
             display: inline-block;
-            white-space: nowrap;
+            margin-right: 5px;
         }
 
-        .btn-details:hover {
-            background: #347CAF;
-            color: white;
+        .app-main {
+            padding: 22px 16px;
         }
+    }
 
-        .muted {
-            color: var(--muted);
-        }
-
+    @media(max-width: 576px) {
         .page-title {
-            font-size: 30px;
-            font-weight: 600;
+            font-size: 24px;
         }
 
-        @media(max-width: 768px) {
-            .main {
-                padding: 18px;
-            }
-
-            .sidebar {
-                min-height: auto;
-            }
+        .app-panel {
+            padding: 16px;
         }
-    </style>
-</head>
+    }
+</style>
+{% endblock %}
 
-<body>
 
-<div class="container-fluid">
-    <div class="row">
+{% block content %}
 
-        <!-- SIDEBAR -->
-        <aside class="col-lg-2 sidebar">
+<div class="applications-page">
 
-            <div class="brand">ADMITPRO</div>
+    <!-- SIDEBAR -->
+    <aside class="app-sidebar">
 
-            <a href="{{ url_for('admin_dashboard') }}">
-                🏠 Dashboard
-            </a>
+        <div class="app-brand">
+            ADMITPRO
+        </div>
 
-            <a href="{{ url_for('admin_applications') }}" class="active">
-                📋 Applications
-            </a>
+        <a href="{{ url_for('admin_dashboard') }}">
+            🏠 Dashboard
+        </a>
 
-            <a href="{{ url_for('admin_logout') }}">
-                Logout
-            </a>
+        <a href="{{ url_for('admin_applications') }}" class="active">
+            📋 Applications
+        </a>
 
-        </aside>
+        <a href="{{ url_for('admin_logout') }}">
+            🚪 Logout
+        </a>
 
-        <!-- MAIN CONTENT -->
-        <main class="col-lg-10 main">
+    </aside>
 
-            <div class="mb-4">
-                <h2 class="page-title">Application Management</h2>
 
-                <p class="muted">
-                    View, search and manage all student admission applications.
-                </p>
-            </div>
+    <!-- MAIN CONTENT -->
+    <div class="app-main">
 
-            <!-- FLASH MESSAGES -->
-            {% with messages = get_flashed_messages(with_categories=true) %}
-                {% for category, message in messages %}
-                    <div class="alert alert-{{ category }} alert-dismissible fade show">
-                        {{ message }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                    </div>
-                {% endfor %}
-            {% endwith %}
+        <div class="mb-4">
 
-            <!-- SEARCH AND FILTER -->
-            <div class="panel mb-4">
+            <h2 class="page-title">
+                Application Management
+            </h2>
 
-                <form method="GET" action="{{ url_for('admin_applications') }}">
+            <p class="muted">
+                View, search and manage all student admission applications.
+            </p>
 
-                    <div class="row g-3">
+        </div>
 
-                        <div class="col-md-6">
 
-                            <label class="form-label">
-                                Search Applications
-                            </label>
+        <!-- FLASH MESSAGES -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
 
-                            <input
-                                type="text"
-                                name="search"
-                                class="form-control"
-                                placeholder="Application No, Student Name or Email"
-                                value="{{ search }}"
-                            >
+            {% for category, message in messages %}
 
-                        </div>
+                <div class="alert alert-{{ category }} alert-dismissible fade show">
 
-                        <div class="col-md-4">
+                    {{ message }}
 
-                            <label class="form-label">
-                                Filter by Status
-                            </label>
-
-                            <select name="status" class="form-select">
-
-                                <option value="">All Status</option>
-
-                                <option value="Pending"
-                                    {% if selected_status == 'Pending' %}selected{% endif %}>
-                                    Pending
-                                </option>
-
-                                <option value="Under Review"
-                                    {% if selected_status == 'Under Review' %}selected{% endif %}>
-                                    Under Review
-                                </option>
-
-                                <option value="Approved"
-                                    {% if selected_status == 'Approved' %}selected{% endif %}>
-                                    Approved
-                                </option>
-
-                                <option value="Rejected"
-                                    {% if selected_status == 'Rejected' %}selected{% endif %}>
-                                    Rejected
-                                </option>
-
-                            </select>
-
-                        </div>
-
-                        <div class="col-md-2 d-flex align-items-end">
-
-                            <button type="submit" class="btn btn-green w-100">
-                                Search
-                            </button>
-
-                        </div>
-
-                    </div>
-
-                </form>
-
-            </div>
-
-            <!-- APPLICATION TABLE -->
-            <div class="panel">
-
-                <div class="d-flex justify-content-between align-items-center mb-3">
-
-                    <h5>All Applications</h5>
-
-                    <span class="muted">
-                        Total: {{ applications|length }}
-                    </span>
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert">
+                    </button>
 
                 </div>
 
-                <div class="table-responsive">
+            {% endfor %}
 
-                    <table class="table table-hover">
+        {% endwith %}
 
-                        <thead>
-                            <tr>
-                                <th>Application No</th>
-                                <th>Student Name</th>
-                                <th>Email</th>
-                                <th>Phone</th>
-                                <th>Course</th>
-                                <th>Qualification</th>
-                                <th>Percentage</th>
-                                <th>Status</th>
-                                <th>Submitted Date</th>
-                                <th>Update Status</th>
-                                <th>Details</th>
-                            </tr>
-                        </thead>
 
-                        <tbody>
+        <!-- SEARCH AND FILTER -->
+        <div class="app-panel">
 
-                            {% for app in applications %}
+            <form method="GET"
+                  action="{{ url_for('admin_applications') }}">
 
-                            <tr>
+                <div class="row g-3">
 
-                                <td>{{ app.application_no }}</td>
+                    <div class="col-md-6">
 
-                                <td>{{ app.full_name }}</td>
+                        <label class="form-label">
+                            Search Applications
+                        </label>
 
-                                <td>{{ app.email }}</td>
+                        <input
+                            type="text"
+                            name="search"
+                            class="form-control"
+                            placeholder="Application No, Student Name or Email"
+                            value="{{ search }}"
+                        >
 
-                                <td>{{ app.phone }}</td>
+                    </div>
 
-                                <td>
-                                    {{ app.course_name }}
 
-                                    <small class="muted">
-                                        ({{ app.course_code }})
-                                    </small>
-                                </td>
+                    <div class="col-md-4">
 
-                                <td>
-                                    {{ app.qualification or '-' }}
-                                </td>
+                        <label class="form-label">
+                            Filter by Status
+                        </label>
 
-                                <td>
-                                    {{ app.percentage if app.percentage is not none else '-' }}
+                        <select name="status" class="form-select">
 
-                                    {% if app.percentage is not none %}
-                                        %
-                                    {% endif %}
-                                </td>
+                            <option value="">
+                                All Status
+                            </option>
 
-                                <td>
+                            <option value="Pending"
+                                {% if selected_status == 'Pending' %}selected{% endif %}>
+                                Pending
+                            </option>
 
-                                    {% if app.status == 'Pending' %}
+                            <option value="Under Review"
+                                {% if selected_status == 'Under Review' %}selected{% endif %}>
+                                Under Review
+                            </option>
 
-                                        <span class="badge badge-pending">
+                            <option value="Approved"
+                                {% if selected_status == 'Approved' %}selected{% endif %}>
+                                Approved
+                            </option>
+
+                            <option value="Rejected"
+                                {% if selected_status == 'Rejected' %}selected{% endif %}>
+                                Rejected
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="col-md-2 d-flex align-items-end">
+
+                        <button type="submit"
+                                class="btn btn-theme w-100">
+                            <i class="bi bi-search"></i>
+                            Search
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <!-- APPLICATION TABLE -->
+        <div class="app-panel">
+
+            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+
+                <h5 class="mb-0">
+                    All Applications
+                </h5>
+
+                <span class="total-count">
+                    Total: {{ applications|length }}
+                </span>
+
+            </div>
+
+
+            <div class="applications-table-wrapper">
+
+                <table class="table applications-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Application No</th>
+                            <th>Student Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Course</th>
+                            <th>Qualification</th>
+                            <th>Percentage</th>
+                            <th>Status</th>
+                            <th>Submitted Date</th>
+                            <th>Update Status</th>
+                            <th>Details</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for app in applications %}
+
+                        <tr>
+
+                            <td>
+                                {{ app.application_no }}
+                            </td>
+
+                            <td>
+                                <strong>{{ app.full_name }}</strong>
+                            </td>
+
+                            <td>
+                                {{ app.email }}
+                            </td>
+
+                            <td>
+                                {{ app.phone }}
+                            </td>
+
+                            <td>
+                                {{ app.course_name }}
+
+                                <small class="muted d-block">
+                                    ({{ app.course_code }})
+                                </small>
+                            </td>
+
+                            <td>
+                                {{ app.qualification or '-' }}
+                            </td>
+
+                            <td>
+                                {% if app.percentage is not none %}
+                                    {{ app.percentage }}%
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td>
+
+
+                            <!-- STATUS -->
+                            <td>
+
+                                {% if app.status == 'Pending' %}
+
+                                    <span class="status-badge badge-pending">
+                                        Pending
+                                    </span>
+
+                                {% elif app.status == 'Under Review' %}
+
+                                    <span class="status-badge badge-review">
+                                        Under Review
+                                    </span>
+
+                                {% elif app.status == 'Approved' %}
+
+                                    <span class="status-badge badge-approved">
+                                        Approved
+                                    </span>
+
+                                {% elif app.status == 'Rejected' %}
+
+                                    <span class="status-badge badge-rejected">
+                                        Rejected
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status-badge badge-review">
+                                        {{ app.status }}
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- SUBMITTED DATE -->
+                            <td>
+                                {{ app.submitted_at.strftime('%d-%m-%Y') if app.submitted_at else '-' }}
+                            </td>
+
+
+                            <!-- UPDATE STATUS -->
+                            <td style="min-width:220px;">
+
+                                <form
+                                    method="POST"
+                                    action="{{ url_for('admin_update_status', application_id=app.application_id) }}"
+                                >
+
+                                    <select
+                                        name="status"
+                                        class="form-select mb-2"
+                                        required
+                                    >
+
+                                        <option value="Pending"
+                                            {% if app.status == 'Pending' %}selected{% endif %}>
                                             Pending
-                                        </span>
+                                        </option>
 
-                                    {% elif app.status == 'Under Review' %}
-
-                                        <span class="badge badge-review">
+                                        <option value="Under Review"
+                                            {% if app.status == 'Under Review' %}selected{% endif %}>
                                             Under Review
-                                        </span>
+                                        </option>
 
-                                    {% elif app.status == 'Approved' %}
-
-                                        <span class="badge badge-approved">
+                                        <option value="Approved"
+                                            {% if app.status == 'Approved' %}selected{% endif %}>
                                             Approved
-                                        </span>
+                                        </option>
 
-                                    {% elif app.status == 'Rejected' %}
-
-                                        <span class="badge badge-rejected">
+                                        <option value="Rejected"
+                                            {% if app.status == 'Rejected' %}selected{% endif %}>
                                             Rejected
-                                        </span>
+                                        </option>
 
-                                    {% endif %}
+                                    </select>
 
-                                </td>
 
-                                <td>
-                                    {{ app.submitted_at.strftime('%d-%m-%Y') if app.submitted_at else '-' }}
-                                </td>
+                                    <textarea
+                                        name="remarks"
+                                        class="form-control mb-2"
+                                        rows="2"
+                                        placeholder="Enter remarks"
+                                    >{{ app.remarks or '' }}</textarea>
 
-                                <!-- UPDATE STATUS -->
-                                <td style="min-width: 220px;">
 
-                                    <form
-                                        method="POST"
-                                        action="{{ url_for('admin_update_status', application_id=app.application_id) }}"
+                                    <button
+                                        type="submit"
+                                        class="btn btn-theme btn-sm w-100"
                                     >
+                                        <i class="bi bi-check-circle"></i>
+                                        Update
+                                    </button>
 
-                                        <select
-                                            name="status"
-                                            class="form-select mb-2"
-                                            required
-                                        >
+                                </form>
 
-                                            <option value="Pending"
-                                                {% if app.status == 'Pending' %}selected{% endif %}>
-                                                Pending
-                                            </option>
+                            </td>
 
-                                            <option value="Under Review"
-                                                {% if app.status == 'Under Review' %}selected{% endif %}>
-                                                Under Review
-                                            </option>
 
-                                            <option value="Approved"
-                                                {% if app.status == 'Approved' %}selected{% endif %}>
-                                                Approved
-                                            </option>
+                            <!-- DETAILS -->
+                            <td>
 
-                                            <option value="Rejected"
-                                                {% if app.status == 'Rejected' %}selected{% endif %}>
-                                                Rejected
-                                            </option>
+                                <a
+                                    href="{{ url_for('admin_application_details', application_id=app.application_id) }}"
+                                    class="btn-details"
+                                >
+                                    View Details →
+                                </a>
 
-                                        </select>
+                            </td>
 
-                                        <textarea
-                                            name="remarks"
-                                            class="form-control mb-2"
-                                            rows="2"
-                                            placeholder="Enter remarks"
-                                        >{{ app.remarks or '' }}</textarea>
+                        </tr>
 
-                                        <button
-                                            type="submit"
-                                            class="btn btn-green btn-sm w-100"
-                                        >
-                                            Update
-                                        </button>
 
-                                    </form>
+                        {% else %}
 
-                                </td>
+                        <tr>
 
-                                <!-- VIEW DETAILS BUTTON -->
-                                <td>
+                            <td colspan="11"
+                                class="text-center py-5 muted">
 
-                                    <a
-                                        href="{{ url_for('admin_application_details', application_id=app.application_id) }}"
-                                        class="btn-details"
-                                    >
-                                        View Details →
-                                    </a>
+                                <i class="bi bi-inbox fs-2 d-block mb-2"></i>
 
-                                </td>
+                                No applications found.
 
-                            </tr>
+                            </td>
 
-                            {% else %}
+                        </tr>
 
-                            <tr>
-                                <td colspan="11" class="text-center py-4 muted">
-                                    No applications found.
-                                </td>
-                            </tr>
+                        {% endfor %}
 
-                            {% endfor %}
+                    </tbody>
 
-                        </tbody>
-
-                    </table>
-
-                </div>
+                </table>
 
             </div>
 
-        </main>
+        </div>
 
     </div>
+
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-</body>
-</html>
+{% endblock %}

@@ -1,57 +1,88 @@
+
 {% extends "base.html" %}
 
 {% block title %}Admin Settings | ADMITPRO{% endblock %}
 
-{% block content %}
-
+{% block extra_css %}
 <style>
 .settings-page {
     min-height: 100vh;
-    padding: 55px 20px 80px;
-    background: #081713;
-    color: #F2FFF8;
+    padding: 45px 20px 80px;
+    background:
+        radial-gradient(circle at 90% 0%,
+        color-mix(in srgb, var(--mint) 12%, transparent),
+        transparent 30%),
+        var(--bg);
+    color: var(--text);
     font-family: 'Inter', sans-serif;
 }
 
 .settings-container {
-    max-width: 850px;
+    max-width: 900px;
     margin: auto;
 }
 
 .settings-heading {
     margin-bottom: 30px;
+    animation: settingsFade .6s ease;
+}
+
+.settings-eyebrow {
+    color: var(--mint);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
 }
 
 .settings-heading h1 {
+    color: var(--text);
     font-size: 32px;
     font-weight: 800;
+    margin-bottom: 10px;
 }
 
 .settings-heading p {
-    color: #A5BDB1;
+    color: var(--muted);
+    font-size: 14px;
 }
 
 .settings-card {
-    background: #10251E;
-    border: 1px solid rgba(53,211,154,.15);
-    border-radius: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 19px;
     padding: 28px;
     margin-bottom: 24px;
+    box-shadow: var(--shadow);
+    animation: settingsFade .65s ease both;
+    transition: .3s;
+}
+
+.settings-card:hover {
+    border-color: color-mix(in srgb, var(--mint) 40%, var(--border));
 }
 
 .settings-card h3 {
-    font-size: 20px;
-    font-weight: 700;
+    font-size: 19px;
+    font-weight: 800;
     margin-bottom: 22px;
-    color: #35D39A;
+    color: var(--mint);
+}
+
+.settings-description {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 22px;
+    line-height: 1.7;
 }
 
 .info-row {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     gap: 15px;
-    padding: 14px 0;
-    border-bottom: 1px solid rgba(255,255,255,.07);
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
 }
 
 .info-row:last-child {
@@ -59,99 +90,221 @@
 }
 
 .info-label {
-    color: #A5BDB1;
+    color: var(--muted);
+    font-size: 13px;
 }
 
 .info-value {
-    font-weight: 600;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    text-align: right;
     overflow-wrap: anywhere;
 }
 
-.form-label {
-    color: #D9F5E7;
-    font-weight: 600;
-    margin-bottom: 8px;
+.status-active {
+    color: var(--mint) !important;
+    background: color-mix(in srgb, var(--mint) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--mint) 25%, transparent);
+    padding: 6px 13px;
+    border-radius: 20px;
 }
 
-.form-control {
-    background: #081713;
-    color: #F2FFF8;
-    border: 1px solid #285340;
-    border-radius: 10px;
+.settings-page .form-label {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.settings-page .form-control {
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 11px;
     padding: 12px 14px;
+    font-size: 13px;
+    transition: .25s;
 }
 
-.form-control:focus {
-    background: #081713;
-    color: #F2FFF8;
-    border-color: #35D39A;
-    box-shadow: 0 0 0 3px rgba(53,211,154,.12);
+.settings-page .form-control:focus {
+    background: var(--bg);
+    color: var(--text);
+    border-color: var(--mint);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--mint) 15%, transparent);
 }
 
-.form-control::placeholder {
-    color: #789589;
+.settings-page .form-control::placeholder {
+    color: var(--muted);
+    opacity: .8;
+}
+
+.settings-page .form-control:focus::placeholder {
+    opacity: .5;
 }
 
 .password-btn {
-    background: #16A875;
-    color: white;
+    display: inline-block;
+    background: linear-gradient(135deg, var(--green), var(--mint));
+    color: var(--bg);
     border: none;
     border-radius: 10px;
     padding: 12px 22px;
-    font-weight: 700;
+    font-size: 13px;
+    font-weight: 800;
     margin-top: 10px;
     transition: .3s;
 }
 
 .password-btn:hover {
-    background: #35D39A;
-    color: #081713;
-    transform: translateY(-2px);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px color-mix(in srgb, var(--mint) 25%, transparent);
+    color: var(--bg);
 }
 
 .back-btn {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     text-decoration: none;
-    color: #35D39A;
-    border: 1px solid #16A875;
+    color: var(--mint);
+    border: 1px solid var(--mint);
     padding: 11px 20px;
     border-radius: 10px;
-    font-weight: 600;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .3s;
 }
 
 .back-btn:hover {
-    background: #16A875;
-    color: white;
+    background: var(--mint);
+    color: var(--bg);
+    transform: translateY(-2px);
 }
 
 .security-note {
-    color: #A5BDB1;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 16px;
+    line-height: 1.6;
+}
+
+.settings-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 24px 0;
+}
+
+.settings-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: color-mix(in srgb, var(--mint) 12%, transparent);
+    border-radius: 13px;
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.settings-page .alert {
+    border-radius: 12px;
     font-size: 13px;
-    margin-top: 15px;
+}
+
+@keyframes settingsFade {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 576px) {
+    .settings-page {
+        padding: 25px 14px 55px;
+    }
+
+    .settings-heading h1 {
+        font-size: 25px;
+    }
+
+    .settings-card {
+        padding: 19px;
+        border-radius: 15px;
+    }
+
+    .settings-card h3 {
+        font-size: 17px;
+    }
+
+    .info-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .info-value {
+        text-align: left;
+    }
+
+    .password-btn {
+        width: 100%;
+    }
+
+    .back-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .settings-page *,
+    .settings-page *::before,
+    .settings-page *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
 }
 </style>
+{% endblock %}
+
+{% block content %}
 
 <section class="settings-page">
     <div class="settings-container">
 
+        <!-- PAGE HEADING -->
         <div class="settings-heading">
+            <div class="settings-eyebrow">ADMIN PANEL / CONFIGURATION</div>
             <h1>⚙️ Admin Settings</h1>
             <p>Manage your ADMITPRO administrator account and security.</p>
         </div>
 
+        <!-- FLASH MESSAGES -->
         {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
                 {% for category, message in messages %}
                     <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
                         {{ message }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="alert"
+                                aria-label="Close"></button>
                     </div>
                 {% endfor %}
             {% endif %}
         {% endwith %}
 
+        <!-- ACCOUNT INFORMATION -->
         <div class="settings-card">
-            <h3>👤 Account Information</h3>
+
+            <div class="settings-icon">👤</div>
+
+            <h3>Account Information</h3>
 
             <div class="info-row">
                 <span class="info-label">Admin ID</span>
@@ -170,74 +323,91 @@
 
             <div class="info-row">
                 <span class="info-label">Account Status</span>
-                <span class="info-value" style="color:#35D39A;">Active</span>
+                <span class="info-value status-active">● Active</span>
             </div>
+
         </div>
 
+        <!-- CREATE ADMIN ACCOUNT -->
         <div class="settings-card">
-            <h3>🔐 Change Admin Password</h3>
-            <!-- CREATE NEW ADMIN ACCOUNT -->
 
-<div class="settings-card">
+            <div class="settings-icon">👥</div>
 
-    <h3>👥 Create New Admin Account</h3>
+            <h3>Create New Admin Account</h3>
 
-    <p style="color:#A5BDB1; margin-bottom:22px;">
-        Create another administrator account for ADMITPRO.
-    </p>
+            <p class="settings-description">
+                Create another administrator account for ADMITPRO.
+                Each administrator will have a separate login account.
+            </p>
 
-    <form method="POST"
-          action="{{ url_for('admin_create_account') }}">
+            <form method="POST"
+                  action="{{ url_for('admin_create_account') }}">
 
-        <div class="mb-3">
-            <label class="form-label">New Admin Username</label>
+                <div class="mb-3">
+                    <label class="form-label">New Admin Username</label>
 
-            <input type="text"
-                   name="username"
-                   class="form-control"
-                   placeholder="Enter admin username"
-                   minlength="3"
-                   required>
+                    <input type="text"
+                           name="username"
+                           class="form-control"
+                           placeholder="Enter admin username"
+                           minlength="3"
+                           autocomplete="username"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+
+                    <input type="password"
+                           name="password"
+                           class="form-control"
+                           placeholder="Enter password (minimum 8 characters)"
+                           minlength="8"
+                           autocomplete="new-password"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Confirm Password</label>
+
+                    <input type="password"
+                           name="confirm_password"
+                           class="form-control"
+                           placeholder="Confirm password"
+                           minlength="8"
+                           autocomplete="new-password"
+                           required>
+                </div>
+
+                <button type="submit" class="password-btn">
+                    ➕ Create Admin Account
+                </button>
+
+            </form>
+
+            <p class="security-note">
+                🔒 Use a unique password for each administrator account.
+            </p>
+
         </div>
 
-        <div class="mb-3">
-            <label class="form-label">Password</label>
+        <!-- CHANGE ADMIN PASSWORD -->
+        <div class="settings-card">
 
-            <input type="password"
-                   name="password"
-                   class="form-control"
-                   placeholder="Enter password (minimum 8 characters)"
-                   minlength="8"
-                   required>
-        </div>
+            <div class="settings-icon">🔐</div>
 
-        <div class="mb-3">
-            <label class="form-label">Confirm Password</label>
+            <h3>Change Admin Password</h3>
 
-            <input type="password"
-                   name="confirm_password"
-                   class="form-control"
-                   placeholder="Confirm password"
-                   minlength="8"
-                   required>
-        </div>
+            <p class="settings-description">
+                Update your administrator login password to protect your account.
+            </p>
 
-        <button type="submit" class="password-btn">
-            ➕ Create Admin Account
-        </button>
-
-    </form>
-
-    <p class="security-note">
-        Each administrator will have a separate login account.
-    </p>
-
-</div>
-
-            <form method="POST" action="{{ url_for('admin_change_password') }}">
+            <form method="POST"
+                  action="{{ url_for('admin_change_password') }}">
 
                 <div class="mb-3">
                     <label class="form-label">Current Password</label>
+
                     <input type="password"
                            name="current_password"
                            class="form-control"
@@ -248,6 +418,7 @@
 
                 <div class="mb-3">
                     <label class="form-label">New Password</label>
+
                     <input type="password"
                            name="new_password"
                            class="form-control"
@@ -259,6 +430,7 @@
 
                 <div class="mb-3">
                     <label class="form-label">Confirm New Password</label>
+
                     <input type="password"
                            name="confirm_password"
                            class="form-control"
@@ -276,9 +448,12 @@
 
             <p class="security-note">
                 Use a strong password with at least 8 characters.
+                Never share your administrator password.
             </p>
+
         </div>
 
+        <!-- BACK BUTTON -->
         <a href="{{ url_for('admin_dashboard') }}" class="back-btn">
             ← Back to Dashboard
         </a>

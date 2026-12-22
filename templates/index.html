@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 
 {% block title %}Home | ADMITPRO{% endblock %}
@@ -7,16 +6,19 @@
 
 <style>
 /* =========================================
-   ADMITPRO - FINAL HOME DESIGN
-   ONE DESIGN / SIX DARK THEMES
-   BALANCED SIZE + CLEAN ANIMATIONS
+   ADMITPRO HOME PAGE
+   SIX THEMES + 3D ANIMATION
 ========================================= */
 
 .hero-section {
-    --hero-accent: #35D39A;
-    --hero-secondary: #8FF0C6;
-    --hero-glow: rgba(53,211,154,.25);
-    --hero-card: rgba(10,45,34,.90);
+    --accent: #35D39A;
+    --secondary: #8FF0C6;
+    --glow: rgba(53,211,154,.25);
+    --card-bg: rgba(10,45,34,.92);
+    --heading: #F4FFF9;
+    --body-text: #C8D7CE;
+    --card-text: #F4FFF9;
+    --card-muted: #B8C9D9;
 
     position: relative;
     min-height: 560px;
@@ -25,59 +27,162 @@
     padding: 30px 0;
     overflow: hidden;
     isolation: isolate;
+
     background:
-        radial-gradient(ellipse at 75% 45%,var(--hero-glow),transparent 45%);
+        radial-gradient(ellipse at 75% 45%, var(--glow), transparent 48%),
+        var(--bg);
+
+    animation: heroBackgroundMove 12s ease infinite;
+}
+
+.features-section {
+    --feature-accent: #35D39A;
+    --feature-heading: #F4FFF9;
+    --feature-body: #C8D7CE;
+    --feature-glow: rgba(53,211,154,.20);
+
+    padding: 65px 0;
+    background: var(--bg);
 }
 
 /* =========================================
-   SIX THEMES
+   SIX THEME COLORS
 ========================================= */
 
-html[data-theme="green"] .hero-section {
-    --hero-accent: #35D39A;
-    --hero-secondary: #8FF0C6;
-    --hero-glow: rgba(53,211,154,.25);
-    --hero-card: rgba(10,45,34,.90);
+/* GREEN */
+html[data-theme="green"] .hero-section,
+body[data-theme="green"] .hero-section {
+    --accent: #35D39A;
+    --secondary: #8FF0C6;
+    --glow: rgba(53,211,154,.25);
+    --card-bg: rgba(10,45,34,.94);
+    --heading: #E7FFF4;
+    --body-text: #BDE8D4;
+    --card-text: #F4FFF9;
+    --card-muted: #B8DACA;
 }
 
-html[data-theme="gold"] .hero-section {
-    --hero-accent: #F0B45A;
-    --hero-secondary: #FFD994;
-    --hero-glow: rgba(240,180,90,.25);
-    --hero-card: rgba(55,36,12,.92);
+html[data-theme="green"] .features-section,
+body[data-theme="green"] .features-section {
+    --feature-accent: #35D39A;
+    --feature-heading: #E7FFF4;
+    --feature-body: #BDE8D4;
+    --feature-glow: rgba(53,211,154,.20);
 }
 
-html[data-theme="darkblue"] .hero-section {
-    --hero-accent: #62B6E8;
-    --hero-secondary: #A8E2FF;
-    --hero-glow: rgba(98,182,232,.27);
-    --hero-card: rgba(10,35,65,.92);
+/* GOLD */
+html[data-theme="gold"] .hero-section,
+body[data-theme="gold"] .hero-section {
+    --accent: #F0B45A;
+    --secondary: #FFD994;
+    --glow: rgba(240,180,90,.25);
+    --card-bg: rgba(55,36,12,.95);
+    --heading: #FFF3D9;
+    --body-text: #E8D2AD;
+    --card-text: #FFF8EB;
+    --card-muted: #E2CDA8;
 }
 
-html[data-theme="purple"] .hero-section {
-    --hero-accent: #C084FC;
-    --hero-secondary: #E4C4FF;
-    --hero-glow: rgba(192,132,252,.27);
-    --hero-card: rgba(42,22,62,.92);
+html[data-theme="gold"] .features-section,
+body[data-theme="gold"] .features-section {
+    --feature-accent: #F0B45A;
+    --feature-heading: #FFF3D9;
+    --feature-body: #E8D2AD;
+    --feature-glow: rgba(240,180,90,.20);
 }
 
-html[data-theme="black"] .hero-section {
-    --hero-accent: #E5E7EB;
-    --hero-secondary: #AAB2C0;
-    --hero-glow: rgba(200,210,225,.18);
-    --hero-card: rgba(25,28,35,.96);
+/* DARK BLUE */
+html[data-theme="darkblue"] .hero-section,
+body[data-theme="darkblue"] .hero-section {
+    --accent: #62B6E8;
+    --secondary: #A8E2FF;
+    --glow: rgba(98,182,232,.27);
+    --card-bg: rgba(10,35,65,.95);
+    --heading: #EAF7FF;
+    --body-text: #BDDDF0;
+    --card-text: #F0FAFF;
+    --card-muted: #BDD7E9;
 }
 
-html[data-theme="pink"] .hero-section {
-    --hero-accent: #F28AB8;
-    --hero-secondary: #FFC4DD;
-    --hero-glow: rgba(242,138,184,.25);
-    --hero-card: rgba(65,20,43,.92);
+html[data-theme="darkblue"] .features-section,
+body[data-theme="darkblue"] .features-section {
+    --feature-accent: #62B6E8;
+    --feature-heading: #EAF7FF;
+    --feature-body: #BDDDF0;
+    --feature-glow: rgba(98,182,232,.20);
+}
+
+/* PURPLE */
+html[data-theme="purple"] .hero-section,
+body[data-theme="purple"] .hero-section {
+    --accent: #C084FC;
+    --secondary: #E4C4FF;
+    --glow: rgba(192,132,252,.27);
+    --card-bg: rgba(42,22,62,.95);
+    --heading: #F8EDFF;
+    --body-text: #DEC9F0;
+    --card-text: #FFF6FF;
+    --card-muted: #D6C0E8;
+}
+
+html[data-theme="purple"] .features-section,
+body[data-theme="purple"] .features-section {
+    --feature-accent: #C084FC;
+    --feature-heading: #F8EDFF;
+    --feature-body: #DEC9F0;
+    --feature-glow: rgba(192,132,252,.20);
+}
+
+/* BLACK */
+html[data-theme="black"] .hero-section,
+body[data-theme="black"] .hero-section {
+    --accent: #E5E7EB;
+    --secondary: #AAB2C0;
+    --glow: rgba(200,210,225,.18);
+    --card-bg: rgba(25,28,35,.97);
+    --heading: #FFFFFF;
+    --body-text: #C4CAD4;
+    --card-text: #FFFFFF;
+    --card-muted: #C4CAD4;
+}
+
+html[data-theme="black"] .features-section,
+body[data-theme="black"] .features-section {
+    --feature-accent: #E5E7EB;
+    --feature-heading: #FFFFFF;
+    --feature-body: #C4CAD4;
+    --feature-glow: rgba(200,210,225,.16);
+}
+
+/* PINK */
+html[data-theme="pink"] .hero-section,
+body[data-theme="pink"] .hero-section {
+    --accent: #F28AB8;
+    --secondary: #FFC4DD;
+    --glow: rgba(242,138,184,.25);
+    --card-bg: rgba(65,20,43,.95);
+    --heading: #FFF0F7;
+    --body-text: #EBC6D8;
+    --card-text: #FFF5FA;
+    --card-muted: #E8C4D5;
+}
+
+html[data-theme="pink"] .features-section,
+body[data-theme="pink"] .features-section {
+    --feature-accent: #F28AB8;
+    --feature-heading: #FFF0F7;
+    --feature-body: #EBC6D8;
+    --feature-glow: rgba(242,138,184,.20);
 }
 
 /* =========================================
-   BACKGROUND DECORATION
+   BACKGROUND ANIMATION
 ========================================= */
+
+@keyframes heroBackgroundMove {
+    0%,100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
 
 .hero-section::before,
 .hero-section::after {
@@ -93,9 +198,10 @@ html[data-theme="pink"] .hero-section {
     height: 400px;
     right: -200px;
     top: -220px;
-    border: 1px solid var(--hero-accent);
+    border: 1px solid var(--accent);
     opacity: .35;
-    box-shadow: 0 0 70px var(--hero-glow);
+    box-shadow: 0 0 70px var(--glow);
+    animation: heroCircle 14s linear infinite;
 }
 
 .hero-section::after {
@@ -103,8 +209,13 @@ html[data-theme="pink"] .hero-section {
     height: 320px;
     left: -180px;
     bottom: -220px;
-    background: var(--hero-glow);
+    background: var(--glow);
     filter: blur(100px);
+}
+
+@keyframes heroCircle {
+    from { transform: rotate(0deg) scale(1); }
+    to { transform: rotate(360deg) scale(1.08); }
 }
 
 /* =========================================
@@ -122,29 +233,45 @@ html[data-theme="pink"] .hero-section {
     position: relative;
     z-index: 5;
     padding: 10px 0;
-    animation: contentEnter .8s ease both;
 }
 
-@keyframes contentEnter {
+.hero-tag,
+.hero-content h1,
+.hero-content > p,
+.hero-buttons,
+.hero-note {
+    animation: headingReveal .9s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.hero-content h1 { animation-delay: .12s; }
+.hero-content > p { animation-delay: .25s; }
+.hero-buttons { animation-delay: .38s; }
+.hero-note { animation-delay: .5s; }
+
+@keyframes headingReveal {
     from {
         opacity: 0;
-        transform: translateX(-35px);
+        transform: translateY(28px);
+        filter: blur(5px);
     }
     to {
         opacity: 1;
-        transform: translateX(0);
+        transform: translateY(0);
+        filter: blur(0);
     }
 }
 
-/* HERO TEXT */
+/* =========================================
+   HERO TEXT - THEME COLOR FIX
+========================================= */
 
 .hero-tag {
     display: inline-block;
     padding: 9px 17px;
-    border: 1px solid var(--hero-accent);
+    border: 1px solid var(--accent);
     border-radius: 30px;
-    color: var(--hero-accent);
-    background: var(--hero-glow);
+    color: var(--accent);
+    background: var(--glow);
     letter-spacing: 2px;
     font-size: 11px;
     font-weight: 800;
@@ -152,26 +279,32 @@ html[data-theme="pink"] .hero-section {
 }
 
 .hero-content h1 {
-    color: #F2FFF8;
+    color: var(--heading);
     font-size: clamp(38px,4.5vw,66px);
     line-height: 1.12;
     font-weight: 800;
     letter-spacing: -2.5px;
     margin-bottom: 18px;
+    transition: color .35s ease;
 }
 
 .hero-content h1 span {
-    color: var(--hero-accent);
-    text-shadow: 0 0 20px var(--hero-glow);
+    color: var(--accent);
+    text-shadow: 0 0 20px var(--glow);
+    transition: color .35s ease;
 }
 
 .hero-content > p {
     max-width: 520px;
-    color: #B7C9C3;
+    color: var(--body-text);
     font-size: 15px;
     line-height: 1.8;
     margin-bottom: 23px;
 }
+
+/* =========================================
+   BUTTONS
+========================================= */
 
 .hero-buttons {
     display: flex;
@@ -180,6 +313,8 @@ html[data-theme="pink"] .hero-section {
 }
 
 .hero-buttons .btn {
+    position: relative;
+    overflow: hidden;
     padding: 13px 23px;
     border-radius: 30px;
     font-weight: 800;
@@ -187,33 +322,60 @@ html[data-theme="pink"] .hero-section {
 }
 
 .btn-primary-custom {
-    background: var(--hero-accent);
-    color: #071510;
-    border: 1px solid var(--hero-accent);
-    box-shadow: 0 0 20px var(--hero-glow);
+    background: var(--accent);
+    color: #101820;
+    border: 1px solid var(--accent);
+    box-shadow: 0 0 20px var(--glow);
 }
 
 .btn-primary-custom:hover {
-    color: #071510;
-    transform: translateY(-3px);
-    box-shadow: 0 0 28px var(--hero-accent);
+    color: #101820;
+    transform: translateY(-4px);
+    box-shadow: 0 0 28px var(--accent);
 }
 
 .btn-outline-custom {
-    color: #F2FFF8;
-    border: 1px solid var(--hero-accent);
+    color: var(--heading);
+    border: 1px solid var(--accent);
     background: transparent;
 }
 
 .btn-outline-custom:hover {
-    color: var(--hero-accent);
-    transform: translateY(-3px);
-    border-color: var(--hero-accent);
+    color: var(--accent);
+    transform: translateY(-4px);
+    border-color: var(--accent);
 }
+
+.hero-buttons .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        110deg,
+        transparent 25%,
+        rgba(255,255,255,.25) 50%,
+        transparent 75%
+    );
+    transform: translateX(-120%);
+    transition: transform .7s ease;
+    pointer-events: none;
+}
+
+.hero-buttons .btn:hover::before {
+    transform: translateX(120%);
+}
+
+.hero-buttons .btn:active {
+    transform: scale(.96);
+}
+
+/* =========================================
+   STATUS
+========================================= */
 
 .hero-note {
     margin-top: 22px;
-    color: #A8BEB5;
+    color: var(--body-text);
     font-size: 12px;
 }
 
@@ -222,9 +384,15 @@ html[data-theme="pink"] .hero-section {
     width: 9px;
     height: 9px;
     border-radius: 50%;
-    background: var(--hero-accent);
+    background: var(--accent);
     margin-right: 9px;
-    box-shadow: 0 0 12px var(--hero-accent);
+    box-shadow: 0 0 12px var(--accent);
+    animation: statusPulse 2s infinite;
+}
+
+@keyframes statusPulse {
+    0%,100% { box-shadow: 0 0 5px var(--accent); }
+    50% { box-shadow: 0 0 18px var(--accent); }
 }
 
 /* =========================================
@@ -239,15 +407,17 @@ html[data-theme="pink"] .hero-section {
     justify-content: center;
     perspective: 1200px;
     transform-style: preserve-3d;
-    animation: sceneEnter .9s ease both;
+    animation: sceneEnter 1.2s ease both;
 }
 
 @keyframes sceneEnter {
     from {
         opacity: 0;
+        transform: scale(.9) translateX(25px);
     }
     to {
         opacity: 1;
+        transform: scale(1) translateX(0);
     }
 }
 
@@ -259,16 +429,16 @@ html[data-theme="pink"] .hero-section {
     align-items: center;
     justify-content: center;
     transform-style: preserve-3d;
+    transition: transform .25s ease-out;
+    will-change: transform;
 }
-
-/* BACKGROUND GLOW */
 
 .student-glow {
     position: absolute;
     width: 260px;
     height: 260px;
     border-radius: 50%;
-    background: var(--hero-glow);
+    background: var(--glow);
     filter: blur(65px);
     animation: glowPulse 5s ease-in-out infinite;
     z-index: 0;
@@ -287,7 +457,6 @@ html[data-theme="pink"] .hero-section {
 
 /* =========================================
    STUDENT CHARACTER
-   76% SIZE
 ========================================= */
 
 .student-character {
@@ -313,8 +482,6 @@ html[data-theme="pink"] .hero-section {
         transform: translateY(-8px) rotateY(3deg) scale(var(--student-scale));
     }
 }
-
-/* STUDENT HEAD */
 
 .student-head {
     position: relative;
@@ -369,8 +536,6 @@ html[data-theme="pink"] .hero-section {
     border-radius: 50%;
 }
 
-/* STUDENT BODY */
-
 .student-body {
     position: relative;
     width: 155px;
@@ -379,35 +544,33 @@ html[data-theme="pink"] .hero-section {
     border-radius: 55px 55px 18px 18px;
     background: linear-gradient(
         135deg,
-        var(--hero-secondary),
-        var(--hero-accent) 55%,
+        var(--secondary),
+        var(--accent) 55%,
         #173B38
     );
-    box-shadow: 0 0 25px var(--hero-glow);
+    box-shadow: 0 0 25px var(--glow);
     z-index: 2;
+    transition: background .35s ease;
 }
 
-.student-body::before {
-    content: "";
-    position: absolute;
-    width: 25px;
-    height: 65px;
-    left: -13px;
-    top: 45px;
-    border-radius: 20px;
-    background: #D99C7A;
-    transform: rotate(25deg);
-}
-
+.student-body::before,
 .student-body::after {
     content: "";
     position: absolute;
     width: 25px;
     height: 65px;
-    right: -13px;
     top: 45px;
     border-radius: 20px;
     background: #D99C7A;
+}
+
+.student-body::before {
+    left: -13px;
+    transform: rotate(25deg);
+}
+
+.student-body::after {
+    right: -13px;
     transform: rotate(-25deg);
 }
 
@@ -434,12 +597,13 @@ html[data-theme="pink"] .hero-section {
     border: 7px solid #60758F;
     border-radius: 12px;
     background: linear-gradient(145deg,#132C49,#071321);
-    box-shadow: 0 0 20px var(--hero-glow);
+    box-shadow: 0 0 20px var(--glow);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--hero-accent);
+    color: var(--accent);
     font-size: 45px;
+    overflow: hidden;
 }
 
 .laptop-screen::after {
@@ -449,6 +613,25 @@ html[data-theme="pink"] .hero-section {
     font-size: 10px;
     letter-spacing: 2px;
     font-weight: 800;
+}
+
+.laptop-screen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        110deg,
+        transparent 30%,
+        rgba(255,255,255,.2) 50%,
+        transparent 70%
+    );
+    transform: translateX(-120%);
+    animation: laptopShine 4s ease-in-out infinite;
+}
+
+@keyframes laptopShine {
+    0%,55% { transform: translateX(-120%); }
+    85%,100% { transform: translateX(120%); }
 }
 
 .laptop-base {
@@ -462,7 +645,7 @@ html[data-theme="pink"] .hero-section {
 }
 
 /* =========================================
-   FLOATING GLASS CARDS
+   FLOATING CARDS
 ========================================= */
 
 .student-card {
@@ -470,58 +653,53 @@ html[data-theme="pink"] .hero-section {
     width: 135px;
     min-height: 105px;
     padding: 13px;
-    border: 1px solid var(--hero-accent);
+    border: 1px solid var(--accent);
     border-radius: 15px;
-    background: var(--hero-card);
+    background: var(--card-bg);
     backdrop-filter: blur(12px);
-    color: #F4F7FF;
+    color: var(--card-text);
     box-shadow:
-        0 0 15px var(--hero-glow),
+        0 0 15px var(--glow),
         inset 0 0 12px rgba(255,255,255,.035);
     z-index: 6;
     animation: cardFloat 5s ease-in-out infinite;
+    transition: border-color .35s ease, box-shadow .35s ease;
+}
+
+.student-card:hover {
+    border-color: var(--secondary);
+    box-shadow: 0 0 28px var(--glow);
 }
 
 .student-card i {
     display: block;
-    color: var(--hero-accent);
+    color: var(--accent);
     font-size: 25px;
     margin-bottom: 7px;
 }
 
 .student-card strong {
     display: block;
+    color: var(--card-text);
     font-size: 11px;
     white-space: nowrap;
 }
 
 .student-card small {
     display: block;
-    color: #B8C9D9;
+    color: var(--card-muted);
     font-size: 9px;
     margin-top: 5px;
 }
 
 @keyframes cardFloat {
-    0%,100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-7px);
-    }
+    0%,100% { translate: 0 0; }
+    50% { translate: 0 -9px; }
 }
-
-/* =========================================
-   SIX CARD POSITIONS
-   THREE LEFT + THREE RIGHT
-========================================= */
-
-/* LEFT SIDE */
 
 .card-one {
     left: 0;
     top: 12px;
-    animation-delay: 0s;
 }
 
 .card-six {
@@ -535,8 +713,6 @@ html[data-theme="pink"] .hero-section {
     bottom: 12px;
     animation-delay: 1.6s;
 }
-
-/* RIGHT SIDE */
 
 .card-two {
     right: 0;
@@ -557,18 +733,18 @@ html[data-theme="pink"] .hero-section {
 }
 
 /* =========================================
-   SOFT ORBIT RINGS
+   ORBIT RINGS
 ========================================= */
 
 .orbit-ring {
     position: absolute;
     width: 355px;
     height: 125px;
-    border: 1px solid var(--hero-accent);
+    border: 1px solid var(--accent);
     border-radius: 50%;
     opacity: .20;
     transform: rotate(-18deg);
-    box-shadow: 0 0 12px var(--hero-glow);
+    box-shadow: 0 0 12px var(--glow);
     z-index: 1;
     pointer-events: none;
     animation: orbitPulse 8s ease-in-out infinite;
@@ -583,16 +759,12 @@ html[data-theme="pink"] .hero-section {
 }
 
 @keyframes orbitPulse {
-    0%,100% {
-        opacity: .12;
-    }
-    50% {
-        opacity: .25;
-    }
+    0%,100% { opacity: .12; }
+    50% { opacity: .25; }
 }
 
 /* =========================================
-   FLOATING PARTICLES
+   PARTICLES
 ========================================= */
 
 .scene-particle {
@@ -600,8 +772,8 @@ html[data-theme="pink"] .hero-section {
     width: 5px;
     height: 5px;
     border-radius: 50%;
-    background: var(--hero-accent);
-    box-shadow: 0 0 10px var(--hero-accent);
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
     z-index: 2;
     animation: particleFloat 5s ease-in-out infinite;
     pointer-events: none;
@@ -636,8 +808,8 @@ html[data-theme="pink"] .hero-section {
         opacity: .45;
     }
     50% {
-        transform: translateY(-12px);
-        opacity: .8;
+        transform: translateY(-14px);
+        opacity: .9;
     }
 }
 
@@ -645,47 +817,48 @@ html[data-theme="pink"] .hero-section {
    FEATURES SECTION
 ========================================= */
 
-.features-section {
-    padding: 65px 0;
-}
-
 .section-heading {
     text-align: center;
     margin-bottom: 40px;
 }
 
 .section-heading > span {
-    color: var(--hero-accent,#35D39A);
+    color: var(--feature-accent);
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 3px;
 }
 
 .section-heading h2 {
-    color: #F2FFF8;
+    color: var(--feature-heading);
     font-size: clamp(28px,4vw,42px);
     font-weight: 800;
     margin: 12px 0;
 }
 
 .section-heading p {
-    color: #A8BEB5;
+    color: var(--feature-body);
 }
 
 .feature-card {
     height: 100%;
     padding: 30px;
     border-radius: 18px;
-    background: rgba(255,255,255,.025);
-    border: 1px solid rgba(255,255,255,.1);
-    transition: .35s ease;
-    animation: featureEnter .8s ease both;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition:
+        transform .4s ease,
+        border-color .4s ease,
+        box-shadow .4s ease;
+    transform-style: preserve-3d;
 }
 
 .feature-card:hover {
-    transform: translateY(-8px);
-    border-color: var(--hero-accent,#35D39A);
-    box-shadow: 0 12px 30px var(--hero-glow);
+    transform: translateY(-12px) rotateX(3deg);
+    border-color: var(--feature-accent);
+    box-shadow:
+        0 18px 40px var(--shadow),
+        0 0 20px var(--feature-glow);
 }
 
 .feature-icon {
@@ -695,54 +868,55 @@ html[data-theme="pink"] .hero-section {
     align-items: center;
     justify-content: center;
     border-radius: 15px;
-    background: var(--hero-glow,rgba(53,211,154,.15));
-    color: var(--hero-accent,#35D39A);
+    background: var(--surface-light);
+    color: var(--feature-accent);
     font-size: 27px;
     margin-bottom: 22px;
+    transition: transform .5s ease;
+}
+
+.feature-card:hover .feature-icon {
+    transform: rotateY(360deg) scale(1.12);
 }
 
 .feature-card h3 {
-    color: #F2FFF8;
+    color: var(--feature-heading);
     font-size: 19px;
     font-weight: 700;
     margin-bottom: 12px;
 }
 
 .feature-card p {
-    color: #A8BEB5;
+    color: var(--feature-body);
     line-height: 1.8;
     margin: 0;
 }
 
-.feature-card:nth-child(1) {
-    animation-delay: .15s;
+/* =========================================
+   SCROLL REVEAL
+========================================= */
+
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    filter: blur(5px);
+    transition:
+        opacity .8s ease,
+        transform .8s cubic-bezier(.2,.8,.2,1),
+        filter .8s ease;
 }
 
-.feature-card:nth-child(2) {
-    animation-delay: .35s;
-}
-
-.feature-card:nth-child(3) {
-    animation-delay: .55s;
-}
-
-@keyframes featureEnter {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.scroll-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
 }
 
 /* =========================================
-   RESPONSIVE TABLET
+   TABLET RESPONSIVE
 ========================================= */
 
 @media(max-width:1100px) and (min-width:992px) {
-
     .student-card {
         width: 120px;
         min-height: 100px;
@@ -765,21 +939,15 @@ html[data-theme="pink"] .hero-section {
         --student-scale: .72;
     }
 
-    .orbit-ring {
-        width: 320px;
-    }
-
-    .orbit-ring-two {
-        width: 285px;
-    }
+    .orbit-ring { width: 320px; }
+    .orbit-ring-two { width: 285px; }
 }
 
 /* =========================================
-   RESPONSIVE MOBILE / TABLET
+   MOBILE RESPONSIVE
 ========================================= */
 
 @media(max-width:991px) {
-
     .hero-section {
         min-height: auto;
         padding: 45px 0 25px;
@@ -803,21 +971,12 @@ html[data-theme="pink"] .hero-section {
         justify-content: center;
     }
 
-    .hero-note {
-        margin-top: 18px;
-    }
-
     .hero-3d-scene {
         height: 440px;
     }
 }
 
-/* =========================================
-   SMALL MOBILE
-========================================= */
-
 @media(max-width:600px) {
-
     .hero-section {
         padding: 35px 0 15px;
     }
@@ -846,43 +1005,16 @@ html[data-theme="pink"] .hero-section {
         margin-bottom: 5px;
     }
 
-    .student-card strong {
-        font-size: 9px;
-    }
+    .student-card strong { font-size: 9px; }
+    .student-card small { font-size: 8px; }
 
-    .student-card small {
-        font-size: 8px;
-    }
+    .card-one { top: 8px; left: 0; }
+    .card-six { top: 140px; left: 0; }
+    .card-three { bottom: 8px; left: 0; }
 
-    .card-one {
-        top: 8px;
-        left: 0;
-    }
-
-    .card-six {
-        top: 140px;
-        left: 0;
-    }
-
-    .card-three {
-        bottom: 8px;
-        left: 0;
-    }
-
-    .card-two {
-        top: 8px;
-        right: 0;
-    }
-
-    .card-five {
-        top: 140px;
-        right: 0;
-    }
-
-    .card-four {
-        bottom: 8px;
-        right: 0;
-    }
+    .card-two { top: 8px; right: 0; }
+    .card-five { top: 140px; right: 0; }
+    .card-four { bottom: 8px; right: 0; }
 
     .orbit-ring {
         width: 260px;
@@ -897,19 +1029,37 @@ html[data-theme="pink"] .hero-section {
     .features-section {
         padding: 50px 0;
     }
+
+    .feature-card {
+        padding: 25px;
+    }
 }
 
 /* =========================================
-   ACCESSIBILITY
+   REDUCED MOTION
 ========================================= */
 
 @media(prefers-reduced-motion:reduce) {
-
-    .hero-content,
+    .hero-section,
+    .hero-section::before,
+    .hero-content *,
     .hero-3d-scene,
     .student-world *,
-    .feature-card {
+    .student-card,
+    .student-glow,
+    .orbit-ring,
+    .scene-particle,
+    .feature-card,
+    .feature-icon,
+    .laptop-screen::before {
         animation: none !important;
+        transition: none !important;
+    }
+
+    .scroll-reveal {
+        opacity: 1;
+        transform: none;
+        filter: none;
     }
 }
 </style>
@@ -921,8 +1071,6 @@ html[data-theme="pink"] .hero-section {
 <section class="hero-section">
 
     <div class="container hero-layout">
-
-        <!-- LEFT CONTENT -->
 
         <div class="hero-content">
 
@@ -943,11 +1091,13 @@ html[data-theme="pink"] .hero-section {
 
             <div class="hero-buttons">
 
-                <a href="/register" class="btn btn-primary-custom">
+                <a href="{{ url_for('register') }}"
+                   class="btn btn-primary-custom">
                     Apply Now →
                 </a>
 
-                <a href="/login" class="btn btn-outline-custom">
+                <a href="{{ url_for('student_login') }}"
+                   class="btn btn-outline-custom">
                     Student Login
                 </a>
 
@@ -960,29 +1110,21 @@ html[data-theme="pink"] .hero-section {
 
         </div>
 
-        <!-- RIGHT 3D SCENE -->
+        <!-- 3D STUDENT SCENE -->
 
         <div class="hero-3d-scene">
 
             <div class="student-world">
 
-                <!-- PARTICLES -->
-
                 <span class="scene-particle"></span>
                 <span class="scene-particle"></span>
                 <span class="scene-particle"></span>
                 <span class="scene-particle"></span>
-
-                <!-- BACKGROUND GLOW -->
 
                 <div class="student-glow"></div>
 
-                <!-- SOFT ORBIT RINGS -->
-
                 <div class="orbit-ring"></div>
                 <div class="orbit-ring orbit-ring-two"></div>
-
-                <!-- CENTRAL STUDENT -->
 
                 <div class="student-character">
 
@@ -993,8 +1135,6 @@ html[data-theme="pink"] .hero-section {
                     </div>
 
                     <div class="student-body"></div>
-
-                    <!-- LAPTOP -->
 
                     <div class="student-laptop">
 
@@ -1008,7 +1148,7 @@ html[data-theme="pink"] .hero-section {
 
                 </div>
 
-                <!-- LEFT TOP CARD -->
+                <!-- FLOATING CARDS -->
 
                 <div class="student-card card-one">
                     <i class="bi bi-person-badge-fill"></i>
@@ -1016,15 +1156,11 @@ html[data-theme="pink"] .hero-section {
                     <small>Personal Details</small>
                 </div>
 
-                <!-- RIGHT TOP CARD -->
-
                 <div class="student-card card-two">
                     <i class="bi bi-bar-chart-fill"></i>
                     <strong>Dashboard</strong>
                     <small>View Progress</small>
                 </div>
-
-                <!-- LEFT BOTTOM CARD -->
 
                 <div class="student-card card-three">
                     <i class="bi bi-clipboard-check-fill"></i>
@@ -1032,23 +1168,17 @@ html[data-theme="pink"] .hero-section {
                     <small>Track Status</small>
                 </div>
 
-                <!-- RIGHT BOTTOM CARD -->
-
                 <div class="student-card card-four">
                     <i class="bi bi-mortarboard-fill"></i>
                     <strong>Admission</strong>
                     <small>Start Your Journey</small>
                 </div>
 
-                <!-- RIGHT MIDDLE CARD -->
-
                 <div class="student-card card-five">
                     <i class="bi bi-award-fill"></i>
                     <strong>Achievement</strong>
                     <small>Your Success</small>
                 </div>
-
-                <!-- LEFT MIDDLE CARD -->
 
                 <div class="student-card card-six">
                     <i class="bi bi-book-half"></i>
@@ -1065,7 +1195,7 @@ html[data-theme="pink"] .hero-section {
 </section>
 
 <!-- =========================================
-     FEATURES SECTION
+     PORTAL FEATURES
 ========================================= -->
 
 <section class="features-section">
@@ -1086,8 +1216,6 @@ html[data-theme="pink"] .hero-section {
 
         <div class="row g-4">
 
-            <!-- FEATURE 1 -->
-
             <div class="col-md-4">
 
                 <div class="feature-card">
@@ -1107,8 +1235,6 @@ html[data-theme="pink"] .hero-section {
 
             </div>
 
-            <!-- FEATURE 2 -->
-
             <div class="col-md-4">
 
                 <div class="feature-card">
@@ -1127,8 +1253,6 @@ html[data-theme="pink"] .hero-section {
                 </div>
 
             </div>
-
-            <!-- FEATURE 3 -->
 
             <div class="col-md-4">
 
@@ -1154,5 +1278,138 @@ html[data-theme="pink"] .hero-section {
     </div>
 
 </section>
+
+<!-- =========================================
+     HOME PAGE JAVASCRIPT
+========================================= -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (reduceMotion) return;
+
+    /* SCROLL REVEAL */
+
+    const revealElements = document.querySelectorAll(
+        ".section-heading, .feature-card"
+    );
+
+    if ("IntersectionObserver" in window) {
+
+        const observer = new IntersectionObserver(
+            function (entries) {
+
+                entries.forEach(function (entry) {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("is-visible");
+
+                        observer.unobserve(entry.target);
+                    }
+
+                });
+
+            },
+            {
+                threshold: 0.15
+            }
+        );
+
+        revealElements.forEach(function (element, index) {
+
+            element.classList.add("scroll-reveal");
+
+            element.style.transitionDelay =
+                (index % 3) * 120 + "ms";
+
+            observer.observe(element);
+
+        });
+
+    } else {
+
+        revealElements.forEach(function (element) {
+            element.classList.add("is-visible");
+        });
+
+    }
+
+    /* MOUSE CONTROLLED 3D SCENE */
+
+    const scene = document.querySelector(".hero-3d-scene");
+    const world = document.querySelector(".student-world");
+
+    const desktopHover = window.matchMedia("(hover: hover)");
+
+    if (scene && world && desktopHover.matches) {
+
+        scene.addEventListener("mousemove", function (event) {
+
+            const rect = scene.getBoundingClientRect();
+
+            const mouseX =
+                (event.clientX - rect.left) / rect.width - 0.5;
+
+            const mouseY =
+                (event.clientY - rect.top) / rect.height - 0.5;
+
+            const rotateY = mouseX * 10;
+            const rotateX = mouseY * -8;
+
+            world.style.transform =
+                `rotateY(${rotateY}deg) rotateX(${rotateX}deg)`;
+
+        });
+
+        scene.addEventListener("mouseleave", function () {
+
+            world.style.transform =
+                "rotateY(0deg) rotateX(0deg)";
+
+        });
+
+    }
+
+    /* FEATURE CARD MOUSE TILT */
+
+    const cards = document.querySelectorAll(".feature-card");
+
+    if (desktopHover.matches) {
+
+        cards.forEach(function (card) {
+
+            card.addEventListener("mousemove", function (event) {
+
+                const rect = card.getBoundingClientRect();
+
+                const x = event.clientX - rect.left;
+                const y = event.clientY - rect.top;
+
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+
+                const rotateY = ((x - centerX) / centerX) * 5;
+                const rotateX = ((centerY - y) / centerY) * 5;
+
+                card.style.transform =
+                    `translateY(-8px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+
+            });
+
+            card.addEventListener("mouseleave", function () {
+                card.style.transform = "";
+            });
+
+        });
+
+    }
+
+});
+</script>
 
 {% endblock %}

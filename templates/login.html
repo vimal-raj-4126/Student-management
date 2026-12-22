@@ -8,7 +8,7 @@
 <style>
 /* =========================================
    ADMITPRO - STUDENT LOGIN
-   ADMIN LOGIN MATCHING DESIGN
+   SIX THEME SUPPORT
 ========================================= */
 
 .student-login-section {
@@ -44,11 +44,15 @@
     justify-content: center;
     text-align: center;
     overflow: hidden;
+
     background:
-        radial-gradient(circle at 50% 42%,
-        var(--student-glow),
-        transparent 55%),
+        radial-gradient(
+            circle at 50% 42%,
+            var(--student-glow),
+            transparent 55%
+        ),
         var(--bg);
+
     border-right: 1px solid var(--border);
 }
 
@@ -84,7 +88,7 @@
     letter-spacing: 2px;
 }
 
-/* THEME COLORS */
+/* SIX THEME COLORS */
 
 .student-visual-panel {
     --student-accent: #35D39A;
@@ -256,10 +260,13 @@ html[data-theme="pink"] .student-visual-panel {
     animation-delay: 1.5s;
 }
 
+/* ANIMATIONS */
+
 @keyframes studentCapFloat {
     0%, 100% {
         transform: translateY(0) rotate(-3deg);
     }
+
     50% {
         transform: translateY(-12px) rotate(3deg);
     }
@@ -285,6 +292,7 @@ html[data-theme="pink"] .student-visual-panel {
         opacity: .35;
         transform: scale(.7);
     }
+
     50% {
         opacity: 1;
         transform: scale(1.5);
@@ -332,6 +340,8 @@ html[data-theme="pink"] .student-visual-panel {
     background: var(--student-form-bg);
     font-size: 24px;
 }
+
+/* FORM THEME COLORS */
 
 .student-form-panel {
     --student-form-accent: #35D39A;
@@ -567,6 +577,7 @@ html[data-theme="pink"] .student-form-panel {
 </style>
 
 <section class="student-login-section">
+
     <div class="student-login-wrapper">
 
         <!-- LEFT: GRADUATION ILLUSTRATION -->
@@ -633,6 +644,7 @@ html[data-theme="pink"] .student-form-panel {
             <form method="POST" action="{{ url_for('login') }}">
 
                 <div class="mb-4">
+
                     <label class="form-label">
                         Application Number *
                     </label>
@@ -645,14 +657,17 @@ html[data-theme="pink"] .student-form-panel {
                         autocomplete="username"
                         required
                     >
+
                 </div>
 
                 <div class="mb-3">
+
                     <label class="form-label">
                         Password *
                     </label>
 
                     <div class="student-password-field">
+
                         <input
                             type="password"
                             id="studentPassword"
@@ -669,48 +684,63 @@ html[data-theme="pink"] .student-form-panel {
                             id="studentPasswordToggle"
                             aria-label="Show password"
                         >
-                            <svg id="studentEyeIcon"
-                                 xmlns="http://www.w3.org/2000/svg"
-                                 width="20"
-                                 height="20"
-                                 viewBox="0 0 24 24"
-                                 fill="none"
-                                 stroke="currentColor"
-                                 stroke-width="2"
-                                 stroke-linecap="round"
-                                 stroke-linejoin="round">
+
+                            <svg
+                                id="studentEyeIcon"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="20"
+                                height="20"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
                                 <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>
                                 <circle cx="12" cy="12" r="3"/>
                             </svg>
+
                         </button>
+
                     </div>
+
                 </div>
 
                 <div class="text-end mb-4">
-                    <a href="{{ url_for('forgot_password') }}"
-                       class="student-forgot-link">
+
+                    <a
+                        href="{{ url_for('forgot_password') }}"
+                        class="student-forgot-link"
+                    >
                         Forgot Password?
                     </a>
+
                 </div>
 
-                <button type="submit"
-                        class="student-submit-btn w-100">
+                <button
+                    type="submit"
+                    class="student-submit-btn w-100"
+                >
                     Login to Account <span>→</span>
                 </button>
 
             </form>
 
             <div class="student-login-footer">
+
                 <p>Don't have an application?</p>
 
                 <a href="{{ url_for('register') }}">
                     Apply for Admission →
                 </a>
+
             </div>
 
         </div>
 
     </div>
+
 </section>
 
 <script>
@@ -741,6 +771,7 @@ document.addEventListener("DOMContentLoaded", function () {
             );
 
             if (isPassword) {
+
                 eyeIcon.innerHTML = `
                     <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19
                     C5.6 19 2 12 2 12a21.77 21.77 0 0 1 5.06-5.94"/>
@@ -749,14 +780,18 @@ document.addEventListener("DOMContentLoaded", function () {
                     <path d="M14.12 14.12a3 3 0 0 1-4.24-4.24"/>
                     <path d="m2 2 20 20"/>
                 `;
+
             } else {
+
                 eyeIcon.innerHTML = `
                     <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>
                     <circle cx="12" cy="12" r="3"/>
                 `;
+
             }
 
         });
+
     }
 
 });

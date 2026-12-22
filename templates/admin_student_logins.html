@@ -1,15 +1,15 @@
+
 {% extends "base.html" %}
 
 {% block title %}Student Login Monitoring | ADMITPRO{% endblock %}
 
-{% block content %}
-
+{% block extra_css %}
 <style>
 .monitor-page {
     min-height: 100vh;
     padding: 45px 20px 80px;
-    background: #081713;
-    color: #F2FFF8;
+    background: var(--bg);
+    color: var(--text);
     font-family: 'Inter', sans-serif;
 }
 
@@ -25,10 +25,11 @@
 .monitor-header h1 {
     font-size: 32px;
     font-weight: 800;
+    color: var(--text);
 }
 
 .monitor-header p {
-    color: #A5BDB1;
+    color: var(--muted);
     margin-top: 8px;
 }
 
@@ -40,16 +41,17 @@
 }
 
 .monitor-stat {
-    background: #10251E;
-    border: 1px solid rgba(53,211,154,.15);
+    background: var(--surface);
+    border: 1px solid var(--border);
     padding: 25px;
     border-radius: 18px;
-    transition: .3s;
+    transition: .3s ease;
+    box-shadow: var(--shadow);
 }
 
 .monitor-stat:hover {
     transform: translateY(-5px);
-    border-color: #35D39A;
+    border-color: var(--green);
 }
 
 .stat-icon {
@@ -60,104 +62,143 @@
 .stat-number {
     font-size: 30px;
     font-weight: 800;
-    color: #35D39A;
+    color: var(--mint);
 }
 
 .stat-label {
-    color: #A5BDB1;
+    color: var(--muted);
     margin-top: 5px;
+    font-size: 14px;
 }
 
 .monitor-card {
-    background: #10251E;
-    border: 1px solid rgba(53,211,154,.15);
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 18px;
     padding: 25px;
+    box-shadow: var(--shadow);
 }
 
 .monitor-card h3 {
     font-size: 20px;
     font-weight: 700;
     margin-bottom: 22px;
+    color: var(--text);
 }
 
-.table {
-    color: #F2FFF8;
+.monitor-table {
+    width: 100%;
+    color: var(--text);
     vertical-align: middle;
     margin-bottom: 0;
 }
 
-.table thead th {
-    background: #17352A;
-    color: #35D39A;
-    border-color: #285340;
+.monitor-table thead th {
+    background: var(--surface-light);
+    color: var(--mint);
+    border-bottom: 1px solid var(--border);
     padding: 15px;
     white-space: nowrap;
+    font-size: 13px;
+    font-weight: 800;
 }
 
-.table tbody td {
-    background: #10251E;
-    color: #F2FFF8;
-    border-color: rgba(255,255,255,.07);
+.monitor-table tbody td {
+    background: var(--surface);
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
     padding: 15px;
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+.monitor-table tbody tr:hover td {
+    background: var(--surface-light);
+}
+
+.monitor-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.status-active,
+.status-logged-out {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
     white-space: nowrap;
 }
 
 .status-active {
-    background: rgba(53,211,154,.15);
-    color: #35D39A;
-    padding: 7px 12px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 700;
+    background: rgba(25, 180, 110, .15);
+    color: #20C98A;
+    border: 1px solid rgba(25, 180, 110, .25);
 }
 
 .status-logged-out {
-    background: rgba(255,255,255,.08);
-    color: #A5BDB1;
-    padding: 7px 12px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 700;
+    background: var(--surface-light);
+    color: var(--muted);
+    border: 1px solid var(--border);
 }
-
 
 .student-avatar {
     display: inline-flex;
     width: 42px;
     height: 42px;
+    min-width: 42px;
     align-items: center;
     justify-content: center;
-    background: rgba(53,211,154,.15);
-    color: #35D39A;
+    background: color-mix(in srgb, var(--green) 15%, transparent);
+    color: var(--mint);
     border-radius: 50%;
     margin-right: 8px;
-    font-weight: 700;
+    font-weight: 800;
     object-fit: cover;
     vertical-align: middle;
-    border: 2px solid rgba(53,211,154,.5);
+    border: 2px solid color-mix(in srgb, var(--green) 45%, transparent);
 }
 
+.student-name {
+    display: inline-flex;
+    align-items: center;
+    font-weight: 700;
+}
 
 .back-btn {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     margin-top: 25px;
     text-decoration: none;
-    color: #35D39A;
-    border: 1px solid #16A875;
+    color: var(--mint);
+    border: 1px solid var(--green);
     padding: 11px 20px;
     border-radius: 10px;
-    font-weight: 600;
+    font-weight: 700;
+    transition: .25s ease;
 }
 
 .back-btn:hover {
-    background: #16A875;
+    background: var(--green);
     color: white;
+    transform: translateY(-2px);
+}
+
+.empty-state {
+    text-align: center;
+    color: var(--muted) !important;
+    padding: 35px 15px !important;
 }
 
 @media(max-width: 768px) {
+    .monitor-page {
+        padding: 35px 12px 60px;
+    }
+
     .monitor-stats {
         grid-template-columns: 1fr;
+        gap: 15px;
     }
 
     .monitor-header h1 {
@@ -167,8 +208,40 @@
     .monitor-card {
         padding: 15px;
     }
+
+    .monitor-card h3 {
+        font-size: 18px;
+    }
+
+    .monitor-table thead th,
+    .monitor-table tbody td {
+        padding: 12px;
+        font-size: 12px;
+    }
+}
+
+@media(max-width: 480px) {
+    .monitor-header h1 {
+        font-size: 22px;
+    }
+
+    .monitor-stat {
+        padding: 20px;
+    }
+
+    .stat-number {
+        font-size: 26px;
+    }
+
+    .back-btn {
+        width: 100%;
+        justify-content: center;
+    }
 }
 </style>
+{% endblock %}
+
+{% block content %}
 
 <section class="monitor-page">
 
@@ -229,7 +302,7 @@
 
             <div class="table-responsive">
 
-                <table class="table">
+                <table class="table monitor-table">
 
                     <thead>
                         <tr>
@@ -250,23 +323,29 @@
 
                         <tr>
 
-                            
-<td>
-    {% if record.profile_image %}
-        <img
-            src="{{ url_for('static', filename='uploads/profiles/' ~ record.profile_image) }}"
-            alt="{{ record.full_name }}"
-            class="student-avatar"
-        >
-    {% else %}
-        <span class="student-avatar">
-            {{ record.full_name[0]|upper }}
-        </span>
-    {% endif %}
+                            <td>
+                                <span class="student-name">
 
-    {{ record.full_name }}
-</td>
+                                    {% if record.profile_image %}
 
+                                        <img
+                                            src="{{ url_for('static', filename='uploads/profiles/' ~ record.profile_image) }}"
+                                            alt="{{ record.full_name }}"
+                                            class="student-avatar"
+                                        >
+
+                                    {% else %}
+
+                                        <span class="student-avatar">
+                                            {{ record.full_name[0]|upper }}
+                                        </span>
+
+                                    {% endif %}
+
+                                    {{ record.full_name }}
+
+                                </span>
+                            </td>
 
                             <td>
                                 {{ record.application_no }}
@@ -295,13 +374,17 @@
                             <td>
 
                                 {% if record.is_active %}
+
                                     <span class="status-active">
                                         ● Active
                                     </span>
+
                                 {% else %}
+
                                     <span class="status-logged-out">
-                                        Logged Out
+                                        ● Logged Out
                                     </span>
+
                                 {% endif %}
 
                             </td>
@@ -311,7 +394,10 @@
                         {% else %}
 
                         <tr>
-                            <td colspan="8" class="text-center">
+                            <td colspan="8" class="empty-state">
+                                <div style="font-size:35px;margin-bottom:10px;">
+                                    📋
+                                </div>
                                 No student login records found.
                             </td>
                         </tr>

@@ -1,10 +1,8 @@
-
 {% extends "base.html" %}
 
 {% block title %}Admin Dashboard | ADMITPRO{% endblock %}
 
-{% block content %}
-
+{% block extra_css %}
 <style>
 /* =========================================
    ADMITPRO ADMIN DASHBOARD
@@ -14,12 +12,14 @@
 .admin-dashboard {
     --dash-accent: var(--mint);
     --dash-secondary: var(--green);
-    --dash-glow: color-mix(in srgb, var(--mint) 12%, transparent);
-    color: var(--text);
+    --dash-glow: color-mix(in srgb, var(--dash-accent) 13%, transparent);
+    --dash-border: color-mix(in srgb, var(--dash-accent) 25%, var(--border));
+    --dash-button-text: var(--bg);
+
     min-height: 100vh;
+    color: var(--text);
     background:
-        radial-gradient(circle at 85% 0%,
-        var(--dash-glow), transparent 28%),
+        radial-gradient(circle at 85% 0%, var(--dash-glow), transparent 28%),
         var(--bg);
     font-family: 'Inter', sans-serif;
 }
@@ -32,6 +32,44 @@
     text-decoration: none;
 }
 
+/* SIX THEME ACCENTS */
+
+body[data-theme="green"] .admin-dashboard {
+    --dash-accent: #35D39A;
+    --dash-secondary: #16A875;
+    --dash-button-text: #071C15;
+}
+
+body[data-theme="gold"] .admin-dashboard {
+    --dash-accent: #F0B45A;
+    --dash-secondary: #C58A32;
+    --dash-button-text: #241606;
+}
+
+body[data-theme="darkblue"] .admin-dashboard {
+    --dash-accent: #62B6E8;
+    --dash-secondary: #287FB5;
+    --dash-button-text: #071A29;
+}
+
+body[data-theme="purple"] .admin-dashboard {
+    --dash-accent: #C084FC;
+    --dash-secondary: #9255D5;
+    --dash-button-text: #241333;
+}
+
+body[data-theme="black"] .admin-dashboard {
+    --dash-accent: #E5E7EB;
+    --dash-secondary: #9CA3AF;
+    --dash-button-text: #111827;
+}
+
+body[data-theme="pink"] .admin-dashboard {
+    --dash-accent: #F28AB8;
+    --dash-secondary: #D45D91;
+    --dash-button-text: #351322;
+}
+
 /* SIDEBAR */
 
 .admin-dashboard .sidebar {
@@ -41,7 +79,7 @@
     height: 100vh;
     padding: 27px 18px;
     background: var(--surface);
-    border-right: 1px solid var(--border);
+    border-right: 1px solid var(--dash-border);
     z-index: 1000;
     overflow-y: auto;
     transition: transform .35s ease;
@@ -52,7 +90,7 @@
     align-items: center;
     gap: 12px;
     padding: 5px 10px 32px;
-    color: var(--mint);
+    color: var(--dash-accent);
     font-size: 25px;
     font-weight: 800;
     letter-spacing: 1px;
@@ -64,8 +102,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg,var(--green),var(--mint));
-    color: var(--bg);
+    background: linear-gradient(135deg, var(--dash-secondary), var(--dash-accent));
+    color: var(--dash-button-text);
     border-radius: 13px;
     font-size: 23px;
 }
@@ -89,8 +127,8 @@
     border-radius: 11px;
     font-size: 13px;
     font-weight: 600;
-    transition: all .25s ease;
     border: 1px solid transparent;
+    transition: all .25s ease;
 }
 
 .admin-dashboard .nav-icon {
@@ -101,9 +139,9 @@
 
 .admin-dashboard .nav-link:hover,
 .admin-dashboard .nav-link.active {
-    color: var(--mint);
-    background: color-mix(in srgb,var(--mint) 13%,transparent);
-    border-color: color-mix(in srgb,var(--mint) 20%,transparent);
+    color: var(--dash-accent);
+    background: var(--dash-glow);
+    border-color: var(--dash-border);
     transform: translateX(4px);
 }
 
@@ -122,7 +160,7 @@
 
 .admin-dashboard .sidebar-bottom strong {
     display: block;
-    color: var(--mint);
+    color: var(--dash-accent);
     margin-top: 5px;
     font-size: 13px;
 }
@@ -133,7 +171,6 @@
     margin-left: 260px;
     padding: 30px 35px 25px;
     min-height: 100vh;
-    transition: .3s;
 }
 
 /* TOPBAR */
@@ -183,12 +220,13 @@
     border: 1px solid var(--border);
     border-radius: 13px;
     font-size: 19px;
+    color: var(--text);
     transition: .25s;
 }
 
 .admin-dashboard .notification-btn:hover {
-    background: var(--green);
-    transform: translateY(-3px);
+    color: var(--dash-accent);
+    border-color: var(--dash-accent);
 }
 
 .admin-dashboard .notification-count {
@@ -217,7 +255,7 @@
     border: 1px solid var(--border);
     border-radius: 12px;
     background: var(--surface-light);
-    color: var(--mint);
+    color: var(--dash-accent);
     font-size: 12px;
     font-weight: 700;
 }
@@ -229,8 +267,8 @@
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background: linear-gradient(135deg,var(--green),var(--mint));
-    color: var(--bg);
+    background: linear-gradient(135deg, var(--dash-secondary), var(--dash-accent));
+    color: var(--dash-button-text);
 }
 
 .admin-dashboard .logout-btn {
@@ -247,7 +285,6 @@
 .admin-dashboard .logout-btn:hover {
     background: #a93232;
     color: white;
-    transform: translateY(-2px);
 }
 
 .admin-dashboard .menu-toggle {
@@ -256,12 +293,12 @@
     height: 40px;
     border: 1px solid var(--border);
     background: var(--surface-light);
-    color: var(--mint);
+    color: var(--dash-accent);
     border-radius: 10px;
     font-size: 20px;
 }
 
-/* PAGE INTRO */
+/* INTRO */
 
 .admin-dashboard .page-intro {
     margin-bottom: 28px;
@@ -269,7 +306,7 @@
 }
 
 .admin-dashboard .eyebrow {
-    color: var(--mint);
+    color: var(--dash-accent);
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 2px;
@@ -289,7 +326,7 @@
     margin-top: 8px;
 }
 
-/* SECTION TITLES */
+/* SECTION HEADINGS */
 
 .admin-dashboard .section-heading {
     display: flex;
@@ -311,7 +348,7 @@
     font-size: 11px;
 }
 
-/* STATISTICS */
+/* STAT CARDS */
 
 .admin-dashboard .stat-card {
     position: relative;
@@ -320,11 +357,7 @@
     padding: 23px;
     overflow: hidden;
     border-radius: 17px;
-    background: linear-gradient(
-        145deg,
-        var(--surface-light),
-        var(--surface)
-    );
+    background: linear-gradient(145deg, var(--surface-light), var(--surface));
     border: 1px solid var(--border);
     color: var(--text);
     transition: all .3s ease;
@@ -345,7 +378,7 @@
 
 .admin-dashboard .stat-card:hover {
     transform: translateY(-7px);
-    border-color: var(--mint);
+    border-color: var(--dash-accent);
     box-shadow: 0 14px 35px var(--dash-glow);
     color: var(--text);
 }
@@ -372,7 +405,7 @@
 }
 
 .admin-dashboard .stat-arrow {
-    color: var(--mint);
+    color: var(--dash-accent);
     font-size: 19px;
 }
 
@@ -388,17 +421,16 @@
     font-size: 34px;
     font-weight: 800;
     margin-top: 5px;
-    letter-spacing: -1px;
 }
 
 .admin-dashboard .click-hint {
-    color: var(--mint);
+    color: var(--dash-accent);
     font-size: 10px;
     margin-top: 9px;
     font-weight: 600;
 }
 
-/* GENERAL SECTIONS */
+/* SECTIONS */
 
 .admin-dashboard .section-card {
     background: var(--surface);
@@ -417,12 +449,8 @@
     margin-top: 22px;
 }
 
-.admin-dashboard #courseChart {
-    cursor: pointer;
-}
-
 .admin-dashboard .chart-hint {
-    color: var(--mint);
+    color: var(--dash-accent);
     font-size: 11px;
     margin-top: 14px;
 }
@@ -513,7 +541,7 @@
     font-size: 13px;
 }
 
-/* QUICK MANAGEMENT */
+/* QUICK LINKS */
 
 .admin-dashboard .quick-link {
     display: flex;
@@ -532,24 +560,20 @@
 }
 
 .admin-dashboard .quick-link:hover {
-    color: var(--mint);
+    color: var(--dash-accent);
     background: var(--dash-glow);
-    border-color: var(--mint);
+    border-color: var(--dash-accent);
     transform: translateX(5px);
 }
 
 .admin-dashboard .quick-arrow {
-    color: var(--mint);
+    color: var(--dash-accent);
 }
 
 /* REPORTS */
 
 .admin-dashboard .report-card {
-    background: linear-gradient(
-        145deg,
-        var(--surface-light),
-        var(--surface)
-    );
+    background: linear-gradient(145deg, var(--surface-light), var(--surface));
     border: 1px solid var(--border);
     border-radius: 15px;
     padding: 22px;
@@ -558,7 +582,7 @@
 }
 
 .admin-dashboard .report-card:hover {
-    border-color: var(--mint);
+    border-color: var(--dash-accent);
     transform: translateY(-6px);
     box-shadow: 0 12px 25px var(--dash-glow);
 }
@@ -593,8 +617,8 @@
     width: 100%;
     padding: 11px;
     text-align: center;
-    background: linear-gradient(135deg,var(--green),var(--mint));
-    color: var(--bg);
+    background: linear-gradient(135deg, var(--dash-secondary), var(--dash-accent));
+    color: var(--dash-button-text);
     font-size: 11px;
     font-weight: 800;
     border-radius: 9px;
@@ -604,7 +628,7 @@
 .admin-dashboard .report-btn:hover {
     box-shadow: 0 7px 20px var(--dash-glow);
     transform: translateY(-2px);
-    color: var(--bg);
+    color: var(--dash-button-text);
 }
 
 /* FOOTER */
@@ -616,7 +640,7 @@
     padding: 35px 10px 10px;
 }
 
-/* MOBILE OVERLAY */
+/* OVERLAY */
 
 .admin-dashboard .sidebar-overlay {
     display: none;
@@ -735,13 +759,14 @@
     }
 }
 </style>
+{% endblock %}
 
+{% block content %}
 <div class="admin-dashboard">
 
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
     <!-- SIDEBAR -->
-
     <aside class="sidebar" id="sidebar">
 
         <div class="brand">
@@ -752,65 +777,57 @@
         <div class="sidebar-label">MAIN MENU</div>
 
         <a href="#dashboard" class="nav-link active">
-            <span class="nav-icon">⌂</span>
-            Dashboard
+            <span class="nav-icon">⌂</span> Dashboard
         </a>
 
         <a href="#statistics" class="nav-link">
-            <span class="nav-icon">▦</span>
-            Statistics
+            <span class="nav-icon">▦</span> Statistics
         </a>
 
         <a href="#analytics" class="nav-link">
-            <span class="nav-icon">▥</span>
-            Monthly Analytics
+            <span class="nav-icon">▥</span> Monthly Analytics
         </a>
 
         <a href="#course-analytics" class="nav-link">
-            <span class="nav-icon">▤</span>
-            Course Analytics
+            <span class="nav-icon">▤</span> Course Analytics
         </a>
 
         <a href="#recent-activities" class="nav-link">
-            <span class="nav-icon">◷</span>
-            Recent Activities
+            <span class="nav-icon">◷</span> Recent Activities
         </a>
 
         <div class="sidebar-label">MANAGEMENT</div>
 
         <a href="{{ url_for('admin_applications') }}" class="nav-link">
-            <span class="nav-icon">▣</span>
-            Applications
+            <span class="nav-icon">▣</span> Applications
         </a>
 
         <a href="{{ url_for('admin_students') }}" class="nav-link">
-            <span class="nav-icon">♙</span>
-            Students
+            <span class="nav-icon">♙</span> Students
         </a>
 
         <a href="{{ url_for('admin_courses') }}" class="nav-link">
-            <span class="nav-icon">▧</span>
-            Course Management
+            <span class="nav-icon">▧</span> Course Management
+        </a>
+
+        <a href="{{ url_for('admin_fees') }}" class="nav-link">
+            <span class="nav-icon">💰</span> Course Fee Management
         </a>
 
         <a href="{{ url_for('admin_settings') }}" class="nav-link">
-            <span class="nav-icon">⚙️</span>
-            Admin Settings
+            <span class="nav-icon">⚙️</span> Admin Settings
         </a>
 
         <a href="{{ url_for('admin_accounts') }}" class="nav-link">
-            <span class="nav-icon">👥</span>
-            Admin Accounts
+            <span class="nav-icon">👥</span> Admin Accounts
         </a>
 
         <a href="{{ url_for('admin_student_logins') }}" class="nav-link">
-            <span class="nav-icon">📊</span>
-            Student Login Monitoring
+            <span class="nav-icon">📊</span> Student Login Monitoring
         </a>
 
         <a href="#reports" class="nav-link">
-            <span class="nav-icon">▤</span>
-            Reports & Downloads
+            <span class="nav-icon">▤</span> Reports & Downloads
         </a>
 
         <div class="sidebar-bottom">
@@ -821,11 +838,10 @@
     </aside>
 
     <!-- MAIN CONTENT -->
-
     <main class="main">
 
+        <!-- TOPBAR -->
         <section id="dashboard">
-
             <div class="topbar">
 
                 <div class="d-flex align-items-center gap-3">
@@ -860,10 +876,10 @@
 
                     <a href="{{ url_for('admin_profile') }}"
                        class="admin-badge"
-                       title="View Admin Profile"
-                       aria-label="Open Admin Profile">
+                       title="View Admin Profile">
 
                         <span class="admin-avatar">👤</span>
+
                         {{ session.get('admin_username', 'Admin') }}
 
                     </a>
@@ -873,13 +889,10 @@
                     </a>
 
                 </div>
-
             </div>
-
         </section>
 
         <!-- FLASH MESSAGES -->
-
         {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
                 {% for category, message in messages %}
@@ -893,9 +906,7 @@
         {% endwith %}
 
         <!-- INTRO -->
-
         <div class="page-intro">
-
             <div class="eyebrow">OVERVIEW / ADMIN PANEL</div>
 
             <h3>Welcome to ADMITPRO 👋</h3>
@@ -903,11 +914,9 @@
             <p>
                 Monitor applications, manage students and track admission performance.
             </p>
-
         </div>
 
         <!-- STATISTICS -->
-
         <section id="statistics" class="reveal">
 
             <div class="section-heading">
@@ -982,7 +991,6 @@
         </section>
 
         <!-- MONTHLY ANALYTICS -->
-
         <section class="section-card reveal" id="analytics">
 
             <div class="section-heading">
@@ -992,6 +1000,7 @@
                         Application submissions during the last 6 months.
                     </p>
                 </div>
+
                 <span class="admin-badge">Last 6 Months</span>
             </div>
 
@@ -1002,7 +1011,6 @@
         </section>
 
         <!-- COURSE ANALYTICS -->
-
         <section class="section-card reveal" id="course-analytics">
 
             <div class="section-heading">
@@ -1035,7 +1043,6 @@
         </section>
 
         <!-- RECENT ACTIVITIES -->
-
         <section class="section-card reveal" id="recent-activities">
 
             <div class="section-heading">
@@ -1080,23 +1087,16 @@
                                 </div>
 
                                 <div class="activity-meta">
-                                    Application No:
-                                    {{ activity.application_no }}
+                                    Application No: {{ activity.application_no }}
                                 </div>
 
                                 <span class="activity-status
-                                    {% if activity.status == 'Pending' %}
-                                        pending
-                                    {% elif activity.status == 'Approved' %}
-                                        approved
-                                    {% elif activity.status == 'Rejected' %}
-                                        rejected
-                                    {% elif activity.status == 'Under Review' %}
-                                        under-review
+                                    {% if activity.status == 'Pending' %}pending
+                                    {% elif activity.status == 'Approved' %}approved
+                                    {% elif activity.status == 'Rejected' %}rejected
+                                    {% elif activity.status == 'Under Review' %}under-review
                                     {% endif %}">
-
                                     {{ activity.status }}
-
                                 </span>
 
                                 {% if activity.remarks %}
@@ -1130,7 +1130,6 @@
         </section>
 
         <!-- QUICK MANAGEMENT -->
-
         <section class="section-card reveal" id="management">
 
             <div class="section-heading">
@@ -1166,8 +1165,22 @@
                 </div>
 
                 <div class="col-md-6">
+                    <a href="{{ url_for('admin_fees') }}" class="quick-link">
+                        <span>💰 &nbsp; Manage Course Fees</span>
+                        <span class="quick-arrow">→</span>
+                    </a>
+                </div>
+
+                <div class="col-md-6">
                     <a href="{{ url_for('admin_applications', status='Pending') }}" class="quick-link">
                         <span>⏳ &nbsp; Review Pending Applications</span>
+                        <span class="quick-arrow">→</span>
+                    </a>
+                </div>
+
+                <div class="col-md-6">
+                    <a href="{{ url_for('admin_student_logins') }}" class="quick-link">
+                        <span>📊 &nbsp; Student Login Monitoring</span>
                         <span class="quick-arrow">→</span>
                     </a>
                 </div>
@@ -1177,7 +1190,6 @@
         </section>
 
         <!-- PDF REPORTS -->
-
         <section class="section-card reveal" id="reports">
 
             <div class="section-heading">
@@ -1197,7 +1209,9 @@
                         <h5>All Applications</h5>
                         <p>Download complete application records.</p>
                         <a href="{{ url_for('admin_export_pdf', status='all') }}"
-                           class="report-btn">Download PDF</a>
+                           class="report-btn">
+                            Download PDF
+                        </a>
                     </div>
                 </div>
 
@@ -1207,7 +1221,9 @@
                         <h5>Pending Applications</h5>
                         <p>Download applications awaiting review.</p>
                         <a href="{{ url_for('admin_export_pdf', status='pending') }}"
-                           class="report-btn">Download PDF</a>
+                           class="report-btn">
+                            Download PDF
+                        </a>
                     </div>
                 </div>
 
@@ -1217,7 +1233,9 @@
                         <h5>Approved Applications</h5>
                         <p>Download approved admission records.</p>
                         <a href="{{ url_for('admin_export_pdf', status='approved') }}"
-                           class="report-btn">Download PDF</a>
+                           class="report-btn">
+                            Download PDF
+                        </a>
                     </div>
                 </div>
 
@@ -1227,7 +1245,9 @@
                         <h5>Rejected Applications</h5>
                         <p>Download rejected application records.</p>
                         <a href="{{ url_for('admin_export_pdf', status='rejected') }}"
-                           class="report-btn">Download PDF</a>
+                           class="report-btn">
+                            Download PDF
+                        </a>
                     </div>
                 </div>
 
@@ -1236,9 +1256,9 @@
         </section>
 
         <!-- FOOTER -->
-
         <footer class="footer">
-            © 2026 ADMITPRO | College Admission Application and Status Tracking System
+            © 2026 ADMITPRO |
+            College Admission Application and Status Tracking System
             <br>
             Designed for efficient admission management.
         </footer>
@@ -1246,404 +1266,326 @@
     </main>
 
 </div>
+{% endblock %}
 
-<!-- CHART LIBRARY -->
+{% block extra_js %}
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <script>
-/* =====================================
-   MOBILE SIDEBAR
-===================================== */
+document.addEventListener("DOMContentLoaded", function () {
 
-const dashboardRoot = document.querySelector(".admin-dashboard");
+    const root = document.querySelector(".admin-dashboard");
 
-const sidebar = dashboardRoot.querySelector("#sidebar");
-const menuToggle = dashboardRoot.querySelector("#menuToggle");
-const sidebarOverlay = dashboardRoot.querySelector("#sidebarOverlay");
+    if (!root) return;
 
-function openSidebar() {
-    sidebar.classList.add("open");
-    sidebarOverlay.classList.add("show");
-}
+    /* MOBILE SIDEBAR */
 
-function closeSidebar() {
-    sidebar.classList.remove("open");
-    sidebarOverlay.classList.remove("show");
-}
+    const sidebar = root.querySelector("#sidebar");
+    const menuToggle = root.querySelector("#menuToggle");
+    const overlay = root.querySelector("#sidebarOverlay");
 
-if (menuToggle) {
-    menuToggle.addEventListener("click", function () {
-        if (sidebar.classList.contains("open")) {
-            closeSidebar();
-        } else {
-            openSidebar();
-        }
+    function closeSidebar() {
+        sidebar.classList.remove("open");
+        overlay.classList.remove("show");
+    }
+
+    if (menuToggle) {
+        menuToggle.addEventListener("click", function () {
+            sidebar.classList.toggle("open");
+            overlay.classList.toggle("show");
+        });
+    }
+
+    if (overlay) {
+        overlay.addEventListener("click", closeSidebar);
+    }
+
+    root.querySelectorAll(".sidebar .nav-link").forEach(link => {
+        link.addEventListener("click", function () {
+            if (window.innerWidth <= 992) {
+                closeSidebar();
+            }
+        });
     });
-}
 
-if (sidebarOverlay) {
-    sidebarOverlay.addEventListener("click", closeSidebar);
-}
+    /* THEME COLORS */
 
-dashboardRoot.querySelectorAll(".sidebar .nav-link").forEach(link => {
-    link.addEventListener("click", function () {
+    function getDashboardColors() {
 
-        dashboardRoot.querySelectorAll(".sidebar .nav-link").forEach(item => {
-            item.classList.remove("active");
+        const styles = getComputedStyle(document.body);
+        const dashboardStyles = getComputedStyle(root);
+
+        return {
+            text: styles.getPropertyValue("--text").trim() || "#F2FFF8",
+            muted: styles.getPropertyValue("--muted").trim() || "#A5BDB1",
+            accent: dashboardStyles.getPropertyValue("--dash-accent").trim() || "#35D39A",
+            secondary: dashboardStyles.getPropertyValue("--dash-secondary").trim() || "#16A875",
+            grid: "rgba(150,150,150,0.15)"
+        };
+
+    }
+
+    /* CHART DATA FROM FLASK */
+
+    const monthlyLabels = [
+        {% for item in monthly_applications %}
+            {{ item.month | tojson }}{% if not loop.last %},{% endif %}
+        {% endfor %}
+    ];
+
+    const monthlyCounts = [
+        {% for item in monthly_applications %}
+            {{ item.total | tojson }}{% if not loop.last %},{% endif %}
+        {% endfor %}
+    ];
+
+    const courseLabels = [
+        {% for item in course_applications %}
+            {{ item.course_name | tojson }}{% if not loop.last %},{% endif %}
+        {% endfor %}
+    ];
+
+    const courseCounts = [
+        {% for item in course_applications %}
+            {{ item.total | tojson }}{% if not loop.last %},{% endif %}
+        {% endfor %}
+    ];
+
+    const courseIds = [
+        {% for item in course_applications %}
+            {{ item.course_id | tojson }}{% if not loop.last %},{% endif %}
+        {% endfor %}
+    ];
+
+    const applicationCanvas = root.querySelector("#applicationChart");
+    const courseCanvas = root.querySelector("#courseChart");
+
+    let applicationChart = null;
+    let courseChart = null;
+
+    /* MONTHLY CHART */
+
+    function createApplicationChart() {
+
+        if (!applicationCanvas || typeof Chart === "undefined") return;
+
+        const colors = getDashboardColors();
+
+        if (applicationChart) {
+            applicationChart.destroy();
+        }
+
+        applicationChart = new Chart(applicationCanvas, {
+
+            type: "bar",
+
+            data: {
+                labels: monthlyLabels,
+
+                datasets: [{
+                    label: "Applications",
+                    data: monthlyCounts,
+                    backgroundColor: colors.accent + "AA",
+                    borderColor: colors.accent,
+                    borderWidth: 2,
+                    borderRadius: 8,
+                    hoverBackgroundColor: colors.secondary,
+                    maxBarThickness: 55
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: colors.muted,
+                            font: {
+                                family: "Inter",
+                                size: 12
+                            }
+                        }
+                    }
+                },
+
+                scales: {
+                    x: {
+                        ticks: { color: colors.muted },
+                        grid: { display: false }
+                    },
+
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            color: colors.muted,
+                            precision: 0
+                        },
+                        grid: {
+                            color: colors.grid
+                        }
+                    }
+                }
+            }
+
         });
 
-        this.classList.add("active");
-
-        if (window.innerWidth <= 992) {
-            closeSidebar();
-        }
-    });
-});
-
-
-/* =====================================
-   READ CURRENT THEME COLORS
-===================================== */
-
-function getDashboardColors() {
-    const styles = getComputedStyle(document.documentElement);
-
-    return {
-        text: styles.getPropertyValue("--text").trim() || "#F2FFF8",
-        muted: styles.getPropertyValue("--muted").trim() || "#A5BDB1",
-        accent: styles.getPropertyValue("--mint").trim() || "#35D39A",
-        secondary: styles.getPropertyValue("--green").trim() || "#16A875",
-        surface: styles.getPropertyValue("--surface").trim() || "#10251E",
-        grid: "rgba(150,150,150,0.15)"
-    };
-}
-
-
-/* =====================================
-   MONTHLY APPLICATION CHART
-===================================== */
-
-const monthlyLabels = [
-    {% for item in monthly_applications %}
-        {{ item.month | tojson }}{% if not loop.last %},{% endif %}
-    {% endfor %}
-];
-
-const monthlyCounts = [
-    {% for item in monthly_applications %}
-        {{ item.total | tojson }}{% if not loop.last %},{% endif %}
-    {% endfor %}
-];
-
-const applicationCanvas = dashboardRoot.querySelector("#applicationChart");
-
-let applicationChart = null;
-let courseChart = null;
-
-function createApplicationChart() {
-
-    if (!applicationCanvas) return;
-
-    const colors = getDashboardColors();
-
-    if (applicationChart) {
-        applicationChart.destroy();
     }
 
-    applicationChart = new Chart(applicationCanvas, {
+    /* COURSE CHART */
 
-        type: "bar",
+    function createCourseChart() {
 
-        data: {
-            labels: monthlyLabels,
+        if (!courseCanvas || typeof Chart === "undefined") return;
 
-            datasets: [{
-                label: "Applications",
-                data: monthlyCounts,
-                backgroundColor: colors.accent + "AA",
-                borderColor: colors.accent,
-                borderWidth: 2,
-                borderRadius: 8,
-                hoverBackgroundColor: colors.secondary,
-                maxBarThickness: 55
-            }]
-        },
+        const colors = getDashboardColors();
 
-        options: {
+        if (courseChart) {
+            courseChart.destroy();
+        }
 
-            responsive: true,
-            maintainAspectRatio: false,
+        const coursePalette = [
+            colors.accent + "CC",
+            colors.secondary + "CC",
+            colors.accent + "99",
+            colors.secondary + "99",
+            colors.accent + "77",
+            colors.secondary + "77"
+        ];
 
-            plugins: {
-                legend: {
-                    labels: {
-                        color: colors.muted,
-                        font: {
-                            family: "Inter",
-                            size: 12
+        courseChart = new Chart(courseCanvas, {
+
+            type: "bar",
+
+            data: {
+                labels: courseLabels,
+
+                datasets: [{
+                    label: "Applications",
+                    data: courseCounts,
+
+                    backgroundColor: courseCounts.map(
+                        (_, index) => coursePalette[index % coursePalette.length]
+                    ),
+
+                    borderColor: colors.accent,
+                    borderWidth: 1,
+                    borderRadius: 7,
+                    maxBarThickness: 55
+                }]
+            },
+
+            options: {
+
+                responsive: true,
+                maintainAspectRatio: false,
+
+                onClick: function (event, elements) {
+
+                    if (elements.length > 0) {
+
+                        const index = elements[0].index;
+                        const courseId = courseIds[index];
+
+                        if (courseId) {
+                            window.location.href =
+                                "/admin-course-applications/" +
+                                encodeURIComponent(courseId);
+                        }
+
+                    }
+
+                },
+
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: colors.muted
+                        }
+                    }
+                },
+
+                scales: {
+                    x: {
+                        ticks: { color: colors.muted },
+                        grid: { display: false }
+                    },
+
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            color: colors.muted,
+                            precision: 0
+                        },
+                        grid: {
+                            color: colors.grid
                         }
                     }
                 }
-            },
-
-            scales: {
-
-                x: {
-                    ticks: {
-                        color: colors.muted
-                    },
-                    grid: {
-                        display: false
-                    }
-                },
-
-                y: {
-                    beginAtZero: true,
-                    ticks: {
-                        color: colors.muted,
-                        precision: 0
-                    },
-                    grid: {
-                        color: colors.grid
-                    }
-                }
 
             }
 
-        }
+        });
 
-    });
-}
-
-
-/* =====================================
-   COURSE-WISE APPLICATION CHART
-===================================== */
-
-const courseLabels = [
-    {% for item in course_applications %}
-        {{ item.course_name | tojson }}{% if not loop.last %},{% endif %}
-    {% endfor %}
-];
-
-const courseCounts = [
-    {% for item in course_applications %}
-        {{ item.total | tojson }}{% if not loop.last %},{% endif %}
-    {% endfor %}
-];
-
-const courseIds = [
-    {% for item in course_applications %}
-        {{ item.course_id | tojson }}{% if not loop.last %},{% endif %}
-    {% endfor %}
-];
-
-const courseCanvas = dashboardRoot.querySelector("#courseChart");
-
-function createCourseChart() {
-
-    if (!courseCanvas) return;
-
-    const colors = getDashboardColors();
-
-    if (courseChart) {
-        courseChart.destroy();
     }
 
-    courseChart = new Chart(courseCanvas, {
+    /* INITIALIZE CHARTS */
 
-        type: "bar",
-
-        data: {
-            labels: courseLabels,
-
-            datasets: [{
-                label: "Applications",
-                data: courseCounts,
-
-                backgroundColor: [
-                    colors.accent + "CC",
-                    colors.secondary + "CC",
-                    colors.accent + "99",
-                    colors.secondary + "99",
-                    colors.accent + "77",
-                    colors.secondary + "77"
-                ],
-
-                borderColor: colors.accent,
-                borderWidth: 1,
-                borderRadius: 7,
-                maxBarThickness: 55
-            }]
-        },
-
-        options: {
-
-            responsive: true,
-            maintainAspectRatio: false,
-
-            onClick: function (event, elements) {
-
-                if (elements.length > 0) {
-
-                    const index = elements[0].index;
-                    const courseId = courseIds[index];
-
-                    if (courseId) {
-                        window.location.href =
-                            "/admin-course-applications/" + courseId;
-                    }
-
-                }
-
-            },
-
-            plugins: {
-                legend: {
-                    labels: {
-                        color: colors.muted
-                    }
-                }
-            },
-
-            scales: {
-
-                x: {
-                    ticks: {
-                        color: colors.muted
-                    },
-                    grid: {
-                        display: false
-                    }
-                },
-
-                y: {
-                    beginAtZero: true,
-                    ticks: {
-                        color: colors.muted,
-                        precision: 0
-                    },
-                    grid: {
-                        color: colors.grid
-                    }
-                }
-
-            }
-
-        }
-
-    });
-}
-
-createApplicationChart();
-createCourseChart();
-
-
-/* =====================================
-   UPDATE CHART WHEN THEME CHANGES
-===================================== */
-
-const themeObserver = new MutationObserver(function () {
     createApplicationChart();
     createCourseChart();
+
+    /* THEME CHANGE OBSERVER */
+
+    const themeObserver = new MutationObserver(function () {
+        createApplicationChart();
+        createCourseChart();
+    });
+
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ["data-theme"]
+    });
+
+    /* SCROLL REVEAL */
+
+    const revealElements = root.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+
+        const revealObserver = new IntersectionObserver(
+
+            function (entries, observer) {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                        observer.unobserve(entry.target);
+                    }
+
+                });
+
+            },
+
+            { threshold: 0.10 }
+
+        );
+
+        revealElements.forEach(element => {
+            revealObserver.observe(element);
+        });
+
+    } else {
+
+        revealElements.forEach(element => {
+            element.classList.add("visible");
+        });
+
+    }
+
 });
-
-themeObserver.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ["data-theme"]
-});
-
-
-/* =====================================
-   SCROLL REVEAL ANIMATION
-===================================== */
-
-const revealElements = dashboardRoot.querySelectorAll(".reveal");
-
-if ("IntersectionObserver" in window) {
-
-    const revealObserver = new IntersectionObserver(
-        function (entries, observer) {
-
-            entries.forEach(entry => {
-
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("visible");
-                    observer.unobserve(entry.target);
-                }
-
-            });
-
-        },
-        {
-            threshold: 0.10
-        }
-    );
-
-    revealElements.forEach(element => {
-        revealObserver.observe(element);
-    });
-
-} else {
-
-    revealElements.forEach(element => {
-        element.classList.add("visible");
-    });
-
-}
-
-
-/* =====================================
-   ACTIVE SIDEBAR SECTION
-===================================== */
-
-const sections = dashboardRoot.querySelectorAll(
-    "#dashboard, #statistics, #analytics, #course-analytics, #recent-activities, #reports"
-);
-
-if ("IntersectionObserver" in window) {
-
-    const sectionObserver = new IntersectionObserver(
-
-        function (entries) {
-
-            entries.forEach(entry => {
-
-                if (entry.isIntersecting) {
-
-                    const sectionId = entry.target.id;
-
-                    dashboardRoot.querySelectorAll(".sidebar .nav-link").forEach(link => {
-
-                        link.classList.remove("active");
-
-                        const target = link.getAttribute("href");
-
-                        if (target === "#" + sectionId) {
-                            link.classList.add("active");
-                        }
-
-                    });
-
-                }
-
-            });
-
-        },
-
-        {
-            rootMargin: "-25% 0px -65% 0px"
-        }
-
-    );
-
-    sections.forEach(section => {
-        sectionObserver.observe(section);
-    });
-
-}
-
 </script>
 
 {% endblock %}

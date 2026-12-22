@@ -1,60 +1,113 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>{% block title %}College Admission Portal{% endblock %}</title>
+    <title>{% block title %}ADMITPRO | College Admission Portal{% endblock %}</title>
 
-    <!-- APPLY SAVED THEME -->
-    <script>
-        (function () {
-            const savedTheme = localStorage.getItem("admitpro-theme");
-
-            const allowedThemes = [
-                "green", "gold", "darkblue",
-                "purple", "black", "pink"
-            ];
-
-            const theme = allowedThemes.includes(savedTheme)
-                ? savedTheme
-                : "green";
-
-            document.documentElement.setAttribute("data-theme", theme);
-        })();
-    </script>
-
-    <!-- GOOGLE FONT -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- BOOTSTRAP -->
+    <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- BOOTSTRAP ICONS -->
+    <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-    <!-- CUSTOM CSS -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
-        /* =====================================
-           ADMITPRO - SIX THEME SYSTEM
-        ===================================== */
-
         :root {
-            color-scheme: dark;
+            --bg: #081713;
+            --surface: #10251e;
+            --surface-light: #18382d;
+            --text: #f3fff9;
+            --muted: #a8c4b7;
+            --navbar: rgba(8, 23, 19, 0.94);
+            --mint: #35d39a;
+            --green: #18a875;
+            --accent: #8ff0c6;
+            --border: rgba(143, 240, 198, 0.15);
+            --button-text: #04140e;
+            --shadow: rgba(0, 0, 0, 0.25);
         }
 
-        html[data-theme="green"],
-        html[data-theme="gold"],
-        html[data-theme="darkblue"],
-        html[data-theme="purple"],
-        html[data-theme="black"],
-        html[data-theme="pink"] {
-            color-scheme: dark;
+        [data-theme="gold"] {
+            --bg: #171208;
+            --surface: #292012;
+            --surface-light: #3b2c18;
+            --text: #fff8e9;
+            --muted: #c9b995;
+            --navbar: rgba(23, 18, 8, 0.95);
+            --mint: #e8b84d;
+            --green: #b88624;
+            --accent: #ffe09a;
+            --border: rgba(232, 184, 77, 0.2);
+            --button-text: #211504;
+            --shadow: rgba(0, 0, 0, 0.3);
+        }
+
+        [data-theme="darkblue"] {
+            --bg: #081323;
+            --surface: #10243c;
+            --surface-light: #193454;
+            --text: #eff6ff;
+            --muted: #a8bdd6;
+            --navbar: rgba(8, 19, 35, 0.95);
+            --mint: #55aaff;
+            --green: #2879ca;
+            --accent: #9bd0ff;
+            --border: rgba(85, 170, 255, 0.2);
+            --button-text: #061629;
+            --shadow: rgba(0, 0, 0, 0.3);
+        }
+
+        [data-theme="purple"] {
+            --bg: #160d22;
+            --surface: #281638;
+            --surface-light: #39204e;
+            --text: #faf3ff;
+            --muted: #c6afd8;
+            --navbar: rgba(22, 13, 34, 0.95);
+            --mint: #c084fc;
+            --green: #9333ea;
+            --accent: #e0b7ff;
+            --border: rgba(192, 132, 252, 0.2);
+            --button-text: #1c082e;
+            --shadow: rgba(0, 0, 0, 0.3);
+        }
+
+        [data-theme="black"] {
+            --bg: #080808;
+            --surface: #151515;
+            --surface-light: #252525;
+            --text: #f8f8f8;
+            --muted: #aaaaaa;
+            --navbar: rgba(8, 8, 8, 0.96);
+            --mint: #eeeeee;
+            --green: #aaaaaa;
+            --accent: #ffffff;
+            --border: rgba(255, 255, 255, 0.13);
+            --button-text: #080808;
+            --shadow: rgba(0, 0, 0, 0.4);
+        }
+
+        [data-theme="pink"] {
+            --bg: #1d1018;
+            --surface: #321b29;
+            --surface-light: #482539;
+            --text: #fff3f8;
+            --muted: #d6afc0;
+            --navbar: rgba(29, 16, 24, 0.95);
+            --mint: #ff83b5;
+            --green: #dc4e8d;
+            --accent: #ffc0d9;
+            --border: rgba(255, 131, 181, 0.2);
+            --button-text: #2a0a19;
+            --shadow: rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
         }
 
         html {
@@ -62,266 +115,396 @@
         }
 
         body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg);
+            color: var(--text);
             font-family: 'Inter', sans-serif;
-            transition: background-color .3s ease, color .3s ease;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        main {
+            flex: 1;
         }
 
         /* NAVBAR */
-
-        .custom-navbar {
-            border-bottom: 1px solid var(--theme-border, rgba(255,255,255,.12));
-            transition: .3s ease;
+        .main-navbar {
+            background: var(--navbar);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border);
+            padding: 13px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
         }
 
-        .custom-navbar .navbar-brand,
-        .custom-navbar .nav-link {
-            transition: color .3s ease;
+        .navbar-brand {
+            color: var(--mint) !important;
+            font-weight: 800;
+            font-size: 25px;
+            letter-spacing: 1px;
         }
 
-        .brand-highlight {
-            transition: color .3s ease;
+        .navbar-brand span {
+            color: var(--text);
         }
 
-        .nav-apply-btn {
-            display: inline-block;
-            padding: 10px 20px;
-            border-radius: 9px;
-            text-decoration: none;
-            font-weight: 700;
-            transition: .3s ease;
+        .navbar-nav .nav-link {
+            color: var(--muted) !important;
+            font-size: 13px;
+            font-weight: 600;
+            margin: 0 5px;
+            transition: 0.3s;
         }
 
-        .nav-apply-btn:hover {
+        .navbar-nav .nav-link:hover {
+            color: var(--mint) !important;
+        }
+
+        .navbar-toggler {
+            border: 1px solid var(--border);
+        }
+
+        .navbar-toggler-icon {
+            filter: invert(1);
+        }
+
+        .apply-btn {
+            background: var(--mint);
+            color: var(--button-text) !important;
+            border-radius: 8px;
+            padding: 9px 17px !important;
+            font-weight: 800 !important;
+        }
+
+        .apply-btn:hover {
+            background: var(--accent);
             transform: translateY(-2px);
         }
 
-        a {
-            transition: color .3s ease;
+        /* BUTTONS */
+        .btn-theme {
+            background: var(--mint);
+            color: var(--button-text);
+            border: none;
+            border-radius: 8px;
+            padding: 10px 18px;
+            font-weight: 700;
+            transition: 0.3s;
         }
 
-        /* =====================================
-           GLOBAL THEME BUTTON
-        ===================================== */
-
-        #globalThemeControl {
-            display: block !important;
-            visibility: visible !important;
-            opacity: 1 !important;
-            position: fixed !important;
-            right: 22px !important;
-            bottom: 25px !important;
-            z-index: 999999 !important;
-            pointer-events: auto !important;
+        .btn-theme:hover {
+            background: var(--accent);
+            color: var(--button-text);
+            transform: translateY(-2px);
         }
 
-        #globalThemeControl .theme-toggle {
-            position: relative !important;
-            display: flex !important;
-            visibility: visible !important;
-            opacity: 1 !important;
-            align-items: center !important;
-            justify-content: center !important;
-
-            width: 54px !important;
-            height: 54px !important;
-
-            border-radius: 50%;
-            border: 1px solid var(--theme-border, rgba(255,255,255,.15));
-
-            background: var(--surface, #10251E);
-            color: var(--mint, #35D39A);
-
-            font-size: 23px;
-            cursor: pointer;
-
-            box-shadow: 0 5px 22px rgba(0,0,0,.25);
-            transition: .3s ease;
+        /* COMMON CARD */
+        .theme-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            color: var(--text);
+            transition: 0.3s ease;
         }
 
-        #globalThemeControl .theme-toggle:hover {
-            transform: translateY(-4px) rotate(12deg);
-        }
-
-        /* GREEN */
-
-        html[data-theme="green"] .theme-toggle:hover {
-            background: #16A875;
-            color: #FFFFFF;
-        }
-
-        /* GOLD */
-
-        html[data-theme="gold"] .theme-toggle:hover {
-            background: #B77B28;
-            color: #FFFFFF;
-        }
-
-        /* DARK BLUE */
-
-        html[data-theme="darkblue"] .theme-toggle:hover {
-            background: #2878B5;
-            color: #FFFFFF;
-        }
-
-        /* PURPLE */
-
-        html[data-theme="purple"] .theme-toggle:hover {
-            background: #9256C9;
-            color: #FFFFFF;
-        }
-
-        /* BLACK */
-
-        html[data-theme="black"] .theme-toggle:hover {
-            background: #3A3F46;
-            color: #FFFFFF;
-        }
-
-        /* PINK */
-
-        html[data-theme="pink"] .theme-toggle {
-            background: #351525;
-            color: #F28AB8;
-            border-color: rgba(242,138,184,.3);
-        }
-
-        html[data-theme="pink"] .theme-toggle:hover {
-            background: #C04479;
-            color: #FFFFFF;
+        .theme-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--mint);
+            box-shadow: 0 12px 30px var(--shadow);
         }
 
         /* FOOTER */
-
-        .site-footer {
-            transition: .3s ease;
+        .main-footer {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            padding: 25px 15px;
+            text-align: center;
+            color: var(--muted);
+            margin-top: 50px;
         }
 
-        /* FORM CONTROLS */
-
-        .form-control,
-        .form-select {
-            transition: .3s ease;
+        .main-footer strong {
+            color: var(--mint);
         }
 
-        html .form-control,
-        html .form-select {
-            color-scheme: dark;
+        /* THEME CONTROLLER */
+        .theme-controller {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            z-index: 2000;
+        }
+
+        .theme-toggle {
+            width: 52px;
+            height: 52px;
+            border: none;
+            border-radius: 50%;
+            background: var(--mint);
+            color: var(--button-text);
+            font-size: 23px;
+            box-shadow: 0 5px 22px var(--shadow);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(25deg) scale(1.08);
+        }
+
+        .theme-menu {
+            position: absolute;
+            bottom: 65px;
+            right: 0;
+            width: 175px;
+            padding: 12px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            box-shadow: 0 10px 30px var(--shadow);
+            display: none;
+        }
+
+        .theme-menu.show {
+            display: block;
+            animation: themeOpen 0.2s ease;
+        }
+
+        @keyframes themeOpen {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .theme-option {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            color: var(--text);
+            text-align: left;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .theme-option:hover {
+            background: var(--surface-light);
+        }
+
+        .theme-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .color-green { background: #35d39a; }
+        .color-gold { background: #e8b84d; }
+        .color-darkblue { background: #55aaff; }
+        .color-purple { background: #c084fc; }
+        .color-black { background: #eeeeee; }
+        .color-pink { background: #ff83b5; }
+
+        /* ALERTS */
+        .alert {
+            border-radius: 10px;
         }
 
         /* RESPONSIVE */
-
-        @media(max-width: 600px) {
-            #globalThemeControl {
-                right: 15px !important;
-                bottom: 15px !important;
+        @media (max-width: 991px) {
+            .navbar-nav {
+                padding-top: 12px;
             }
 
-            #globalThemeControl .theme-toggle {
-                width: 47px !important;
-                height: 47px !important;
+            .navbar-nav .nav-link {
+                padding: 10px 5px;
+            }
+
+            .apply-btn {
+                display: inline-block;
+                width: fit-content;
+                margin-top: 8px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .navbar-brand {
+                font-size: 21px;
+            }
+
+            .theme-controller {
+                right: 15px;
+                bottom: 15px;
+            }
+
+            .theme-toggle {
+                width: 46px;
+                height: 46px;
             }
         }
     </style>
+
+    {% block extra_css %}{% endblock %}
 </head>
 
-<body>
-    <!-- <h1 style="color:red !important; position:fixed; top:100px; left:20px; z-index:999999;">
-    BASE TEMPLATE TEST
-</h1> -->
+<body data-theme="green">
 
     <!-- NAVBAR -->
-    {% if request.endpoint != 'student_dashboard' %}
+    {% if not request.endpoint or
+          (not request.endpoint.startswith('admin_')
+          and request.endpoint != 'student_dashboard') %}
 
-    <nav class="navbar navbar-expand-lg navbar-dark custom-navbar">
+    <nav class="navbar navbar-expand-lg main-navbar">
         <div class="container">
 
-            <a class="navbar-brand" href="/">
-                <span class="brand-icon">✦</span>
-                ADMIT<span class="brand-highlight">PRO</span>
+            <a class="navbar-brand" href="{{ url_for('home') }}">
+                ADMIT<span>PRO</span>
             </a>
 
             <button class="navbar-toggler" type="button"
-                    data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                    data-bs-toggle="collapse"
+                    data-bs-target="#mainNavbar"
+                    aria-controls="mainNavbar"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
             <div class="collapse navbar-collapse" id="mainNavbar">
-                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+
+                <ul class="navbar-nav ms-auto align-items-lg-center">
 
                     <li class="nav-item">
-                        <a class="nav-link" href="/">Home</a>
+                        <a class="nav-link" href="{{ url_for('home') }}">
+                            <i class="bi bi-house"></i> Home
+                        </a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ url_for('login') }}">Student Login</a>
+                        <a class="nav-link" href="{{ url_for('student_login') }}">
+                            <i class="bi bi-person"></i> Student Login
+                        </a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ url_for('admin_login') }}">Admin</a>
+                        <a class="nav-link" href="{{ url_for('admin_login') }}">
+                            <i class="bi bi-shield-lock"></i> Admin
+                        </a>
                     </li>
 
                     <li class="nav-item">
-                        <a href="{{ url_for('register') }}" class="nav-apply-btn">
-                            Apply Now ↗
+                        <a class="nav-link apply-btn" href="{{ url_for('register') }}">
+                            Apply Now <i class="bi bi-arrow-right"></i>
                         </a>
                     </li>
 
                 </ul>
+
             </div>
         </div>
     </nav>
 
     {% endif %}
 
-    <!-- PAGE CONTENT -->
+    <!-- FLASH MESSAGES -->
     <main>
+        <div class="container mt-3">
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }} alert-dismissible fade show"
+                             role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close"
+                                    data-bs-dismiss="alert"
+                                    aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+        </div>
+
         {% block content %}{% endblock %}
     </main>
 
     <!-- FOOTER -->
-    {% if request.endpoint != 'student_dashboard' %}
+    {% if not request.endpoint or
+          (not request.endpoint.startswith('admin_')
+          and request.endpoint != 'student_dashboard') %}
 
-    <footer class="site-footer">
+    <footer class="main-footer">
         <div class="container">
-            <p>© 2026 ADMITPRO · College Admission Portal</p>
+            <p class="mb-1">
+                © 2026 <strong>ADMITPRO</strong>. All Rights Reserved.
+            </p>
+            <small>Empowering Your Future Through Education.</small>
         </div>
     </footer>
 
     {% endif %}
 
-    <!-- GLOBAL THEME BUTTON -->
-    <div id="globalThemeControl">
-        <button
-            type="button"
-            class="theme-toggle"
-            id="themeToggle"
-            aria-label="Switch Theme"
-            title="Switch Theme"
-        >
-            <i class="bi bi-palette-fill" id="themeIcon"></i>
+    <!-- THEME CONTROLLER -->
+    <div class="theme-controller">
+
+        <div class="theme-menu" id="themeMenu">
+
+            <button class="theme-option" onclick="changeTheme('green')">
+                <span class="theme-color color-green"></span> Green
+            </button>
+
+            <button class="theme-option" onclick="changeTheme('gold')">
+                <span class="theme-color color-gold"></span> Gold
+            </button>
+
+            <button class="theme-option" onclick="changeTheme('darkblue')">
+                <span class="theme-color color-darkblue"></span> Dark Blue
+            </button>
+
+            <button class="theme-option" onclick="changeTheme('purple')">
+                <span class="theme-color color-purple"></span> Purple
+            </button>
+
+            <button class="theme-option" onclick="changeTheme('black')">
+                <span class="theme-color color-black"></span> Black
+            </button>
+
+            <button class="theme-option" onclick="changeTheme('pink')">
+                <span class="theme-color color-pink"></span> Pink
+            </button>
+
+        </div>
+
+        <button class="theme-toggle" id="themeToggle"
+                title="Change Theme"
+                aria-label="Change Theme">
+            <i class="bi bi-palette-fill"></i>
         </button>
+
     </div>
 
-    <!-- BOOTSTRAP JS -->
+    <!-- SCRIPTS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-    <!-- GSAP -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-
-    <!-- CUSTOM JS -->
-    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
-
-    <!-- SIX THEME CONTROLLER -->
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
+        const THEME_KEY = "admitpro-theme";
 
-            const toggleButton = document.getElementById("themeToggle");
-            const themeIcon = document.getElementById("themeIcon");
-
-            if (!toggleButton || !themeIcon) return;
-
-            const themes = [
+        function changeTheme(theme) {
+            const allowedThemes = [
                 "green",
                 "gold",
                 "darkblue",
@@ -330,60 +513,47 @@
                 "pink"
             ];
 
-            const themeNames = {
-                green: "Emerald Green",
-                gold: "Sunset Gold",
-                darkblue: "Midnight Blue",
-                purple: "Royal Purple",
-                black: "Matte Black",
-                pink: "Rose Pink"
-            };
-
-            function updateTheme() {
-
-                const currentTheme =
-                    document.documentElement.getAttribute("data-theme") || "green";
-
-                const currentIndex = themes.indexOf(currentTheme);
-                const safeIndex = currentIndex === -1 ? 0 : currentIndex;
-
-                const nextIndex = (safeIndex + 1) % themes.length;
-                const nextTheme = themes[nextIndex];
-
-                toggleButton.title =
-                    "Current: " + themeNames[currentTheme] +
-                    " | Switch to " + themeNames[nextTheme];
-
-                toggleButton.setAttribute(
-                    "aria-label",
-                    "Switch to " + themeNames[nextTheme]
-                );
-
-                themeIcon.className = "bi bi-palette-fill";
+            if (!allowedThemes.includes(theme)) {
+                theme = "green";
             }
 
-            updateTheme();
+            document.body.setAttribute("data-theme", theme);
+            localStorage.setItem(THEME_KEY, theme);
 
-            toggleButton.addEventListener("click", function () {
+            const menu = document.getElementById("themeMenu");
 
-                const currentTheme =
-                    document.documentElement.getAttribute("data-theme") || "green";
+            if (menu) {
+                menu.classList.remove("show");
+            }
+        }
 
-                const currentIndex = themes.indexOf(currentTheme);
-                const safeIndex = currentIndex === -1 ? 0 : currentIndex;
+        document.addEventListener("DOMContentLoaded", function () {
 
-                const nextIndex = (safeIndex + 1) % themes.length;
-                const newTheme = themes[nextIndex];
+            const savedTheme = localStorage.getItem(THEME_KEY) || "green";
+            changeTheme(savedTheme);
 
-                document.documentElement.setAttribute("data-theme", newTheme);
+            const toggle = document.getElementById("themeToggle");
+            const menu = document.getElementById("themeMenu");
 
-                localStorage.setItem("admitpro-theme", newTheme);
+            if (toggle && menu) {
+                toggle.addEventListener("click", function (event) {
+                    event.stopPropagation();
+                    menu.classList.toggle("show");
+                });
 
-                updateTheme();
-            });
+                menu.addEventListener("click", function (event) {
+                    event.stopPropagation();
+                });
+
+                document.addEventListener("click", function () {
+                    menu.classList.remove("show");
+                });
+            }
 
         });
     </script>
+
+    {% block extra_js %}{% endblock %}
 
 </body>
 </html>
