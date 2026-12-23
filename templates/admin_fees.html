@@ -1,0 +1,291 @@
+
+{% extends "base.html" %}
+
+{% block title %}Course Fees | ADMITPRO{% endblock %}
+
+{% block content %}
+
+<style>
+.fees-page {
+    min-height: 100vh;
+    padding: 45px 20px;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.fees-container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.fees-heading {
+    margin-bottom: 30px;
+}
+
+.fees-heading h1 {
+    font-size: clamp(28px, 4vw, 38px);
+    font-weight: 800;
+    color: var(--text);
+}
+
+.fees-heading h1 span {
+    color: var(--accent);
+}
+
+.fees-heading p {
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+.fees-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.fee-summary-card {
+    padding: 23px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.fee-summary-card h3 {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.fee-summary-card strong {
+    color: var(--accent);
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.fees-table-card {
+    padding: 25px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+.fees-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.fees-toolbar h2 {
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.fees-search {
+    max-width: 320px;
+    width: 100%;
+    padding: 11px 15px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+}
+
+.fees-search:focus {
+    border-color: var(--accent);
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+.fees-table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+}
+
+.fees-table th {
+    background: var(--navbar);
+    color: var(--accent);
+    padding: 15px 12px;
+    text-align: left;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.fees-table td {
+    padding: 16px 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    font-size: 14px;
+}
+
+.fees-table tbody tr:hover {
+    background: var(--surface-light);
+}
+
+.course-name {
+    font-weight: 700;
+}
+
+.course-code {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.total-fee {
+    color: var(--accent) !important;
+    font-weight: 800;
+}
+
+.fee-empty {
+    text-align: center;
+    padding: 35px !important;
+    color: var(--muted) !important;
+}
+
+@media(max-width:600px) {
+    .fees-page {
+        padding: 30px 12px;
+    }
+
+    .fees-table-card {
+        padding: 15px;
+    }
+}
+</style>
+
+<section class="fees-page">
+    <div class="fees-container">
+
+        <div class="fees-heading">
+            <h1>Course <span>Fees</span></h1>
+            <p>View and monitor course-wise fee structures.</p>
+        </div>
+
+        <div class="fees-summary">
+
+            <div class="fee-summary-card">
+                <h3>Total Courses</h3>
+                <strong>{{ courses|length }}</strong>
+            </div>
+
+            <div class="fee-summary-card">
+                <h3>Fee Management</h3>
+                <strong>Active</strong>
+            </div>
+
+        </div>
+
+        <div class="fees-table-card">
+
+            <div class="fees-toolbar">
+                <h2>Course Fee Details</h2>
+
+                <input
+                    type="text"
+                    id="feeSearch"
+                    class="fees-search"
+                    placeholder="Search course..."
+                    onkeyup="searchFees()"
+                >
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="fees-table">
+
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Course</th>
+                            <th>Course Code</th>
+                            <th>Tuition Fee</th>
+                            <th>Admission Fee</th>
+                            <th>Other Fee</th>
+                            <th>Total Fee</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="feesTableBody">
+
+                        {% for course in courses %}
+
+                        <tr>
+                            <td>{{ loop.index }}</td>
+
+                            <td class="course-name">
+                                {{ course.course_name }}
+                            </td>
+
+                            <td class="course-code">
+                                {{ course.course_code or '-' }}
+                            </td>
+
+                            <td>
+                                ₹{{ "%.2f"|format(course.tuition_fee or 0) }}
+                            </td>
+
+                            <td>
+                                ₹{{ "%.2f"|format(course.admission_fee or 0) }}
+                            </td>
+
+                            <td>
+                                ₹{{ "%.2f"|format(course.other_fee or 0) }}
+                            </td>
+
+                            <td class="total-fee">
+                                ₹{{ "%.2f"|format(course.total_fee or 0) }}
+                            </td>
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="7" class="fee-empty">
+                                No course fee details available.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<script>
+function searchFees() {
+
+    const input = document.getElementById("feeSearch");
+    const filter = input.value.toLowerCase();
+
+    const rows = document.querySelectorAll(
+        "#feesTableBody tr"
+    );
+
+    rows.forEach(row => {
+
+        const text = row.textContent.toLowerCase();
+
+        row.style.display = text.includes(filter)
+            ? ""
+            : "none";
+
+    });
+}
+</script>
+
+{% endblock %}

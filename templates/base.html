@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,8 +16,31 @@
     <!-- Google Font -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+    <script>
+        // Apply saved theme before page rendering
+        (function () {
+            const savedTheme = localStorage.getItem("admitpro-theme") || "green";
+            document.documentElement.setAttribute("data-theme", savedTheme);
+        })();
+    </script>
+
     <style>
         :root {
+            --bg: #081713;
+            --surface: #10251e;
+            --surface-light: #18382d;
+            --text: #f3fff9;
+            --muted: #a8c4b7;
+            --navbar: rgba(8, 23, 19, 0.94);
+            --mint: #35d39a;
+            --green: #18a875;
+            --accent: #8ff0c6;
+            --border: rgba(143, 240, 198, 0.15);
+            --button-text: #04140e;
+            --shadow: rgba(0, 0, 0, 0.25);
+        }
+
+        [data-theme="green"] {
             --bg: #081713;
             --surface: #10251e;
             --surface-light: #18382d;
@@ -112,6 +136,7 @@
 
         html {
             scroll-behavior: smooth;
+            background: var(--bg);
         }
 
         body {
@@ -122,7 +147,7 @@
             background: var(--bg);
             color: var(--text);
             font-family: 'Inter', sans-serif;
-            transition: background 0.3s ease, color 0.3s ease;
+            transition: background 0.35s ease, color 0.35s ease;
         }
 
         main {
@@ -130,6 +155,7 @@
         }
 
         /* NAVBAR */
+
         .main-navbar {
             background: var(--navbar);
             backdrop-filter: blur(18px);
@@ -185,6 +211,7 @@
         }
 
         /* BUTTONS */
+
         .btn-theme {
             background: var(--mint);
             color: var(--button-text);
@@ -202,6 +229,7 @@
         }
 
         /* COMMON CARD */
+
         .theme-card {
             background: var(--surface);
             border: 1px solid var(--border);
@@ -217,6 +245,7 @@
         }
 
         /* FOOTER */
+
         .main-footer {
             background: var(--surface);
             border-top: 1px solid var(--border);
@@ -230,100 +259,67 @@
             color: var(--mint);
         }
 
-        /* THEME CONTROLLER */
+        /* GLOBAL THEME BUTTON */
+
         .theme-controller {
             position: fixed;
             right: 22px;
             bottom: 22px;
-            z-index: 2000;
+            z-index: 99999;
         }
 
         .theme-toggle {
-            width: 52px;
-            height: 52px;
-            border: none;
+            width: 54px;
+            height: 54px;
+            border: 1px solid var(--border);
             border-radius: 50%;
             background: var(--mint);
             color: var(--button-text);
             font-size: 23px;
             box-shadow: 0 5px 22px var(--shadow);
             cursor: pointer;
-            transition: 0.3s;
+            transition: 0.3s ease;
         }
 
         .theme-toggle:hover {
             transform: rotate(25deg) scale(1.08);
+            background: var(--accent);
         }
 
-        .theme-menu {
+        .theme-toggle:active {
+            transform: scale(0.92);
+        }
+
+        .theme-name {
             position: absolute;
-            bottom: 65px;
-            right: 0;
-            width: 175px;
-            padding: 12px;
+            right: 65px;
+            top: 50%;
+            transform: translateY(-50%);
             background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 13px;
-            box-shadow: 0 10px 30px var(--shadow);
-            display: none;
-        }
-
-        .theme-menu.show {
-            display: block;
-            animation: themeOpen 0.2s ease;
-        }
-
-        @keyframes themeOpen {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .theme-option {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 9px;
-            border: none;
-            border-radius: 8px;
-            background: transparent;
             color: var(--text);
-            text-align: left;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
+            border: 1px solid var(--border);
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.2s;
         }
 
-        .theme-option:hover {
-            background: var(--surface-light);
+        .theme-controller:hover .theme-name {
+            opacity: 1;
         }
-
-        .theme-color {
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            display: inline-block;
-        }
-
-        .color-green { background: #35d39a; }
-        .color-gold { background: #e8b84d; }
-        .color-darkblue { background: #55aaff; }
-        .color-purple { background: #c084fc; }
-        .color-black { background: #eeeeee; }
-        .color-pink { background: #ff83b5; }
 
         /* ALERTS */
+
         .alert {
             border-radius: 10px;
         }
 
         /* RESPONSIVE */
+
         @media (max-width: 991px) {
             .navbar-nav {
                 padding-top: 12px;
@@ -351,18 +347,20 @@
             }
 
             .theme-toggle {
-                width: 46px;
-                height: 46px;
+                width: 47px;
+                height: 47px;
             }
         }
+
     </style>
 
     {% block extra_css %}{% endblock %}
 </head>
 
-<body data-theme="green">
+<body>
 
     <!-- NAVBAR -->
+
     {% if not request.endpoint or
           (not request.endpoint.startswith('admin_')
           and request.endpoint != 'student_dashboard') %}
@@ -380,7 +378,9 @@
                     aria-controls="mainNavbar"
                     aria-expanded="false"
                     aria-label="Toggle navigation">
+
                 <span class="navbar-toggler-icon"></span>
+
             </button>
 
             <div class="collapse navbar-collapse" id="mainNavbar">
@@ -420,6 +420,7 @@
     {% endif %}
 
     <!-- FLASH MESSAGES -->
+
     <main>
         <div class="container mt-3">
 
@@ -428,10 +429,13 @@
                     {% for category, message in messages %}
                         <div class="alert alert-{{ category }} alert-dismissible fade show"
                              role="alert">
+
                             {{ message }}
+
                             <button type="button" class="btn-close"
                                     data-bs-dismiss="alert"
                                     aria-label="Close"></button>
+
                         </div>
                     {% endfor %}
                 {% endif %}
@@ -443,68 +447,56 @@
     </main>
 
     <!-- FOOTER -->
+
     {% if not request.endpoint or
           (not request.endpoint.startswith('admin_')
           and request.endpoint != 'student_dashboard') %}
 
     <footer class="main-footer">
         <div class="container">
+
             <p class="mb-1">
                 © 2026 <strong>ADMITPRO</strong>. All Rights Reserved.
             </p>
+
             <small>Empowering Your Future Through Education.</small>
+
         </div>
     </footer>
 
     {% endif %}
 
-    <!-- THEME CONTROLLER -->
+    <!-- GLOBAL THEME BUTTON -->
+
     <div class="theme-controller">
 
-        <div class="theme-menu" id="themeMenu">
+        <span class="theme-name" id="themeName">Green Theme</span>
 
-            <button class="theme-option" onclick="changeTheme('green')">
-                <span class="theme-color color-green"></span> Green
-            </button>
-
-            <button class="theme-option" onclick="changeTheme('gold')">
-                <span class="theme-color color-gold"></span> Gold
-            </button>
-
-            <button class="theme-option" onclick="changeTheme('darkblue')">
-                <span class="theme-color color-darkblue"></span> Dark Blue
-            </button>
-
-            <button class="theme-option" onclick="changeTheme('purple')">
-                <span class="theme-color color-purple"></span> Purple
-            </button>
-
-            <button class="theme-option" onclick="changeTheme('black')">
-                <span class="theme-color color-black"></span> Black
-            </button>
-
-            <button class="theme-option" onclick="changeTheme('pink')">
-                <span class="theme-color color-pink"></span> Pink
-            </button>
-
-        </div>
-
-        <button class="theme-toggle" id="themeToggle"
+        <button class="theme-toggle"
+                id="themeToggle"
+                type="button"
                 title="Change Theme"
                 aria-label="Change Theme">
+
             <i class="bi bi-palette-fill"></i>
+
         </button>
 
     </div>
 
-    <!-- SCRIPTS -->
+    <!-- BOOTSTRAP JS -->
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-    <script>
-        const THEME_KEY = "admitpro-theme";
+    <!-- GLOBAL SIX THEME SYSTEM -->
 
-        function changeTheme(theme) {
-            const allowedThemes = [
+    <script>
+
+        (function () {
+
+            const THEME_KEY = "admitpro-theme";
+
+            const themes = [
                 "green",
                 "gold",
                 "darkblue",
@@ -513,44 +505,90 @@
                 "pink"
             ];
 
-            if (!allowedThemes.includes(theme)) {
-                theme = "green";
+            const themeNames = {
+                green: "Green Theme",
+                gold: "Gold Theme",
+                darkblue: "Dark Blue Theme",
+                purple: "Purple Theme",
+                black: "Black Theme",
+                pink: "Pink Theme"
+            };
+
+            function applyTheme(theme) {
+
+                if (!themes.includes(theme)) {
+                    theme = "green";
+                }
+
+                document.documentElement.setAttribute(
+                    "data-theme",
+                    theme
+                );
+
+                document.body.setAttribute(
+                    "data-theme",
+                    theme
+                );
+
+                localStorage.setItem(
+                    THEME_KEY,
+                    theme
+                );
+
+                const nameElement = document.getElementById("themeName");
+
+                if (nameElement) {
+                    nameElement.textContent = themeNames[theme];
+                }
+
             }
 
-            document.body.setAttribute("data-theme", theme);
-            localStorage.setItem(THEME_KEY, theme);
+            function nextTheme() {
 
-            const menu = document.getElementById("themeMenu");
+                const currentTheme =
+                    document.documentElement.getAttribute("data-theme")
+                    || "green";
 
-            if (menu) {
-                menu.classList.remove("show");
-            }
-        }
+                let currentIndex = themes.indexOf(currentTheme);
 
-        document.addEventListener("DOMContentLoaded", function () {
+                if (currentIndex === -1) {
+                    currentIndex = 0;
+                }
 
-            const savedTheme = localStorage.getItem(THEME_KEY) || "green";
-            changeTheme(savedTheme);
+                const nextIndex =
+                    (currentIndex + 1) % themes.length;
 
-            const toggle = document.getElementById("themeToggle");
-            const menu = document.getElementById("themeMenu");
+                applyTheme(themes[nextIndex]);
 
-            if (toggle && menu) {
-                toggle.addEventListener("click", function (event) {
-                    event.stopPropagation();
-                    menu.classList.toggle("show");
-                });
-
-                menu.addEventListener("click", function (event) {
-                    event.stopPropagation();
-                });
-
-                document.addEventListener("click", function () {
-                    menu.classList.remove("show");
-                });
             }
 
-        });
+            // Load saved theme
+
+            const savedTheme =
+                localStorage.getItem(THEME_KEY) || "green";
+
+            applyTheme(savedTheme);
+
+            // One click = next theme
+
+            document.addEventListener("DOMContentLoaded", function () {
+
+                const themeToggle =
+                    document.getElementById("themeToggle");
+
+                if (themeToggle) {
+
+                    themeToggle.addEventListener(
+                        "click",
+                        nextTheme
+                    );
+
+                }
+
+            });
+
+        })();
+
     </script>
 
     {% block extra_js %}{% endblock %}

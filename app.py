@@ -206,7 +206,7 @@ def register():
                     password_hash,
                     must_change_password
                 )
-                VALUES (%s, %s, %s, %s, %s, %s, TRUE)
+                VALUES (%s, %s, %s, %s, %s, %s, FALSE)
             """, (
                 application_no,
                 full_name,
@@ -304,93 +304,105 @@ def register():
 @app.route("/student-login", methods=["GET", "POST"])
 def student_login():
 
-    if "student_id" in session:
-        return redirect(url_for("student_dashboard"))
+    # GET request: display login page
+    if request.method == "GET":
 
-    if request.method == "POST":
-
-        application_no = request.form.get(
-            "application_no", ""
-        ).strip()
-
-        password = request.form.get("password", "")
-
-        if not application_no or not password:
-            return render_template(
-                "student_login.html",
-                error="Please enter Application Number and Password."
-            )
-
-        connection = None
-        cursor = None
-
-        try:
-            connection = get_db_connection()
-            cursor = connection.cursor(dictionary=True)
-
-            cursor.execute("""
-                SELECT
-                    student_id,
-                    application_no,
-                    full_name,
-                    password_hash,
-                    must_change_password
-                FROM students
-                WHERE application_no = %s
-            """, (application_no,))
-
-            student = cursor.fetchone()
-
-            if not student or not check_password_hash(
-                student["password_hash"], password
-            ):
-                return render_template(
-                    "student_login.html",
-                    error="Invalid Application Number or Password."
-                )
-
-            session.clear()
-
-            session["student_id"] = student["student_id"]
-            session["student_name"] = student["full_name"]
-            session["must_change_password"] = bool(
-                student["must_change_password"]
-            )
-
-            cursor.execute("""
-                INSERT INTO student_login_activity
-                    (student_id, login_time, is_active)
-                VALUES (%s, CURRENT_TIMESTAMP, TRUE)
-            """, (student["student_id"],))
-
-            connection.commit()
-
-            session["student_login_id"] = cursor.lastrowid
-
-            if session["must_change_password"]:
-                return redirect(url_for("change_password"))
-
+        if "student_id" in session:
             return redirect(url_for("student_dashboard"))
 
-        except Error:
-            if connection:
-                connection.rollback()
+        error = session.pop("login_error", None)
 
-            app.logger.exception("Student login error")
+        return render_template(
+            "student_login.html",
+            error=error
+        )
 
-            return render_template(
-                "student_login.html",
-                error="Login failed. Please try again."
+    # POST request: process login
+    application_no = request.form.get(
+        "application_no", ""
+    ).strip()
+
+    password = request.form.get("password", "")
+
+    if not application_no or not password:
+        session["login_error"] = (
+            "Please enter Application Number and Password."
+        )
+        return redirect(url_for("student_login"))
+
+    connection = None
+    cursor = None
+
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor(dictionary=True)
+
+        cursor.execute("""
+            SELECT
+                student_id,
+                application_no,
+                full_name,
+                password_hash
+            FROM students
+            WHERE application_no = %s
+        """, (application_no,))
+
+        student = cursor.fetchone()
+
+        # Verify login credentials
+        if (
+            not student
+            or not check_password_hash(
+                student["password_hash"],
+                password
             )
+        ):
+            session["login_error"] = (
+                "Invalid Application Number or Password."
+            )
+            return redirect(url_for("student_login"))
 
-        finally:
-            if cursor:
-                cursor.close()
+        # Clear old session after successful verification
+        session.clear()
 
-            if connection and connection.is_connected():
-                connection.close()
+        session["student_id"] = student["student_id"]
+        session["student_name"] = student["full_name"]
+        session["must_change_password"] = False
 
-    return render_template("student_login.html")
+        cursor.execute("""
+            INSERT INTO student_login_activity
+                (student_id, login_time, is_active)
+            VALUES (%s, CURRENT_TIMESTAMP, TRUE)
+        """, (student["student_id"],))
+
+        connection.commit()
+
+        session["student_login_id"] = cursor.lastrowid
+
+        return redirect(url_for("student_dashboard"))
+
+    except Error:
+
+        if connection:
+            connection.rollback()
+
+        app.logger.exception("Student login error")
+
+        session["login_error"] = (
+            "Login failed. Please try again."
+        )
+
+        return redirect(url_for("student_login"))
+
+    finally:
+
+        if cursor:
+            cursor.close()
+
+        if connection and connection.is_connected():
+            connection.close()
+
+
 
 # ==========================================
 # FIRST LOGIN PASSWORD CHANGE
@@ -618,10 +630,8 @@ def reset_password():
 def student_dashboard():
 
     if "student_id" not in session:
-        return redirect(url_for("login"))
+        return redirect(url_for("student_login"))
 
-    if session.get("must_change_password"):
-        return redirect(url_for("change_password"))
 
     connection = None
     cursor = None
@@ -670,7 +680,7 @@ def student_dashboard():
 
         if not application_details:
             session.clear()
-            return redirect(url_for("login"))
+            return redirect(url_for("student_login"))
 
         student_profile = {
             "student_id": application_details["student_id"],
@@ -757,7 +767,7 @@ def student_dashboard():
 def student_profile_page():
 
     if "student_id" not in session:
-        return redirect(url_for("login"))
+        return redirect(url_for("student_login"))
 
     if session.get("must_change_password"):
         return redirect(url_for("change_password"))
@@ -795,7 +805,7 @@ def student_profile_page():
 
         if not profile:
             session.clear()
-            return redirect(url_for("login"))
+            return redirect(url_for("student_login"))
 
         return render_template(
             "student_profile.html",
@@ -824,7 +834,7 @@ def student_profile_page():
 def student_save_profile():
 
     if "student_id" not in session:
-        return redirect(url_for("login"))
+        return redirect(url_for("student_login"))
 
     if session.get("must_change_password"):
         return redirect(url_for("change_password"))
@@ -893,7 +903,7 @@ def student_save_profile():
 def student_upload_photo():
 
     if "student_id" not in session:
-        return redirect(url_for("login"))
+        return redirect(url_for("student_login"))
 
     if session.get("must_change_password"):
         return redirect(url_for("change_password"))
@@ -1001,7 +1011,7 @@ def student_upload_photo():
 def student_download_receipt():
 
     if "student_id" not in session:
-        return redirect(url_for("login"))
+        return redirect(url_for("student_login"))
 
     if session.get("must_change_password"):
         return redirect(url_for("change_password"))
@@ -1204,7 +1214,7 @@ def student_download_receipt():
 def student_update_profile():
 
     if "student_id" not in session:
-        return redirect(url_for("login"))
+        return redirect(url_for("student_login"))
 
     if session.get("must_change_password"):
         return redirect(url_for("change_password"))
@@ -1589,6 +1599,87 @@ def admin_dashboard():
         rejected_applications = cursor.fetchone()["total"]
 
         # =====================================
+        # TOTAL COURSES
+        # =====================================
+        cursor.execute("""
+            SELECT COUNT(*) AS total
+            FROM courses
+        """)
+        total_courses = cursor.fetchone()["total"]
+
+        # =====================================
+        # ESTIMATED REVENUE
+        # =====================================
+        cursor.execute("""
+            SELECT
+                COALESCE(
+                    SUM(
+                        COALESCE(c.tuition_fee, 0) +
+                        COALESCE(c.admission_fee, 0) +
+                        COALESCE(c.other_fee, 0)
+                    ),
+                    0
+                ) AS estimated_revenue
+            FROM applications a
+            INNER JOIN courses c
+                ON a.course_id = c.course_id
+            WHERE a.status = 'Approved'
+        """)
+
+        estimated_revenue = cursor.fetchone()["estimated_revenue"]
+
+        # =====================================
+        # ADMISSION SUCCESS RATE
+        # =====================================
+        if total_applications > 0:
+            admission_success_rate = round(
+                (approved_applications / total_applications) * 100,
+                1
+            )
+        else:
+            admission_success_rate = 0
+
+        # =====================================
+        # AVAILABLE SEATS
+        # =====================================
+        cursor.execute("""
+            SELECT
+                COALESCE(
+                    SUM(
+                        GREATEST(
+                            COALESCE(c.seats, 0) -
+                            COALESCE(a.approved_count, 0),
+                            0
+                        )
+                    ),
+                    0
+                ) AS available_seats
+            FROM courses c
+            LEFT JOIN (
+                SELECT
+                    course_id,
+                    COUNT(*) AS approved_count
+                FROM applications
+                WHERE status = 'Approved'
+                GROUP BY course_id
+            ) a
+                ON c.course_id = a.course_id
+        """)
+
+        available_seats = cursor.fetchone()["available_seats"]
+
+        # =====================================
+        # TODAY'S APPLICATIONS
+        # =====================================
+        cursor.execute("""
+            SELECT COUNT(*) AS total
+            FROM applications
+            WHERE DATE(submitted_at) = CURDATE()
+        """)
+
+        today_applications = cursor.fetchone()["total"]
+
+        # =====================================
         # MONTHLY APPLICATION STATISTICS
         # =====================================
         cursor.execute("""
@@ -1608,6 +1699,68 @@ def admin_dashboard():
         """)
 
         monthly_applications = cursor.fetchall()
+
+        # =====================================
+        # CURRENT MONTH ADMISSION STATUS
+        # =====================================
+        cursor.execute("""
+            SELECT
+                COUNT(*) AS total,
+
+                COALESCE(SUM(CASE
+                    WHEN status = 'Approved' THEN 1
+                    ELSE 0
+                END), 0) AS approved,
+
+                COALESCE(SUM(CASE
+                    WHEN status = 'Pending' THEN 1
+                    ELSE 0
+                END), 0) AS pending,
+
+                COALESCE(SUM(CASE
+                    WHEN status = 'Rejected' THEN 1
+                    ELSE 0
+                END), 0) AS rejected
+
+            FROM applications
+
+            WHERE submitted_at >= DATE_FORMAT(
+                CURDATE(), '%Y-%m-01'
+            )
+            AND submitted_at < DATE_ADD(
+                DATE_FORMAT(CURDATE(), '%Y-%m-01'),
+                INTERVAL 1 MONTH
+            )
+        """)
+
+        monthly_status = cursor.fetchone()
+
+        monthly_total = monthly_status["total"]
+        monthly_approved = monthly_status["approved"]
+        monthly_pending = monthly_status["pending"]
+        monthly_rejected = monthly_status["rejected"]
+
+        # =====================================
+        # MONTHLY STATUS PERCENTAGES
+        # =====================================
+        if monthly_total > 0:
+
+            approved_percentage = round(
+                (monthly_approved / monthly_total) * 100, 1
+            )
+
+            pending_percentage = round(
+                (monthly_pending / monthly_total) * 100, 1
+            )
+
+            rejected_percentage = round(
+                (monthly_rejected / monthly_total) * 100, 1
+            )
+
+        else:
+            approved_percentage = 0
+            pending_percentage = 0
+            rejected_percentage = 0
 
         # =====================================
         # COURSE-WISE APPLICATIONS
@@ -1652,12 +1805,35 @@ def admin_dashboard():
         # =====================================
         return render_template(
             "admin_dashboard.html",
-            pending_applications=pending_applications,
+
+            # Main Statistics
             total_students=total_students,
             total_applications=total_applications,
+            pending_applications=pending_applications,
             approved_applications=approved_applications,
             rejected_applications=rejected_applications,
+            total_courses=total_courses,
+
+            # Advanced Statistics
+            estimated_revenue=estimated_revenue,
+            admission_success_rate=admission_success_rate,
+            available_seats=available_seats,
+            today_applications=today_applications,
+
+            # Monthly Application Statistics
             monthly_applications=monthly_applications,
+
+            # Monthly Progress Rings
+            monthly_total=monthly_total,
+            monthly_approved=monthly_approved,
+            monthly_pending=monthly_pending,
+            monthly_rejected=monthly_rejected,
+
+            approved_percentage=approved_percentage,
+            pending_percentage=pending_percentage,
+            rejected_percentage=rejected_percentage,
+
+            # Other Dashboard Data
             course_applications=course_applications,
             recent_activities=recent_activities
         )
@@ -1685,7 +1861,6 @@ def admin_dashboard():
 
         if connection and connection.is_connected():
             connection.close()
-
 
 
 # ==========================================
@@ -1789,6 +1964,10 @@ def admin_courses():
         connection = get_db_connection()
         cursor = connection.cursor(dictionary=True)
 
+        # =====================================
+        # GET ALL COURSES
+        # =====================================
+
         cursor.execute("""
             SELECT
                 course_id,
@@ -1809,9 +1988,28 @@ def admin_courses():
 
         courses = cursor.fetchall()
 
+        # =====================================
+        # COURSE STATISTICS
+        # =====================================
+
+        cursor.execute("""
+            SELECT
+                COUNT(*) AS total_courses,
+                COALESCE(SUM(seats), 0) AS total_seats,
+                COALESCE(ROUND(AVG(seats), 1), 0) AS average_seats
+            FROM courses
+        """)
+
+        course_stats = cursor.fetchone()
+
+        # =====================================
+        # SEND DATA TO TEMPLATE
+        # =====================================
+
         return render_template(
             "admin_courses.html",
-            courses=courses
+            courses=courses,
+            course_stats=course_stats
         )
 
     except Error:
@@ -2019,113 +2217,6 @@ def admin_delete_course(course_id):
     return redirect(url_for("admin_courses"))
 
 
-# ==========================================
-# ADMIN - COURSE FEE MANAGEMENT
-# ==========================================
-
-
-# ==========================================
-# ADMIN - UPDATE COURSE FEES
-# ==========================================
-
-@app.route("/admin-update-fees", methods=["POST"])
-def admin_update_fees():
-
-    if "admin_id" not in session:
-        flash("Please login as admin!", "warning")
-        return redirect(url_for("admin_login"))
-
-    try:
-        course_id = int(
-            request.form.get("course_id", "").strip()
-        )
-
-        tuition_fee = Decimal(
-            request.form.get("tuition_fee", "").strip()
-        )
-
-        admission_fee = Decimal(
-            request.form.get("admission_fee", "").strip()
-        )
-
-        other_fee = Decimal(
-            request.form.get("other_fee", "").strip()
-        )
-
-        fees = [tuition_fee, admission_fee, other_fee]
-
-        if course_id <= 0:
-            raise ValueError()
-
-        if any(
-            not fee.is_finite() or fee < 0
-            for fee in fees
-        ):
-            raise ValueError()
-
-    except (ValueError, InvalidOperation):
-        flash(
-            "Enter a valid course and non-negative fee amounts!",
-            "danger"
-        )
-        return redirect(url_for("admin_fees"))
-
-    connection = None
-    cursor = None
-
-    try:
-        connection = get_db_connection()
-        cursor = connection.cursor()
-
-        # First verify that the course exists
-        cursor.execute("""
-            SELECT course_id
-            FROM courses
-            WHERE course_id = %s
-        """, (course_id,))
-
-        if cursor.fetchone() is None:
-            flash("Course not found!", "warning")
-            return redirect(url_for("admin_fees"))
-
-        cursor.execute("""
-            UPDATE courses
-            SET
-                tuition_fee = %s,
-                admission_fee = %s,
-                other_fee = %s
-            WHERE course_id = %s
-        """, (
-            tuition_fee,
-            admission_fee,
-            other_fee,
-            course_id
-        ))
-
-        connection.commit()
-
-        flash("Course fees updated successfully!", "success")
-
-    except Error:
-        if connection:
-            connection.rollback()
-
-        app.logger.exception("Course fee update error")
-        flash("Unable to update course fees!", "danger")
-
-    finally:
-        if cursor:
-            cursor.close()
-
-        if connection and connection.is_connected():
-            connection.close()
-
-    return redirect(url_for("admin_fees"))
-
-
-# ==========================================
-# PUBLIC - ADMISSION FEE CALCULATOR
-# =========================================
 # ==========================================
 # PUBLIC - CAMPUS GALLERY
 # ==========================================
@@ -3118,17 +3209,19 @@ def admin_update_status(application_id):
 # ADMIN LOGOUT
 # ==========================================
 
+# ==========================================
+# ADMIN LOGOUT
+# ==========================================
+
 @app.route("/admin-logout")
 def admin_logout():
-
-    if "admin_id" not in session:
-        return redirect(url_for("admin_login"))
 
     session.clear()
 
     flash("Admin logged out successfully!", "success")
 
-    return redirect(url_for("admin_login"))
+    # Redirect to Home Page
+    return redirect(url_for("home"))
 
 
 # ==========================================
@@ -3177,8 +3270,10 @@ def logout():
     # Clear session
     session.clear()
 
-    # Redirect to student login
-    return redirect(url_for("student_login"))
+    flash("Student logged out successfully!", "success")
+
+    # Redirect to Home Page
+    return redirect(url_for("home"))
 
 
 

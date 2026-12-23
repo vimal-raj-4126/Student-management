@@ -6,76 +6,159 @@
 {% block content %}
 
 <style>
-:root {
-    --bg: #081713;
-    --surface: #10251E;
-    --surface-light: #17352A;
-    --green: #16A875;
-    --mint: #35D39A;
-    --text: #F2FFF8;
-    --muted: #A5BDB1;
-}
+/* =========================================
+   ADMITPRO STUDENT DASHBOARD
+   PREMIUM RESPONSIVE DESIGN
+   ========================================= */
 
-* {
-    box-sizing: border-box;
-}
+.student-dashboard {
+    --student-accent: var(--mint, #35D39A);
+    --student-green: var(--green, #16A875);
+    --student-bg: var(--bg, #081713);
+    --student-surface: var(--surface, #10251E);
+    --student-light: var(--surface-light, #17352A);
+    --student-text: var(--text, #F2FFF8);
+    --student-muted: var(--muted, #A5BDB1);
+    --student-border: var(--border, rgba(255,255,255,.09));
 
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 30px;
-}
-
-body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
+    display: flex;
+    min-height: 100vh;
+    margin: -1px;
+    background: var(--student-bg);
+    color: var(--student-text);
     font-family: Arial, sans-serif;
 }
 
-/* SIDEBAR */
+.student-dashboard *,
+.student-dashboard *::before,
+.student-dashboard *::after {
+    box-sizing: border-box;
+}
+
+/* =========================================
+   SIDEBAR
+   ========================================= */
 
 .student-sidebar {
     position: fixed;
     top: 0;
     left: 0;
-    width: 250px;
+    width: 260px;
     height: 100vh;
-    padding: 28px 20px;
-    background: var(--surface);
-    border-right: 1px solid var(--surface-light);
+    padding: 28px 18px;
+    background: var(--student-surface);
+    border-right: 1px solid var(--student-border);
+    z-index: 1050;
     overflow-y: auto;
-    z-index: 1000;
+    transition: transform .35s ease;
 }
 
 .student-brand {
-    color: var(--mint);
-    font-size: 27px;
-    font-weight: bold;
-    margin-bottom: 45px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 12px;
+    margin-bottom: 38px;
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: var(--student-accent);
+}
+
+.student-brand-icon {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--student-light);
+}
+
+.student-nav-label {
+    padding: 0 13px;
+    margin: 22px 0 12px;
+    color: var(--student-muted);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
 }
 
 .student-nav-link {
-    display: block;
-    color: var(--muted);
-    padding: 13px 15px;
-    margin-bottom: 10px;
-    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    margin-bottom: 7px;
+    border-radius: 11px;
+    color: var(--student-muted);
     text-decoration: none;
-    transition: .3s;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all .25s ease;
+    position: relative;
 }
 
-.student-nav-link:hover,
+.student-nav-link:hover {
+    color: var(--student-accent);
+    background: var(--student-light);
+    transform: translateX(4px);
+}
+
 .student-nav-link.active {
-    background: var(--surface-light);
-    color: var(--mint);
+    color: var(--student-accent);
+    background: var(--student-light);
+    box-shadow: inset 3px 0 var(--student-accent);
 }
 
-/* MAIN CONTENT */
+.student-nav-icon {
+    width: 24px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.student-nav-count {
+    margin-left: auto;
+    min-width: 21px;
+    padding: 3px 6px;
+    border-radius: 20px;
+    background: #ef4444;
+    color: white;
+    text-align: center;
+    font-size: 10px;
+}
+
+/* SIDEBAR FOOTER */
+
+.student-sidebar-footer {
+    margin-top: 35px;
+    padding: 16px;
+    border: 1px solid var(--student-border);
+    border-radius: 13px;
+    background: var(--student-light);
+}
+
+.student-sidebar-footer strong {
+    display: block;
+    color: var(--student-accent);
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.student-sidebar-footer small {
+    color: var(--student-muted);
+    font-size: 11px;
+}
+
+/* =========================================
+   MAIN CONTENT
+   ========================================= */
 
 .student-main {
-    margin-left: 250px;
-    padding: 35px;
-    min-height: 100vh;
+    width: calc(100% - 260px);
+    min-width: 0;
+    margin-left: 260px;
+    padding: 30px 34px;
 }
 
 .student-topbar {
@@ -83,390 +166,629 @@ body {
     justify-content: space-between;
     align-items: center;
     gap: 20px;
-    margin-bottom: 35px;
+    padding: 20px 24px;
+    margin-bottom: 28px;
+    border: 1px solid var(--student-border);
+    border-radius: 16px;
+    background: var(--student-surface);
+    animation: studentFadeDown .55s ease both;
 }
 
 .student-topbar h2 {
-    font-weight: 800;
+    font-size: 24px;
+    font-weight: 900;
+    margin: 0;
+    color: var(--student-text);
 }
 
 .student-welcome {
-    color: var(--muted);
-    margin-top: 8px;
+    margin: 7px 0 0;
+    color: var(--student-muted);
+    font-size: 13px;
 }
-
-/* TOPBAR ACTIONS */
 
 .topbar-actions {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 11px;
     flex-wrap: wrap;
 }
 
-/* PROFILE ICON */
-
-.profile-shortcut {
-    width: 46px;
-    height: 46px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    background: var(--surface-light);
-    border: 1px solid #285542;
-    color: var(--mint);
-    font-size: 23px;
-    text-decoration: none;
-    transition: .3s;
-}
-
-.profile-shortcut:hover {
-    background: var(--green);
-    color: white;
-    transform: translateY(-3px);
-}
-
-/* NOTIFICATION BELL */
-
+.profile-shortcut,
 .notification-shortcut {
     position: relative;
-    width: 46px;
-    height: 46px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--student-border);
     border-radius: 50%;
-    background: var(--surface-light);
-    border: 1px solid #285542;
-    color: var(--mint);
-    font-size: 22px;
+    background: var(--student-light);
+    color: var(--student-accent);
     text-decoration: none;
+    font-size: 19px;
     transition: .3s;
 }
 
+.profile-shortcut:hover,
 .notification-shortcut:hover {
-    background: var(--green);
+    background: var(--student-green);
     color: white;
     transform: translateY(-3px);
 }
 
 .notification-count {
     position: absolute;
-    top: -6px;
-    right: -6px;
-    min-width: 20px;
-    height: 20px;
+    top: -5px;
+    right: -5px;
+    min-width: 19px;
+    height: 19px;
     padding: 2px 5px;
     border-radius: 20px;
     background: #ef4444;
     color: white;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: bold;
     text-align: center;
-    line-height: 16px;
 }
 
 .student-badge {
-    background: var(--surface-light);
-    color: var(--mint);
-    padding: 11px 17px;
-    border-radius: 30px;
+    padding: 10px 14px;
+    border-radius: 25px;
+    background: var(--student-light);
+    color: var(--student-accent);
+    font-size: 12px;
+    font-weight: 700;
 }
 
 .student-logout {
+    padding: 10px 15px;
+    border: 1px solid #a34b4b;
+    border-radius: 9px;
     color: #ff8585;
-    border: 1px solid #743c3c;
-    padding: 9px 17px;
-    border-radius: 8px;
     text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
     transition: .3s;
 }
 
 .student-logout:hover {
-    background: #743c3c;
+    background: #a34b4b;
     color: white;
 }
 
-/* DASHBOARD CARDS */
+/* MOBILE MENU BUTTON */
+
+.student-menu-toggle {
+    display: none;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--student-border);
+    border-radius: 10px;
+    background: var(--student-light);
+    color: var(--student-accent);
+    font-size: 21px;
+}
+
+/* =========================================
+   VIEW SECTIONS
+   ========================================= */
+
+.student-view-section {
+    display: none;
+    opacity: 0;
+}
+
+.student-view-section.view-active {
+    display: block;
+    animation: studentViewIn .45s ease forwards;
+}
+
+.student-section-heading {
+    margin-bottom: 22px;
+}
+
+.student-section-heading h3 {
+    margin: 0 0 7px;
+    color: var(--student-text);
+    font-size: 21px;
+    font-weight: 900;
+}
+
+.student-section-heading p {
+    margin: 0;
+    color: var(--student-muted);
+    font-size: 13px;
+}
+
+/* =========================================
+   DASHBOARD HERO
+   ========================================= */
+
+.student-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 32px;
+    margin-bottom: 25px;
+    border: 1px solid var(--student-border);
+    border-radius: 18px;
+    background:
+        radial-gradient(circle at 90% 15%, rgba(53,211,154,.2), transparent 35%),
+        linear-gradient(125deg, var(--student-surface), var(--student-light));
+}
+
+.student-hero::after {
+    content: "🎓";
+    position: absolute;
+    right: 35px;
+    bottom: -18px;
+    font-size: 115px;
+    opacity: .10;
+    transform: rotate(-12deg);
+}
+
+.student-hero h3 {
+    position: relative;
+    z-index: 1;
+    margin: 0 0 12px;
+    font-size: 27px;
+    font-weight: 900;
+}
+
+.student-hero p {
+    position: relative;
+    z-index: 1;
+    max-width: 550px;
+    color: var(--student-muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.student-hero-tag {
+    display: inline-block;
+    position: relative;
+    z-index: 1;
+    padding: 7px 12px;
+    margin-bottom: 14px;
+    border-radius: 20px;
+    background: var(--student-light);
+    color: var(--student-accent);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   CARDS
+   ========================================= */
 
 .student-card {
-    background: var(--surface);
-    border: 1px solid var(--surface-light);
-    border-radius: 15px;
     padding: 25px;
-    margin-bottom: 25px;
-    transition: .3s;
+    margin-bottom: 24px;
+    border: 1px solid var(--student-border);
+    border-radius: 16px;
+    background: var(--student-surface);
+    transition: transform .3s, border-color .3s, box-shadow .3s;
+    animation: studentCardIn .55s ease both;
 }
 
 .student-card:hover {
-    border-color: rgba(53,211,154,.4);
-    box-shadow: 0 8px 25px rgba(22,168,117,.08);
+    border-color: var(--student-accent);
+    box-shadow: 0 12px 30px rgba(0,0,0,.10);
 }
 
-.section-heading {
-    font-size: 21px;
-    font-weight: bold;
+.student-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
     margin-bottom: 8px;
 }
 
-.section-description {
-    color: var(--muted);
-    font-size: 14px;
+.student-card-heading h4 {
+    margin: 0;
+    color: var(--student-text);
+    font-size: 17px;
+    font-weight: 900;
 }
 
-/* INFO BOXES */
+.student-card-description {
+    color: var(--student-muted);
+    font-size: 12px;
+    margin-bottom: 20px;
+}
 
-.info-box {
-    height: 100%;
-    padding: 20px;
-    border-radius: 12px;
-    background: var(--surface-light);
-    border: 1px solid #285542;
+.student-divider {
+    height: 1px;
+    margin: 20px 0;
+    background: var(--student-border);
+}
+
+/* =========================================
+   QUICK OVERVIEW
+   ========================================= */
+
+.student-overview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 25px;
+}
+
+.student-overview-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 140px;
+    padding: 21px;
+    border: 1px solid var(--student-border);
+    border-radius: 15px;
+    background: var(--student-surface);
     transition: .3s;
 }
 
-.info-box:hover {
-    transform: translateY(-4px);
-    border-color: var(--mint);
+.student-overview-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--student-accent);
 }
 
-.info-label {
-    display: block;
-    color: var(--muted);
-    font-size: 12px;
-    font-weight: bold;
-    text-transform: uppercase;
+.student-overview-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    background: var(--student-light);
+    font-size: 20px;
+}
+
+.student-overview-label {
+    color: var(--student-muted);
+    font-size: 11px;
+    font-weight: 800;
     letter-spacing: 1px;
-    margin-bottom: 10px;
+    text-transform: uppercase;
 }
 
-.info-value {
-    color: var(--text);
+.student-overview-value {
+    margin-top: 8px;
+    color: var(--student-text);
     font-size: 17px;
-    font-weight: bold;
+    font-weight: 900;
     overflow-wrap: anywhere;
 }
 
-/* STATUS */
+/* =========================================
+   INFO BOXES
+   ========================================= */
 
-.status-badge {
+.student-info-box {
+    height: 100%;
+    padding: 20px;
+    border: 1px solid var(--student-border);
+    border-radius: 12px;
+    background: var(--student-light);
+    transition: .3s;
+}
+
+.student-info-box:hover {
+    transform: translateY(-4px);
+    border-color: var(--student-accent);
+}
+
+.student-info-label {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--student-muted);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.student-info-value {
+    color: var(--student-text);
+    font-size: 16px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   STATUS BADGES
+   ========================================= */
+
+.student-status-badge {
     display: inline-block;
-    padding: 9px 16px;
+    padding: 9px 15px;
     border-radius: 25px;
     background: #59451c;
     color: #ffd875;
-    font-size: 12px;
-    font-weight: bold;
+    font-size: 11px;
+    font-weight: 900;
 }
 
-.status-badge.approved {
+.student-status-badge.approved {
     background: #164d37;
     color: #55e6a7;
 }
 
-.status-badge.rejected {
+.student-status-badge.rejected {
     background: #582b2b;
     color: #ff9999;
 }
 
-.status-badge.under-review {
+.student-status-badge.under-review {
     background: #24445d;
     color: #8ed0ff;
 }
 
-/* PROGRESS */
+/* =========================================
+   PROGRESS STEPS
+   ========================================= */
 
-.progress-container {
+.student-progress-container {
     display: flex;
-    justify-content: space-between;
     position: relative;
-    gap: 10px;
-    margin-top: 30px;
+    gap: 8px;
+    margin: 35px 0 20px;
 }
 
-.progress-step {
+.student-progress-step {
     flex: 1;
-    text-align: center;
     position: relative;
     z-index: 1;
+    text-align: center;
 }
 
-.progress-step::before {
+.student-progress-step::before {
     content: "";
     position: absolute;
     top: 19px;
     left: -50%;
     width: 100%;
     height: 3px;
-    background: #294238;
+    background: var(--student-border);
     z-index: -1;
 }
 
-.progress-step:first-child::before {
+.student-progress-step:first-child::before {
     display: none;
 }
 
-.progress-step.completed::before {
-    background: var(--green);
+.student-progress-step.completed::before {
+    background: var(--student-accent);
 }
 
-.progress-circle {
+.student-progress-circle {
     width: 40px;
     height: 40px;
+    display: grid;
+    place-items: center;
     margin: 0 auto 12px;
-    display: flex;
+    border: 2px solid var(--student-border);
+    border-radius: 50%;
+    background: var(--student-light);
+    color: var(--student-muted);
+    font-weight: 900;
+    transition: .4s;
+}
+
+.student-progress-step.completed .student-progress-circle {
+    background: var(--student-green);
+    border-color: var(--student-accent);
+    color: white;
+    box-shadow: 0 0 15px rgba(53,211,154,.15);
+}
+
+.student-progress-step.active .student-progress-circle {
+    border-color: var(--student-accent);
+    color: var(--student-accent);
+    animation: studentPulse 2s infinite;
+}
+
+.student-progress-step span {
+    color: var(--student-muted);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.student-progress-step.completed span {
+    color: var(--student-accent);
+}
+
+.student-status-message {
+    padding: 15px;
+    margin-top: 23px;
+    border: 1px solid var(--student-border);
+    border-radius: 11px;
+    background: var(--student-light);
+    color: var(--student-accent);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* =========================================
+   BUTTONS
+   ========================================= */
+
+.student-action-btn {
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    border-radius: 50%;
-    background: #1C352A;
-    border: 2px solid #365346;
-    color: var(--muted);
-    font-weight: bold;
-}
-
-.progress-step.completed .progress-circle {
-    background: var(--green);
-    border-color: var(--mint);
-    color: white;
-}
-
-.progress-step.active .progress-circle {
-    border-color: var(--mint);
-    animation: pulse 2s infinite;
-}
-
-.progress-step span {
-    color: var(--muted);
-    font-size: 12px;
-    font-weight: bold;
-}
-
-.progress-step.completed span {
-    color: var(--mint);
-}
-
-.status-message {
-    margin-top: 22px;
-    padding: 14px;
-    border-radius: 10px;
-    background: var(--surface-light);
-    color: var(--mint);
-    border: 1px solid #285542;
-}
-
-/* RECEIPT BUTTON */
-
-.receipt-btn {
-    display: inline-block;
-    padding: 12px 22px;
+    gap: 8px;
+    padding: 12px 18px;
+    margin-top: 18px;
     border: none;
     border-radius: 9px;
-    background: var(--green);
+    background: var(--student-green);
     color: white;
-    font-weight: bold;
     text-decoration: none;
+    font-size: 12px;
+    font-weight: 900;
     transition: .3s;
-    margin-top: 20px;
 }
 
-.receipt-btn:hover {
-    background: var(--mint);
+.student-action-btn:hover {
+    background: var(--student-accent);
     color: #081713;
     transform: translateY(-3px);
 }
 
-/* APPLICATION HISTORY */
+/* =========================================
+   ACTIVITY TIMELINE
+   ========================================= */
 
-.activity-item {
-    padding: 17px;
+.student-activity-item {
+    position: relative;
+    padding: 18px;
     margin-top: 15px;
-    border-left: 3px solid var(--green);
-    border-radius: 8px;
-    background: var(--surface-light);
+    border-left: 3px solid var(--student-accent);
+    border-radius: 9px;
+    background: var(--student-light);
+    transition: .3s;
 }
 
-.activity-item h6 {
-    color: var(--mint);
-    font-weight: bold;
+.student-activity-item:hover {
+    transform: translateX(5px);
 }
 
-.activity-item p {
-    color: #D0E2D8;
+.student-activity-item h6 {
+    color: var(--student-accent);
+    font-weight: 900;
     margin-bottom: 8px;
 }
 
-.activity-item small {
-    color: var(--muted);
+.student-activity-item p {
+    color: var(--student-text);
+    font-size: 13px;
+    margin-bottom: 8px;
 }
 
-/* NOTIFICATIONS */
+.student-activity-item small {
+    color: var(--student-muted);
+    font-size: 11px;
+}
 
-.notification-item {
+/* =========================================
+   NOTIFICATIONS
+   ========================================= */
+
+.student-notification-item {
     padding: 18px;
     margin-top: 14px;
-    border-radius: 10px;
-    background: var(--surface-light);
-    border: 1px solid #285542;
+    border: 1px solid var(--student-border);
+    border-radius: 12px;
+    background: var(--student-light);
+    transition: .3s;
 }
 
-.notification-item.unread {
-    border-left: 4px solid var(--mint);
-    background: #193b2e;
+.student-notification-item:hover {
+    transform: translateY(-3px);
+    border-color: var(--student-accent);
 }
 
-.notification-message {
-    color: var(--text);
-    margin-bottom: 8px;
+.student-notification-item.unread {
+    border-left: 4px solid var(--student-accent);
+}
+
+.student-notification-message {
+    color: var(--student-text);
+    font-size: 13px;
     overflow-wrap: anywhere;
 }
 
-.notification-date {
-    color: var(--muted);
-    font-size: 12px;
+.student-notification-date {
+    color: var(--student-muted);
+    font-size: 11px;
 }
 
-.notification-status {
-    display: inline-block;
+.student-notification-status {
     padding: 5px 10px;
     border-radius: 20px;
-    font-size: 11px;
-    font-weight: bold;
-    background: #285542;
-    color: var(--mint);
+    background: var(--student-surface);
+    color: var(--student-accent);
+    font-size: 10px;
+    font-weight: 900;
 }
 
-.notification-empty {
+.student-empty-state {
+    padding: 35px 15px;
     text-align: center;
-    padding: 30px 15px;
-    color: var(--muted);
+    color: var(--student-muted);
 }
 
-.notification-empty-icon {
-    font-size: 35px;
-    margin-bottom: 10px;
+.student-empty-icon {
+    font-size: 38px;
+    margin-bottom: 12px;
 }
 
-/* DIVIDER */
+/* =========================================
+   MENU OVERLAY
+   ========================================= */
 
-.section-divider {
-    height: 1px;
-    background: var(--surface-light);
-    margin: 22px 0;
+.student-sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1040;
+    background: rgba(0,0,0,.55);
+    backdrop-filter: blur(3px);
 }
 
-/* FOOTER */
+.student-sidebar-overlay.show {
+    display: block;
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
 
 .student-footer {
-    color: var(--muted);
+    padding: 25px 10px;
+    color: var(--student-muted);
     text-align: center;
-    margin-top: 45px;
-    padding-bottom: 20px;
+    font-size: 11px;
 }
 
-/* ANIMATION */
+/* =========================================
+   ANIMATIONS
+   ========================================= */
 
-@keyframes pulse {
+@keyframes studentFadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes studentViewIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes studentCardIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes studentPulse {
     0%, 100% {
         box-shadow: 0 0 0 0 rgba(53,211,154,.35);
     }
@@ -475,156 +797,276 @@ body {
     }
 }
 
-/* RESPONSIVE */
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+@media(max-width: 1000px) {
+
+    .student-overview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .student-main {
+        padding: 24px;
+    }
+
+}
 
 @media(max-width: 768px) {
 
     .student-sidebar {
-        position: relative;
-        width: 100%;
-        height: auto;
-        padding: 22px 18px;
+        transform: translateX(-100%);
     }
 
-    .student-brand {
-        margin-bottom: 20px;
-    }
-
-    .student-sidebar nav {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 5px;
-    }
-
-    .student-nav-link {
-        margin-bottom: 5px;
-        font-size: 13px;
-        padding: 11px;
+    .student-sidebar.open {
+        transform: translateX(0);
     }
 
     .student-main {
+        width: 100%;
         margin-left: 0;
-        padding: 22px;
+        padding: 18px;
+    }
+
+    .student-menu-toggle {
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
     }
 
     .student-topbar {
         align-items: flex-start;
-        flex-direction: column;
+        padding: 17px;
+    }
+
+    .student-topbar h2 {
+        font-size: 19px;
+    }
+
+    .student-topbar-main {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
     }
 
     .topbar-actions {
         width: 100%;
+        margin-top: 15px;
     }
 
-    .progress-step span {
+    .student-topbar {
+        flex-wrap: wrap;
+    }
+
+    .student-hero {
+        padding: 23px;
+    }
+
+    .student-hero h3 {
+        font-size: 22px;
+    }
+
+}
+
+@media(max-width: 480px) {
+
+    .student-overview-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .student-card {
+        padding: 18px;
+    }
+
+    .student-progress-container {
+        gap: 2px;
+    }
+
+    .student-progress-circle {
+        width: 33px;
+        height: 33px;
+        font-size: 12px;
+    }
+
+    .student-progress-step::before {
+        top: 15px;
+    }
+
+    .student-progress-step span {
+        font-size: 9px;
+    }
+
+    .student-badge {
         font-size: 10px;
     }
 
-    .progress-circle {
-        width: 34px;
-        height: 34px;
-        font-size: 13px;
-    }
-
-    .progress-step::before {
-        top: 16px;
-    }
-
-    .receipt-btn {
-        width: 100%;
-        text-align: center;
-    }
 }
 
+/* REDUCED MOTION */
+
 @media(prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+
+    .student-dashboard *,
+    .student-dashboard *::before,
+    .student-dashboard *::after {
         animation-duration: .01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
     }
+
 }
 </style>
 
 
-<!-- SIDEBAR -->
+<div class="student-dashboard">
 
-<aside class="student-sidebar">
+    <!-- SIDEBAR OVERLAY -->
+    <div class="student-sidebar-overlay" id="studentSidebarOverlay"></div>
 
-    <div class="student-brand">ADMITPRO</div>
+    <!-- =====================================
+         SIDEBAR
+         ===================================== -->
 
-    <nav>
+    <aside class="student-sidebar" id="studentSidebar">
 
-        <a href="#dashboard" class="student-nav-link active">
-            🏠 Dashboard
-        </a>
+        <div class="student-brand">
+            <span class="student-brand-icon">🎓</span>
+            ADMITPRO
+        </div>
 
-        <a href="#application" class="student-nav-link">
-            📄 My Application
-        </a>
+        <div class="student-nav-label">Main Menu</div>
 
-        <a href="#progress" class="student-nav-link">
-            📊 Application Progress
-        </a>
+        <nav>
 
-        <a href="#academic" class="student-nav-link">
-            🎓 Academic Details
-        </a>
+            <a href="#dashboard"
+               class="student-nav-link active"
+               data-student-view="dashboard">
 
-        <a href="#updates" class="student-nav-link">
-            🕒 Application Updates
-        </a>
+                <span class="student-nav-icon">🏠</span>
+                Dashboard
 
-        <a href="#notifications" class="student-nav-link">
-            🔔 Notifications
+            </a>
 
-            {% if unread_count > 0 %}
-                <span style="
-                    display:inline-block;
-                    background:#ef4444;
-                    color:white;
-                    padding:2px 7px;
-                    border-radius:20px;
-                    font-size:11px;
-                    margin-left:4px;">
-                    {{ unread_count }}
-                </span>
-            {% endif %}
-        </a>
+            <a href="#application"
+               class="student-nav-link"
+               data-student-view="application">
 
-        <a href="{{ url_for('student_profile_page') }}"
-           class="student-nav-link">
-            👤 My Profile
-        </a>
+                <span class="student-nav-icon">📄</span>
+                My Application
 
-    </nav>
+            </a>
 
-</aside>
+            <a href="#progress"
+               class="student-nav-link"
+               data-student-view="progress">
+
+                <span class="student-nav-icon">📊</span>
+                Application Progress
+
+            </a>
+
+            <a href="#academic"
+               class="student-nav-link"
+               data-student-view="academic">
+
+                <span class="student-nav-icon">🎓</span>
+                Academic Details
+
+            </a>
+
+            <div class="student-nav-label">Updates</div>
+
+            <a href="#updates"
+               class="student-nav-link"
+               data-student-view="updates">
+
+                <span class="student-nav-icon">🕒</span>
+                Application Updates
+
+            </a>
+
+            <a href="#notifications"
+               class="student-nav-link"
+               data-student-view="notifications">
+
+                <span class="student-nav-icon">🔔</span>
+                Notifications
+
+                {% if unread_count > 0 %}
+                    <span class="student-nav-count">
+                        {{ unread_count }}
+                    </span>
+                {% endif %}
+
+            </a>
+
+            <div class="student-nav-label">Account</div>
+
+            <a href="{{ url_for('student_profile_page') }}"
+               class="student-nav-link">
+
+                <span class="student-nav-icon">👤</span>
+                My Profile
+
+            </a>
+
+            <a href="{{ url_for('logout') }}"
+               class="student-nav-link"
+               style="color:#ff8585;">
+
+                <span class="student-nav-icon">↪️</span>
+                Logout
+
+            </a>
+
+        </nav>
+
+        <div class="student-sidebar-footer">
+            <strong>ADMITPRO STUDENT</strong>
+            <small>Your admission journey starts here.</small>
+        </div>
+
+    </aside>
 
 
-<!-- MAIN -->
+    <!-- =====================================
+         MAIN CONTENT
+         ===================================== -->
 
-<main class="student-main">
+    <main class="student-main">
 
-    <!-- TOPBAR -->
+        <!-- TOPBAR -->
 
-    <section id="dashboard">
+        <header class="student-topbar">
 
-        <div class="student-topbar">
+            <div class="student-topbar-main">
 
-            <div>
-                <h2>Student Dashboard</h2>
+                <button type="button"
+                        class="student-menu-toggle"
+                        id="studentMenuToggle"
+                        aria-label="Open menu">
 
-                <p class="student-welcome">
-                    Welcome back, {{ student_name }}!
-                </p>
+                    ☰
+
+                </button>
+
+                <div>
+                    <h2 id="studentPageTitle">Student Dashboard</h2>
+
+                    <p class="student-welcome">
+                        Welcome back, {{ student_name }}!
+                    </p>
+                </div>
+
             </div>
 
             <div class="topbar-actions">
 
-                <!-- NOTIFICATION BELL -->
-
                 <a href="#notifications"
                    class="notification-shortcut"
+                   data-student-view="notifications"
                    title="Notifications">
 
                     🔔
@@ -637,12 +1079,12 @@ body {
 
                 </a>
 
-                <!-- PROFILE ICON -->
-
                 <a href="{{ url_for('student_profile_page') }}"
                    class="profile-shortcut"
-                   title="View and Update Profile">
+                   title="My Profile">
+
                     👤
+
                 </a>
 
                 <span class="student-badge">
@@ -651,97 +1093,118 @@ body {
 
                 <a href="{{ url_for('logout') }}"
                    class="student-logout">
+
                     Logout
+
                 </a>
 
             </div>
 
-        </div>
-
-    </section>
+        </header>
 
 
-    <!-- FLASH MESSAGES -->
+        <!-- FLASH MESSAGES -->
 
-    {% with messages = get_flashed_messages(with_categories=true) %}
-        {% if messages %}
-            {% for category, message in messages %}
-                <div class="alert alert-{{ category }} alert-dismissible fade show">
-                    {{ message }}
+        {% with messages = get_flashed_messages(with_categories=true) %}
 
-                    <button type="button"
-                            class="btn-close"
-                            data-bs-dismiss="alert"></button>
-                </div>
-            {% endfor %}
-        {% endif %}
-    {% endwith %}
+            {% if messages %}
 
+                {% for category, message in messages %}
 
-    <!-- APPLICATION OVERVIEW -->
+                    <div class="alert alert-{{ category }} alert-dismissible fade show">
 
-    <section id="application" class="student-card">
+                        {{ message }}
 
-        <h4 class="section-heading">📄 My Application</h4>
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="alert">
+                        </button>
 
-        <p class="section-description">
-            View your admission application details.
-        </p>
-
-        <div class="section-divider"></div>
-
-        <div class="row g-4">
-
-            <div class="col-md-6">
-
-                <div class="info-box">
-
-                    <span class="info-label">Application Number</span>
-
-                    <div class="info-value">
-                        {{ application_no }}
                     </div>
 
-                    <a href="{{ url_for('student_download_receipt') }}"
-                       class="receipt-btn">
-                        📥 Download Application Receipt
-                    </a>
+                {% endfor %}
 
-                </div>
+            {% endif %}
+
+        {% endwith %}
+
+
+        <!-- =====================================
+             DASHBOARD OVERVIEW
+             ===================================== -->
+
+        <section class="student-view-section view-active"
+                 data-student-section="dashboard">
+
+            <div class="student-hero">
+
+                <span class="student-hero-tag">
+                    STUDENT PORTAL
+                </span>
+
+                <h3>Hello, {{ student_name }}! 👋</h3>
+
+                <p>
+                    Welcome to your ADMITPRO student dashboard.
+                    Track your admission application, check your academic
+                    information and stay updated with the admission team.
+                </p>
 
             </div>
 
-            <div class="col-md-6">
 
-                <div class="info-box">
+            <div class="student-section-heading">
 
-                    <span class="info-label">Applied Course</span>
+                <h3>Dashboard Overview</h3>
 
-                    <div class="info-value">
+                <p>Your admission information at a glance.</p>
+
+            </div>
+
+
+            <div class="student-overview-grid">
+
+                <div class="student-overview-card">
+
+                    <div class="student-overview-icon">📄</div>
+
+                    <div class="student-overview-label">
+                        Application Number
+                    </div>
+
+                    <div class="student-overview-value">
+                        {{ application_no }}
+                    </div>
+
+                </div>
+
+
+                <div class="student-overview-card">
+
+                    <div class="student-overview-icon">🎓</div>
+
+                    <div class="student-overview-label">
+                        Applied Course
+                    </div>
+
+                    <div class="student-overview-value">
                         {{ application_details.course_name or 'Not Available' }}
                     </div>
 
                 </div>
 
-            </div>
 
-            <div class="col-md-6">
+                <div class="student-overview-card">
 
-                <div class="info-box">
+                    <div class="student-overview-icon">📊</div>
 
-                    <span class="info-label">Application Status</span>
+                    <div class="student-overview-label">
+                        Application Status
+                    </div>
 
-                    <div class="mt-2">
+                    <div class="student-overview-value">
 
-                        <span class="status-badge
-                            {% if application_status == 'Approved' %}approved
-                            {% elif application_status == 'Rejected' %}rejected
-                            {% elif application_status == 'Under Review' %}under-review
-                            {% endif %}">
-
-                            {{ application_status or 'Not Available' }}
-
-                        </span>
+                        {{ application_status or 'Not Available' }}
 
                     </div>
 
@@ -749,369 +1212,771 @@ body {
 
             </div>
 
-            <div class="col-md-6">
 
-                <div class="info-box">
+            <div class="student-card">
 
-                    <span class="info-label">Course Code</span>
+                <div class="student-card-heading">
 
-                    <div class="info-value">
-                        {{ application_details.course_code or 'N/A' }}
+                    <h4>🚀 Your Admission Journey</h4>
+
+                </div>
+
+                <p class="student-card-description">
+                    Keep track of your application from submission to decision.
+                </p>
+
+                <div class="student-divider"></div>
+
+                <p style="color:var(--student-muted);font-size:13px;">
+                    Use the sidebar to view your application details,
+                    progress, academic information and notifications.
+                </p>
+
+                <button type="button"
+                        class="student-action-btn"
+                        data-student-view="application">
+
+                    View My Application →
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             MY APPLICATION
+             ===================================== -->
+
+        <section class="student-view-section"
+                 data-student-section="application">
+
+            <div class="student-section-heading">
+
+                <h3>📄 My Application</h3>
+
+                <p>View your admission application details.</p>
+
+            </div>
+
+
+            <div class="student-card">
+
+                <div class="student-card-heading">
+
+                    <h4>Application Information</h4>
+
+                    <span class="student-status-badge
+                        {% if application_status == 'Approved' %}approved
+                        {% elif application_status == 'Rejected' %}rejected
+                        {% elif application_status == 'Under Review' %}under-review
+                        {% endif %}">
+
+                        {{ application_status or 'Not Available' }}
+
+                    </span>
+
+                </div>
+
+                <p class="student-card-description">
+                    Your submitted admission application information.
+                </p>
+
+                <div class="student-divider"></div>
+
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+
+                        <div class="student-info-box">
+
+                            <span class="student-info-label">
+                                Application Number
+                            </span>
+
+                            <div class="student-info-value">
+                                {{ application_no }}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <div class="student-info-box">
+
+                            <span class="student-info-label">
+                                Applied Course
+                            </span>
+
+                            <div class="student-info-value">
+                                {{ application_details.course_name or 'Not Available' }}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <div class="student-info-box">
+
+                            <span class="student-info-label">
+                                Application Status
+                            </span>
+
+                            <div class="student-info-value">
+                                {{ application_status or 'Not Available' }}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <div class="student-info-box">
+
+                            <span class="student-info-label">
+                                Course Code
+                            </span>
+
+                            <div class="student-info-value">
+                                {{ application_details.course_code or 'N/A' }}
+                            </div>
+
+                        </div>
+
                     </div>
 
                 </div>
 
-            </div>
 
-        </div>
+                <a href="{{ url_for('student_download_receipt') }}"
+                   class="student-action-btn">
 
-    </section>
+                    📥 Download Application Receipt
 
-
-    <!-- APPLICATION PROGRESS -->
-
-    <section id="progress" class="student-card">
-
-        <h4 class="section-heading">📊 Application Progress</h4>
-
-        <p class="section-description">
-            Track the current stage of your admission application.
-        </p>
-
-        <div class="progress-container">
-
-            <div class="progress-step completed">
-
-                <div class="progress-circle">✓</div>
-
-                <span>Submitted</span>
+                </a>
 
             </div>
 
-            <div class="progress-step
-                {% if application_status in ['Under Review', 'Approved'] %}completed
-                {% elif application_status == 'Pending' %}active
-                {% endif %}">
+        </section>
 
-                <div class="progress-circle">
 
-                    {% if application_status in ['Under Review', 'Approved'] %}
-                        ✓
-                    {% else %}
-                        2
-                    {% endif %}
+        <!-- =====================================
+             APPLICATION PROGRESS
+             ===================================== -->
 
+        <section class="student-view-section"
+                 data-student-section="progress">
+
+            <div class="student-section-heading">
+
+                <h3>📊 Application Progress</h3>
+
+                <p>Track the current stage of your admission application.</p>
+
+            </div>
+
+
+            <div class="student-card">
+
+                <div class="student-card-heading">
+                    <h4>Admission Tracking</h4>
                 </div>
 
-                <span>Under Review</span>
-
-            </div>
-
-            <div class="progress-step
-                {% if application_status == 'Approved' %}completed{% endif %}">
-
-                <div class="progress-circle">
-
-                    {% if application_status == 'Approved' %}
-                        ✓
-                    {% else %}
-                        3
-                    {% endif %}
-
-                </div>
-
-                <span>Decision</span>
-
-            </div>
-
-        </div>
-
-        {% if application_status == 'Approved' %}
-
-            <div class="status-message">
-                🎉 Congratulations! Your application has been approved.
-            </div>
-
-        {% elif application_status == 'Rejected' %}
-
-            <div class="status-message" style="color:#ff9999;">
-                Your application has been rejected. Check the application updates below.
-            </div>
-
-        {% elif application_status == 'Under Review' %}
-
-            <div class="status-message">
-                🔍 Your application is currently under review.
-            </div>
-
-        {% else %}
-
-            <div class="status-message" style="color:#ffd875;">
-                ⏳ Your application is waiting for review.
-            </div>
-
-        {% endif %}
-
-    </section>
+                <p class="student-card-description">
+                    Your application journey and current status.
+                </p>
 
 
-    <!-- ACADEMIC DETAILS -->
+                {% set status = (application_status or 'Pending')|lower|trim %}
 
-    <section id="academic" class="student-card">
+                {% set review_done = status in ['under review', 'approved', 'rejected'] %}
 
-        <h4 class="section-heading">🎓 Academic Details</h4>
+                {% set decision_done = status in ['approved', 'rejected'] %}
 
-        <p class="section-description">
-            Your submitted educational information.
-        </p>
 
-        <div class="section-divider"></div>
+                <div class="student-progress-container">
 
-        <div class="row g-4">
+                    <div class="student-progress-step completed">
 
-            <div class="col-md-6">
+                        <div class="student-progress-circle">✓</div>
 
-                <div class="info-box">
-
-                    <span class="info-label">Qualification</span>
-
-                    <div class="info-value">
-                        {{ application_details.qualification or 'N/A' }}
-                    </div>
-
-                </div>
-
-            </div>
-
-            <div class="col-md-6">
-
-                <div class="info-box">
-
-                    <span class="info-label">Percentage</span>
-
-                    <div class="info-value">
-
-                        {{ application_details.percentage if application_details.percentage is not none else 'N/A' }}{% if application_details.percentage is not none %}%{% endif %}
+                        <span>Submitted</span>
 
                     </div>
 
-                </div>
 
-            </div>
+                    <div class="student-progress-step
+                        {% if review_done %}completed
+                        {% elif status == 'pending' %}active
+                        {% endif %}">
 
-            <div class="col-md-12">
+                        <div class="student-progress-circle">
 
-                <div class="info-box">
-
-                    <span class="info-label">Address</span>
-
-                    <div class="info-value">
-                        {{ application_details.address or 'N/A' }}
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- APPLICATION UPDATES -->
-
-    <section id="updates" class="student-card">
-
-        <h4 class="section-heading">🕒 Application Updates</h4>
-
-        <p class="section-description">
-            Latest updates from the admission team.
-        </p>
-
-        <div class="section-divider"></div>
-
-        {% if status_history %}
-
-            {% for item in status_history %}
-
-                <div class="activity-item">
-
-                    <h6>
-
-                        {% if item.status == 'Approved' %}✅
-                        {% elif item.status == 'Rejected' %}❌
-                        {% elif item.status == 'Under Review' %}🔍
-                        {% else %}⏳{% endif %}
-
-                        {{ item.status }}
-
-                    </h6>
-
-                    <p>
-                        {{ item.remarks or 'No additional remarks.' }}
-                    </p>
-
-                    <small>
-                        Updated: {{ item.updated_at or 'Date unavailable' }}
-                    </small>
-
-                </div>
-
-            {% endfor %}
-
-        {% else %}
-
-            <p class="section-description">
-                No application updates available yet.
-            </p>
-
-        {% endif %}
-
-    </section>
-
-
-    <!-- NOTIFICATIONS -->
-
-    <
-<!-- NOTIFICATIONS -->
-
-<section id="notifications" class="student-card">
-
-    <h4 class="section-heading">🔔 Notifications</h4>
-
-    <p class="section-description">
-        Stay updated with your admission application.
-    </p>
-
-    <div class="section-divider"></div>
-
-    {% if notifications %}
-
-        {% for notification in notifications %}
-
-            <div class="notification-item
-                {% if not notification.is_read %}unread{% endif %}">
-
-                <div class="d-flex justify-content-between
-                            align-items-start flex-wrap gap-2">
-
-                    <div style="flex:1;">
-
-                        <p class="notification-message">
-
-                            {% if not notification.is_read %}
-                                🔵
+                            {% if review_done %}
+                                ✓
                             {% else %}
-                                🔔
+                                2
                             {% endif %}
 
-                            {{ notification.message }}
+                        </div>
 
+                        <span>Under Review</span>
+
+                    </div>
+
+
+                    <div class="student-progress-step
+                        {% if decision_done %}completed
+                        {% elif status == 'under review' %}active
+                        {% endif %}">
+
+                        <div class="student-progress-circle">
+
+                            {% if decision_done %}
+                                ✓
+                            {% else %}
+                                3
+                            {% endif %}
+
+                        </div>
+
+                        <span>Decision</span>
+
+                    </div>
+
+                </div>
+
+
+                {% if status == 'approved' %}
+
+                    <div class="student-status-message">
+                        🎉 Congratulations! Your application has been approved.
+                    </div>
+
+                {% elif status == 'rejected' %}
+
+                    <div class="student-status-message"
+                         style="color:#ff9999;">
+
+                        ❌ Your application has been rejected.
+                        Check the application updates for more information.
+
+                    </div>
+
+                {% elif status == 'under review' %}
+
+                    <div class="student-status-message">
+                        🔍 Your application is currently under review.
+                    </div>
+
+                {% else %}
+
+                    <div class="student-status-message"
+                         style="color:#ffd875;">
+
+                        ⏳ Your application is waiting for review.
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             ACADEMIC DETAILS
+             ===================================== -->
+
+        <section class="student-view-section"
+                 data-student-section="academic">
+
+            <div class="student-section-heading">
+
+                <h3>🎓 Academic Details</h3>
+
+                <p>Your submitted educational information.</p>
+
+            </div>
+
+
+            <div class="student-card">
+
+                <div class="student-card-heading">
+                    <h4>Educational Information</h4>
+                </div>
+
+                <p class="student-card-description">
+                    Academic information submitted with your application.
+                </p>
+
+                <div class="student-divider"></div>
+
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+
+                        <div class="student-info-box">
+
+                            <span class="student-info-label">
+                                Qualification
+                            </span>
+
+                            <div class="student-info-value">
+                                {{ application_details.qualification or 'N/A' }}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <div class="student-info-box">
+
+                            <span class="student-info-label">
+                                Percentage
+                            </span>
+
+                            <div class="student-info-value">
+
+                                {{ application_details.percentage if application_details.percentage is not none else 'N/A' }}{% if application_details.percentage is not none %}%{% endif %}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-12">
+
+                        <div class="student-info-box">
+
+                            <span class="student-info-label">
+                                Address
+                            </span>
+
+                            <div class="student-info-value">
+                                {{ application_details.address or 'N/A' }}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             APPLICATION UPDATES
+             ===================================== -->
+
+        <section class="student-view-section"
+                 data-student-section="updates">
+
+            <div class="student-section-heading">
+
+                <h3>🕒 Application Updates</h3>
+
+                <p>Latest updates from the admission team.</p>
+
+            </div>
+
+
+            <div class="student-card">
+
+                <div class="student-card-heading">
+                    <h4>Application History</h4>
+                </div>
+
+                <p class="student-card-description">
+                    Track changes made to your admission application.
+                </p>
+
+                <div class="student-divider"></div>
+
+
+                {% if status_history %}
+
+                    {% for item in status_history %}
+
+                        <div class="student-activity-item">
+
+                            <h6>
+
+                                {% if item.status == 'Approved' %}
+                                    ✅
+                                {% elif item.status == 'Rejected' %}
+                                    ❌
+                                {% elif item.status == 'Under Review' %}
+                                    🔍
+                                {% else %}
+                                    ⏳
+                                {% endif %}
+
+                                {{ item.status }}
+
+                            </h6>
+
+                            <p>
+                                {{ item.remarks or 'No additional remarks.' }}
+                            </p>
+
+                            <small>
+                                Updated: {{ item.updated_at or 'Date unavailable' }}
+                            </small>
+
+                        </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="student-empty-state">
+
+                        <div class="student-empty-icon">🕒</div>
+
+                        <h5>No Updates Yet</h5>
+
+                        <p>
+                            Your application updates will appear here.
                         </p>
 
-                        <small class="notification-date">
-                            {{ notification.created_at }}
-                        </small>
-
                     </div>
 
-                    <div class="d-flex flex-column align-items-end gap-2">
-
-                        <span class="notification-status">
-
-                            {% if notification.is_read %}
-                                Read
-                            {% else %}
-                                Unread
-                            {% endif %}
-
-                        </span>
-
-                        {% if not notification.is_read %}
-
-                            <form method="POST"
-                                  action="{{ url_for('student_mark_notification_read', notification_id=notification.notification_id) }}">
-
-                                <button type="submit"
-                                        class="btn btn-sm"
-                                        style="
-                                            background:#16A875;
-                                            color:white;
-                                            border:none;
-                                            border-radius:7px;
-                                            padding:7px 12px;
-                                            font-size:12px;
-                                            font-weight:bold;">
-
-                                    ✓ Mark as Read
-
-                                </button>
-
-                            </form>
-
-                        {% endif %}
-
-                    </div>
-
-                </div>
+                {% endif %}
 
             </div>
 
-        {% endfor %}
-
-    {% else %}
-
-        <div class="notification-empty">
-
-            <div class="notification-empty-icon">🔔</div>
-
-            <h5>No Notifications Yet</h5>
-
-            <p>
-                You will receive updates here when the admission team
-                changes your application status.
-            </p>
-
-        </div>
-
-    {% endif %}
-
-</section>
+        </section>
 
 
-    <!-- FOOTER -->
+        <!-- =====================================
+             NOTIFICATIONS
+             ===================================== -->
 
-    <footer class="student-footer">
+        <section class="student-view-section"
+                 data-student-section="notifications">
 
-        © 2026 ADMITPRO — College Admission Management System
+            <div class="student-section-heading">
 
-    </footer>
+                <h3>🔔 Notifications</h3>
 
-</main>
+                <p>Stay updated with your admission application.</p>
+
+            </div>
 
 
-<!-- SIDEBAR ACTIVE LINK -->
+            <div class="student-card">
+
+                <div class="student-card-heading">
+
+                    <h4>Your Notifications</h4>
+
+                    {% if unread_count > 0 %}
+
+                        <span class="student-notification-status">
+                            {{ unread_count }} Unread
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+                <p class="student-card-description">
+                    Updates and announcements from the admission team.
+                </p>
+
+                <div class="student-divider"></div>
+
+
+                {% if notifications %}
+
+                    {% for notification in notifications %}
+
+                        <div class="student-notification-item
+                            {% if not notification.is_read %}unread{% endif %}">
+
+                            <div class="d-flex justify-content-between
+                                        align-items-start flex-wrap gap-3">
+
+                                <div style="flex:1;min-width:180px;">
+
+                                    <p class="student-notification-message">
+
+                                        {% if not notification.is_read %}
+                                            🔵
+                                        {% else %}
+                                            🔔
+                                        {% endif %}
+
+                                        {{ notification.message }}
+
+                                    </p>
+
+                                    <small class="student-notification-date">
+                                        {{ notification.created_at }}
+                                    </small>
+
+                                </div>
+
+
+                                <div class="d-flex flex-column
+                                            align-items-end gap-2">
+
+                                    <span class="student-notification-status">
+
+                                        {% if notification.is_read %}
+                                            Read
+                                        {% else %}
+                                            Unread
+                                        {% endif %}
+
+                                    </span>
+
+
+                                    {% if not notification.is_read %}
+
+                                        <form method="POST"
+                                              action="{{ url_for('student_mark_notification_read', notification_id=notification.notification_id) }}">
+
+                                            <button type="submit"
+                                                    class="student-action-btn"
+                                                    style="margin-top:0;padding:8px 12px;">
+
+                                                ✓ Mark as Read
+
+                                            </button>
+
+                                        </form>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="student-empty-state">
+
+                        <div class="student-empty-icon">🔔</div>
+
+                        <h5>No Notifications Yet</h5>
+
+                        <p>
+                            You will receive updates here when the admission
+                            team changes your application status.
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="student-footer">
+
+            © 2026 ADMITPRO — College Admission Management System
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- =========================================
+     STUDENT DASHBOARD JAVASCRIPT
+     ========================================= -->
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
 
-    const links = document.querySelectorAll(
-        ".student-nav-link[href^='#']"
+    const sidebar = document.getElementById("studentSidebar");
+    const menuToggle = document.getElementById("studentMenuToggle");
+    const overlay = document.getElementById("studentSidebarOverlay");
+
+    const navLinks = document.querySelectorAll(
+        ".student-nav-link[data-student-view]"
     );
 
-    links.forEach(function (link) {
+    const viewSections = document.querySelectorAll(
+        ".student-view-section[data-student-section]"
+    );
 
-        link.addEventListener("click", function () {
+    const pageTitle = document.getElementById("studentPageTitle");
 
-            links.forEach(function (item) {
-                item.classList.remove("active");
-            });
 
-            this.classList.add("active");
+    /* =====================================
+       PAGE TITLES
+       ===================================== */
+
+    const pageTitles = {
+        dashboard: "Student Dashboard",
+        application: "My Application",
+        progress: "Application Progress",
+        academic: "Academic Details",
+        updates: "Application Updates",
+        notifications: "Notifications"
+    };
+
+
+    /* =====================================
+       SECTION NAVIGATION
+       ===================================== */
+
+    function showStudentView(viewName) {
+
+        // Hide all sections
+        viewSections.forEach(function (section) {
+
+            section.classList.remove("view-active");
+
+            if (section.dataset.studentSection === viewName) {
+
+                section.classList.add("view-active");
+
+            }
+
+        });
+
+
+        // Update active navigation
+        navLinks.forEach(function (link) {
+
+            link.classList.remove("active");
+
+            if (link.dataset.studentView === viewName) {
+
+                link.classList.add("active");
+
+            }
+
+        });
+
+
+        // Update page title
+        if (pageTitle) {
+
+            pageTitle.textContent =
+                pageTitles[viewName] || "Student Dashboard";
+
+        }
+
+
+        // Close mobile sidebar
+        closeSidebar();
+
+    }
+
+
+    /* =====================================
+       NAVIGATION CLICK
+       ===================================== */
+
+    navLinks.forEach(function (link) {
+
+        link.addEventListener("click", function (event) {
+
+            event.preventDefault();
+
+            showStudentView(this.dataset.studentView);
 
         });
 
     });
+
+
+    /* =====================================
+       INTERNAL DASHBOARD LINKS
+       ===================================== */
+
+    document.querySelectorAll("[data-student-view]").forEach(function (link) {
+
+        if (link.classList.contains("student-nav-link")) {
+            return;
+        }
+
+        link.addEventListener("click", function (event) {
+
+            event.preventDefault();
+
+            showStudentView(this.dataset.studentView);
+
+        });
+
+    });
+
+
+    /* =====================================
+       MOBILE SIDEBAR
+       ===================================== */
+
+    function closeSidebar() {
+
+        if (sidebar) {
+            sidebar.classList.remove("open");
+        }
+
+        if (overlay) {
+            overlay.classList.remove("show");
+        }
+
+    }
+
+
+    if (menuToggle && sidebar && overlay) {
+
+        menuToggle.addEventListener("click", function () {
+
+            sidebar.classList.toggle("open");
+            overlay.classList.toggle("show");
+
+        });
+
+
+        overlay.addEventListener("click", function () {
+
+            closeSidebar();
+
+        });
+
+    }
+
+
+    /* =====================================
+       INITIAL VIEW
+       ===================================== */
+
+    showStudentView("dashboard");
 
 });
 </script>
