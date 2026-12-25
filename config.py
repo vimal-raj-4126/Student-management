@@ -1,22 +1,16 @@
-
 import os
 
 class Config:
 
-    SECRET_KEY = os.environ.get(
-        "SECRET_KEY",
-        "admitpro_local_dev_secret_change_later"
-    )
+    SECRET_KEY = os.environ.get("SECRET_KEY")
 
-    # Local MySQL Configuration
-    MYSQL_HOST = "localhost"
-    MYSQL_USER = "root"
-
-    # Replace with your actual MySQL root password
+    MYSQL_HOST = os.environ.get("MYSQL_HOST", "localhost")
+    MYSQL_USER = os.environ.get("MYSQL_USER", "root")
     MYSQL_PASSWORD = os.environ.get("MYSQL_PASSWORD", "root")
+    MYSQL_DATABASE = os.environ.get(
+    "MYSQL_DATABASE",
+    "college_admission"
+    )
+    MYSQL_PORT = int(os.environ.get("MYSQL_PORT", 3306))
 
-    MYSQL_DATABASE = "college_admission"
-    MYSQL_PORT = 3306
-
-    # Local MySQL does not require SSL
-    MYSQL_SSL_CA = None
+    MYSQL_SSL_CA = os.environ.get("MYSQL_SSL_CA") or None

@@ -123,16 +123,23 @@ def verify_recaptcha():
 # DATABASE CONNECTION
 # ==========================================
 
-
 def get_db_connection():
 
-    return mysql.connector.connect(
-        host=Config.MYSQL_HOST,
-        user=Config.MYSQL_USER,
-        password=Config.MYSQL_PASSWORD,
-        database=Config.MYSQL_DATABASE,
-        port=Config.MYSQL_PORT
-    )
+    db_config = {
+        "host": Config.MYSQL_HOST,
+        "user": Config.MYSQL_USER,
+        "password": Config.MYSQL_PASSWORD,
+        "database": Config.MYSQL_DATABASE,
+        "port": Config.MYSQL_PORT,
+        "connection_timeout": 15
+    }
+
+    if Config.MYSQL_SSL_CA:
+        db_config["ssl_ca"] = Config.MYSQL_SSL_CA
+        db_config["ssl_verify_cert"] = True
+        db_config["ssl_verify_identity"] = True
+
+    return mysql.connector.connect(**db_config)
 
 
 # ==========================================
