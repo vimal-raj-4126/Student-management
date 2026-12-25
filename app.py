@@ -1,70 +1,122 @@
+import os
+import secrets
+import mysql.connector
+import requests
+
+from datetime import datetime
+from decimal import Decimal
+from io import BytesIO
+from threading import Timer
+import webbrowser
 
 from flask import (
     Flask, render_template, request, jsonify,
-    redirect, url_for, session, flash
+    redirect, url_for, session, flash, send_file
 )
-import mysql.connector
+
 from mysql.connector import Error
+from dotenv import load_dotenv
+
 from werkzeug.security import (
-    generate_password_hash,
-    check_password_hash
+    check_password_hash,
+    generate_password_hash
 )
-from config import Config
-from datetime import datetime
-from threading import Timer
-import secrets
-import webbrowser
+from werkzeug.utils import secure_filename
 
-from openpyxl import Workbook
-from flask import send_file
-from io import BytesIO
-
-from reportlab.lib import colors
-from reportlab.lib.pagesizes import A4, landscape
-from reportlab.platypus import (
-    SimpleDocTemplate,
-    Table,
-    TableStyle,
-    Paragraph,
-    Spacer
-)
-from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
-from reportlab.lib.enums import TA_CENTER
-from reportlab.lib.units import inch
 from xml.sax.saxutils import escape
 
-import os
-import secrets
-from werkzeug.utils import secure_filename
-from decimal import Decimal, InvalidOperation
-
-
-app = Flask(__name__)
-# =================================
-# STUDENT PROFILE IMAGE UPLOAD
-# =================================
-print("STATIC FOLDER:", app.static_folder)
-print("UPLOAD FOLDER:", os.path.join(app.static_folder, "uploads", "profiles"))
-
-UPLOAD_FOLDER = os.path.join(
-    app.static_folder,
-    "uploads",
-    "profiles"
+from reportlab.lib.pagesizes import A4, landscape
+from reportlab.lib import colors
+from reportlab.lib.enums import TA_CENTER
+from reportlab.lib.styles import (
+    getSampleStyleSheet,
+    ParagraphStyle
+)
+from reportlab.platypus import (
+    SimpleDocTemplate,
+    Paragraph,
+    Spacer,
+    Table,
+    TableStyle
 )
 
-app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
+from config import Config
 
-os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+# =====================================
+# LOAD ENVIRONMENT VARIABLES
+# =====================================
+load_dotenv()
 
-ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "webp"}
+# =====================================
+# INITIALIZE FLASK APPLICATION
+# =====================================
+app = Flask(__name__)
 
-
-def allowed_file(filename):
-    return (
-        "." in filename
-        and filename.rsplit(".", 1)[1].lower() in ALLOWED_EXTENSIONS
+@app.after_request
+def prevent_cache(response):
+    response.headers["Cache-Control"] = (
+        "no-cache, no-store, must-revalidate, private"
     )
+    response.headers["Pragma"] = "no-cache"
+    response.headers["Expires"] = "0"
+    return response
+
+# =====================================
+# LOAD FLASK CONFIGURATION
+# =====================================
 app.config.from_object(Config)
+
+# =====================================
+# GOOGLE RECAPTCHA CONFIGURATION
+# =====================================
+app.config["RECAPTCHA_SITE_KEY"] = os.getenv(
+    "RECAPTCHA_SITE_KEY"
+)
+
+app.config["RECAPTCHA_SECRET_KEY"] = os.getenv(
+    "RECAPTCHA_SECRET_KEY"
+)
+
+print(
+    "SITE KEY LOADED:",
+    bool(app.config["RECAPTCHA_SITE_KEY"])
+)
+
+print(
+    "SECRET KEY LOADED:",
+    bool(app.config["RECAPTCHA_SECRET_KEY"])
+)
+
+# =====================================
+# GOOGLE RECAPTCHA VERIFICATION
+# =====================================
+def verify_recaptcha():
+
+    captcha_response = request.form.get(
+        "g-recaptcha-response"
+    )
+
+    if not captcha_response:
+        return False
+
+    try:
+        response = requests.post(
+            "https://www.google.com/recaptcha/api/siteverify",
+            data={
+                "secret": app.config["RECAPTCHA_SECRET_KEY"],
+                "response": captcha_response
+            },
+            timeout=10
+        )
+
+        result = response.json()
+
+        return result.get("success", False)
+
+    except Exception as e:
+        print("RECAPTCHA ERROR:", e)
+        return False
+
 
 
 # ==========================================
@@ -304,7 +356,13 @@ def register():
 @app.route("/student-login", methods=["GET", "POST"])
 def student_login():
 
-    # GET request: display login page
+    connection = None
+    cursor = None
+
+    # =====================================
+    # GET REQUEST: DISPLAY LOGIN PAGE
+    # =====================================
+
     if request.method == "GET":
 
         if "student_id" in session:
@@ -313,29 +371,56 @@ def student_login():
         error = session.pop("login_error", None)
 
         return render_template(
-            "student_login.html",
+            "login.html",
             error=error
         )
 
-    # POST request: process login
+    # =====================================
+    # GOOGLE RECAPTCHA VERIFICATION
+    # =====================================
+
+    if not verify_recaptcha():
+
+        session["login_error"] = (
+            "Please verify that you are not a robot."
+        )
+
+        return redirect(url_for("student_login"))
+
+    # =====================================
+    # GET LOGIN DETAILS
+    # =====================================
+
     application_no = request.form.get(
         "application_no", ""
     ).strip()
 
     password = request.form.get("password", "")
 
+    # =====================================
+    # VALIDATE LOGIN INPUTS
+    # =====================================
+
     if not application_no or not password:
+
         session["login_error"] = (
             "Please enter Application Number and Password."
         )
+
         return redirect(url_for("student_login"))
 
-    connection = None
-    cursor = None
-
     try:
+
+        # =====================================
+        # DATABASE CONNECTION
+        # =====================================
+
         connection = get_db_connection()
         cursor = connection.cursor(dictionary=True)
+
+        # =====================================
+        # FETCH STUDENT DETAILS
+        # =====================================
 
         cursor.execute("""
             SELECT
@@ -349,7 +434,10 @@ def student_login():
 
         student = cursor.fetchone()
 
-        # Verify login credentials
+        # =====================================
+        # VERIFY LOGIN CREDENTIALS
+        # =====================================
+
         if (
             not student
             or not check_password_hash(
@@ -357,17 +445,26 @@ def student_login():
                 password
             )
         ):
+
             session["login_error"] = (
                 "Invalid Application Number or Password."
             )
+
             return redirect(url_for("student_login"))
 
-        # Clear old session after successful verification
+        # =====================================
+        # CLEAR OLD SESSION
+        # =====================================
+
         session.clear()
 
         session["student_id"] = student["student_id"]
         session["student_name"] = student["full_name"]
         session["must_change_password"] = False
+
+        # =====================================
+        # RECORD STUDENT LOGIN ACTIVITY
+        # =====================================
 
         cursor.execute("""
             INSERT INTO student_login_activity
@@ -378,6 +475,10 @@ def student_login():
         connection.commit()
 
         session["student_login_id"] = cursor.lastrowid
+
+        # =====================================
+        # SUCCESSFUL LOGIN
+        # =====================================
 
         return redirect(url_for("student_dashboard"))
 
@@ -403,7 +504,6 @@ def student_login():
             connection.close()
 
 
-
 # ==========================================
 # FIRST LOGIN PASSWORD CHANGE
 # ==========================================
@@ -415,6 +515,14 @@ def change_password():
         return redirect(url_for("student_login"))
 
     if request.method == "POST":
+        # if not verify_recaptcha():
+        #     return render_template(
+        #             "register.html",
+        #             courses=courses,
+        #             error="Please verify that you are not a robot."
+        #         )
+
+        full_name = request.form.get("full_name", "").strip()
 
         new_password = request.form.get("new_password", "")
         confirm_password = request.form.get("confirm_password", "")
@@ -1341,6 +1449,10 @@ def admin_login():
 
     if request.method == "POST":
 
+        # =====================================
+        # GET LOGIN DETAILS
+        # =====================================
+
         username = (
             request.form.get("username")
             or request.form.get("admin_username")
@@ -1353,10 +1465,32 @@ def admin_login():
             or ""
         )
 
+        # =====================================
+        # GOOGLE RECAPTCHA VERIFICATION
+        # =====================================
+
+        if not verify_recaptcha():
+
+            app.logger.warning(
+                "Admin login blocked: reCAPTCHA verification failed."
+            )
+
+            flash(
+                "Please complete the reCAPTCHA verification!",
+                "danger"
+            )
+
+            return redirect(url_for("admin_login"))
+
+        # =====================================
+        # DATABASE LOGIN
+        # =====================================
+
         connection = None
         cursor = None
 
         try:
+
             connection = get_db_connection()
             cursor = connection.cursor(dictionary=True)
 
@@ -1368,32 +1502,63 @@ def admin_login():
 
             admin = cursor.fetchone()
 
+            # =================================
+            # CHECK USERNAME
+            # =================================
+
             if not admin:
+
                 app.logger.warning(
                     "Admin login failed: username not found."
                 )
-                flash("Invalid username or password!", "danger")
+
+                flash(
+                    "Invalid username or password!",
+                    "danger"
+                )
+
+            # =================================
+            # CHECK PASSWORD
+            # =================================
 
             elif not check_password_hash(
                 admin["password_hash"], password
             ):
+
                 app.logger.warning(
                     "Admin login failed: password verification failed."
                 )
-                flash("Invalid username or password!", "danger")
+
+                flash(
+                    "Invalid username or password!",
+                    "danger"
+                )
+
+            # =================================
+            # LOGIN SUCCESS
+            # =================================
 
             else:
+
                 session.clear()
 
                 session["admin_id"] = admin["admin_id"]
                 session["admin_username"] = admin["username"]
 
-                flash("Admin login successful!", "success")
+                flash(
+                    "Admin login successful!",
+                    "success"
+                )
 
-                return redirect(url_for("admin_dashboard"))
+                return redirect(
+                    url_for("admin_dashboard")
+                )
 
         except Error:
-            app.logger.exception("Admin login database error")
+
+            app.logger.exception(
+                "Admin login database error"
+            )
 
             flash(
                 "Database error. Please try again.",
@@ -1401,21 +1566,16 @@ def admin_login():
             )
 
         finally:
+
             if cursor:
                 cursor.close()
 
             if connection and connection.is_connected():
                 connection.close()
 
-    print(
-        "ADMIN TEMPLATE:",
-        app.jinja_env.get_template("admin_login.html").filename
-    )
-
-    print(
-        "BASE TEMPLATE:",
-        app.jinja_env.get_template("base.html").filename
-    )
+    # =====================================
+    # RENDER ADMIN LOGIN PAGE
+    # =====================================
 
     return render_template(
         "admin_login.html",

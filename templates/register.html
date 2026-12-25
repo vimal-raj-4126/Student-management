@@ -1,57 +1,23 @@
+
 {% extends "base.html" %}
 
 {% block title %}Student Registration | ADMITPRO{% endblock %}
 
 {% block content %}
 
+<!-- GOOGLE RECAPTCHA SCRIPT -->
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
 <style>
 /* =========================================
    ADMITPRO - STUDENT REGISTRATION
-   SIX THEME SUPPORT
+   SIX THEME SUPPORT + RECAPTCHA
 ========================================= */
 
 .register-section {
     min-height: 100vh;
     padding: 65px 20px;
     background: var(--bg);
-}
-
-.register-heading {
-    text-align: center;
-    margin-bottom: 40px;
-}
-
-.register-tag {
-    display: inline-block;
-    padding: 8px 18px;
-    margin-bottom: 15px;
-    border: 1px solid var(--register-accent);
-    border-radius: 30px;
-    color: var(--register-accent);
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 2px;
-}
-
-.register-heading h1 {
-    color: var(--text);
-    font-size: clamp(32px, 5vw, 48px);
-    font-weight: 800;
-    margin-bottom: 12px;
-}
-
-.register-heading h1 span {
-    color: var(--register-accent);
-}
-
-.register-heading p {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-/* THEME COLORS */
-
-.register-section {
     --register-accent: #35D39A;
     --register-glow: rgba(53,211,154,.12);
 }
@@ -84,6 +50,41 @@ html[data-theme="black"] .register-section {
 html[data-theme="pink"] .register-section {
     --register-accent: #F28AB8;
     --register-glow: rgba(242,138,184,.12);
+}
+
+/* PAGE HEADING */
+
+.register-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.register-tag {
+    display: inline-block;
+    padding: 8px 18px;
+    margin-bottom: 15px;
+    border: 1px solid var(--register-accent);
+    border-radius: 30px;
+    color: var(--register-accent);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.register-heading h1 {
+    color: var(--text);
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.register-heading h1 span {
+    color: var(--register-accent);
+}
+
+.register-heading p {
+    color: var(--muted);
+    font-size: 14px;
 }
 
 /* REGISTRATION CARD */
@@ -120,7 +121,7 @@ html[data-theme="pink"] .register-section {
     font-size: 13px;
 }
 
-/* FORM SECTION TITLES */
+/* SECTION TITLES */
 
 .form-section-title {
     color: var(--register-accent);
@@ -177,8 +178,6 @@ html[data-theme="pink"] .register-section {
     color: var(--text);
 }
 
-/* DATE INPUT */
-
 .register-card input[type="date"] {
     color-scheme: dark;
 }
@@ -190,6 +189,22 @@ html[data-theme="pink"] .register-section {
     height: 1px;
     margin: 38px 0;
     background: var(--border);
+}
+
+/* RECAPTCHA */
+
+.recaptcha-wrapper {
+    width: 304px;
+    max-width: 100%;
+    height: 78px;
+    margin-top: 5px;
+    overflow: hidden;
+}
+
+.recaptcha-wrapper .g-recaptcha {
+    width: 304px;
+    height: 78px;
+    transform-origin: left top;
 }
 
 /* FORM FOOTER */
@@ -284,8 +299,6 @@ html[data-theme="pink"] .register-section {
     }
 }
 
-/* ACCESSIBILITY */
-
 @media (prefers-reduced-motion: reduce) {
     .register-card,
     .register-submit-btn,
@@ -337,7 +350,7 @@ html[data-theme="pink"] .register-section {
                 </div>
             {% endif %}
 
-            <form method="POST" action="/register">
+            <form method="POST" action="{{ url_for('register') }}">
 
                 <!-- PERSONAL INFORMATION -->
 
@@ -349,9 +362,7 @@ html[data-theme="pink"] .register-section {
 
                     <div class="col-md-6">
 
-                        <label class="form-label">
-                            Full Name *
-                        </label>
+                        <label class="form-label">Full Name *</label>
 
                         <input
                             type="text"
@@ -365,9 +376,7 @@ html[data-theme="pink"] .register-section {
 
                     <div class="col-md-6">
 
-                        <label class="form-label">
-                            Date of Birth *
-                        </label>
+                        <label class="form-label">Date of Birth *</label>
 
                         <input
                             type="date"
@@ -380,9 +389,7 @@ html[data-theme="pink"] .register-section {
 
                     <div class="col-md-6">
 
-                        <label class="form-label">
-                            Email Address *
-                        </label>
+                        <label class="form-label">Email Address *</label>
 
                         <input
                             type="email"
@@ -396,9 +403,7 @@ html[data-theme="pink"] .register-section {
 
                     <div class="col-md-6">
 
-                        <label class="form-label">
-                            Phone Number *
-                        </label>
+                        <label class="form-label">Phone Number *</label>
 
                         <input
                             type="tel"
@@ -414,9 +419,7 @@ html[data-theme="pink"] .register-section {
 
                     <div class="col-12">
 
-                        <label class="form-label">
-                            Address *
-                        </label>
+                        <label class="form-label">Address *</label>
 
                         <textarea
                             name="address"
@@ -442,9 +445,7 @@ html[data-theme="pink"] .register-section {
 
                     <div class="col-md-6">
 
-                        <label class="form-label">
-                            Qualification *
-                        </label>
+                        <label class="form-label">Qualification *</label>
 
                         <select
                             name="qualification"
@@ -452,9 +453,7 @@ html[data-theme="pink"] .register-section {
                             required
                         >
 
-                            <option value="">
-                                Select Qualification
-                            </option>
+                            <option value="">Select Qualification</option>
 
                             <option value="Higher Secondary">
                                 Higher Secondary
@@ -474,9 +473,7 @@ html[data-theme="pink"] .register-section {
 
                     <div class="col-md-6">
 
-                        <label class="form-label">
-                            Percentage *
-                        </label>
+                        <label class="form-label">Percentage *</label>
 
                         <input
                             type="number"
@@ -493,9 +490,7 @@ html[data-theme="pink"] .register-section {
 
                     <div class="col-12">
 
-                        <label class="form-label">
-                            Preferred Course *
-                        </label>
+                        <label class="form-label">Preferred Course *</label>
 
                         <select
                             name="course_id"
@@ -503,21 +498,34 @@ html[data-theme="pink"] .register-section {
                             required
                         >
 
-                            <option value="">
-                                Select Your Course
-                            </option>
+                            <option value="">Select Your Course</option>
 
                             {% for course in courses %}
-
                                 <option value="{{ course.course_id }}">
                                     {{ course.course_name }}
                                 </option>
-
                             {% endfor %}
 
                         </select>
 
                     </div>
+
+                </div>
+
+                <div class="form-divider"></div>
+
+                <!-- GOOGLE RECAPTCHA -->
+
+                <h3 class="form-section-title">
+                    03. Security Verification
+                </h3>
+
+                <div class="recaptcha-wrapper">
+
+                    <div
+                        class="g-recaptcha"
+                        data-sitekey="{{ config['RECAPTCHA_SITE_KEY'] }}"
+                    ></div>
 
                 </div>
 

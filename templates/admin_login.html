@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 
 {% block title %}Admin Login | ADMITPRO{% endblock %}
@@ -5,11 +6,6 @@
 {% block content %}
 
 <style>
-/* =========================================
-   ADMITPRO ADMIN LOGIN
-   SIX THEMES + SECURITY ANIMATION
-========================================= */
-
 .admin-login-section {
     --admin-accent: #35D39A;
     --admin-secondary: #8FF0C6;
@@ -24,7 +20,7 @@
     background: var(--bg);
 }
 
-/* SIX THEME SUPPORT */
+/* SIX THEMES */
 
 body[data-theme="green"] .admin-login-section {
     --admin-accent: #35D39A;
@@ -94,11 +90,7 @@ body[data-theme="pink"] .admin-login-section {
     overflow: hidden;
 
     background:
-        radial-gradient(
-            circle at 50% 40%,
-            var(--admin-glow),
-            transparent 60%
-        ),
+        radial-gradient(circle at 50% 40%, var(--admin-glow), transparent 60%),
         var(--surface-light);
 }
 
@@ -155,10 +147,7 @@ body[data-theme="pink"] .admin-login-section {
     align-items: center;
     justify-content: center;
     background: var(--admin-accent);
-    clip-path: polygon(
-        50% 0%, 94% 17%, 88% 69%,
-        50% 100%, 12% 69%, 6% 17%
-    );
+    clip-path: polygon(50% 0%, 94% 17%, 88% 69%, 50% 100%, 12% 69%, 6% 17%);
     filter: drop-shadow(0 10px 20px var(--admin-glow));
     animation: shieldFloat 3s ease-in-out infinite;
     z-index: 2;
@@ -171,10 +160,7 @@ body[data-theme="pink"] .admin-login-section {
     align-items: center;
     justify-content: center;
     background: var(--surface);
-    clip-path: polygon(
-        50% 0%, 94% 17%, 88% 69%,
-        50% 100%, 12% 69%, 6% 17%
-    );
+    clip-path: polygon(50% 0%, 94% 17%, 88% 69%, 50% 100%, 12% 69%, 6% 17%);
 }
 
 .shield-lock {
@@ -221,28 +207,10 @@ body[data-theme="pink"] .admin-login-section {
     animation: particleFloat 3s ease-in-out infinite;
 }
 
-.particle-one {
-    top: 45px;
-    left: 20%;
-}
-
-.particle-two {
-    top: 80px;
-    right: 15%;
-    animation-delay: 1s;
-}
-
-.particle-three {
-    bottom: 35px;
-    left: 28%;
-    animation-delay: 1.5s;
-}
-
-.particle-four {
-    bottom: 65px;
-    right: 25%;
-    animation-delay: 2s;
-}
+.particle-one { top: 45px; left: 20%; }
+.particle-two { top: 80px; right: 15%; animation-delay: 1s; }
+.particle-three { bottom: 35px; left: 28%; animation-delay: 1.5s; }
+.particle-four { bottom: 65px; right: 25%; animation-delay: 2s; }
 
 /* ADMIN CHARACTER */
 
@@ -293,10 +261,7 @@ body[data-theme="pink"] .admin-login-section {
     width: 12px;
     height: 55px;
     background: var(--admin-secondary);
-    clip-path: polygon(
-        50% 0, 100% 15%, 70% 100%,
-        30% 100%, 0 15%
-    );
+    clip-path: polygon(50% 0, 100% 15%, 70% 100%, 30% 100%, 0 15%);
     z-index: 2;
 }
 
@@ -434,6 +399,19 @@ body[data-theme="pink"] .admin-login-section {
     height: 21px;
 }
 
+/* RECAPTCHA */
+
+.admin-captcha {
+    display: flex;
+    justify-content: center;
+    margin: 22px 0 10px;
+    width: 100%;
+}
+
+.admin-captcha iframe {
+    max-width: 100%;
+}
+
 /* LOGIN BUTTON */
 
 .admin-login-btn {
@@ -485,21 +463,13 @@ body[data-theme="pink"] .admin-login-section {
 /* ANIMATIONS */
 
 @keyframes shieldFloat {
-    0%, 100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-12px);
-    }
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
 }
 
 @keyframes personFloat {
-    0%, 100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-7px);
-    }
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
 }
 
 @keyframes securityOrbit {
@@ -656,6 +626,8 @@ body[data-theme="pink"] .admin-login-section {
                 Sign in to access your administrator account.
             </p>
 
+            <!-- FLASH MESSAGES -->
+
             {% with messages = get_flashed_messages(with_categories=true) %}
                 {% if messages %}
                     {% for category, message in messages %}
@@ -670,7 +642,11 @@ body[data-theme="pink"] .admin-login-section {
                 {% endif %}
             {% endwith %}
 
+            <!-- ADMIN LOGIN FORM -->
+
             <form method="POST" action="{{ url_for('admin_login') }}">
+
+                <!-- USERNAME -->
 
                 <div class="mb-4">
 
@@ -689,6 +665,8 @@ body[data-theme="pink"] .admin-login-section {
                     >
 
                 </div>
+
+                <!-- PASSWORD -->
 
                 <div class="mb-3">
 
@@ -736,6 +714,19 @@ body[data-theme="pink"] .admin-login-section {
 
                 </div>
 
+                <!-- GOOGLE RECAPTCHA V2 -->
+
+                <div class="admin-captcha">
+
+                    <div
+                        class="g-recaptcha"
+                        data-sitekey="{{ config.get('RECAPTCHA_SITE_KEY', '') }}"
+                    ></div>
+
+                </div>
+
+                <!-- SUBMIT -->
+
                 <button type="submit" class="admin-login-btn">
                     Login to Dashboard →
                 </button>
@@ -756,6 +747,16 @@ body[data-theme="pink"] .admin-login-section {
     </div>
 
 </section>
+
+<!-- GOOGLE RECAPTCHA SCRIPT -->
+
+<script
+    src="https://www.google.com/recaptcha/api.js"
+    async
+    defer
+></script>
+
+<!-- PASSWORD SHOW / HIDE -->
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
