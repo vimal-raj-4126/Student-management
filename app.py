@@ -110,6 +110,11 @@ def verify_recaptcha():
         )
 
         result = response.json()
+        app.logger.warning(
+    "RECAPTCHA RESULT: success=%s, error-codes=%s",
+    result.get("success"),
+    result.get("error-codes")
+)
 
         return result.get("success", False)
 
